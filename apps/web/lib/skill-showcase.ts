@@ -152,7 +152,7 @@ function managedShowcaseOf(name: string): (ShowcaseTemplate & { hasSolutionArtic
                 en: solution.locales.en.cover?.alt ?? solution.locales.en.title,
                 zh: solution.locales.zh.cover?.alt ?? solution.locales.zh.title,
                 "pt-BR": solution.locales["pt-BR"].cover?.alt ?? solution.locales["pt-BR"].title,
-                de: solution.locales.en.cover?.alt ?? solution.locales.en.title,
+                de: solution.locales.de.cover?.alt ?? solution.locales.de.title,
               },
             },
           }
@@ -161,25 +161,25 @@ function managedShowcaseOf(name: string): (ShowcaseTemplate & { hasSolutionArtic
         en: solution.locales.en.title,
         zh: solution.locales.zh.title,
         "pt-BR": solution.locales["pt-BR"].title,
-        de: solution.locales.en.title,
+        de: solution.locales.de.title,
       },
       tagline: {
         en: solution.locales.en.tagline,
         zh: solution.locales.zh.tagline,
         "pt-BR": solution.locales["pt-BR"].tagline,
-        de: solution.locales.en.tagline,
+        de: solution.locales.de.tagline,
       },
       deliverable: {
         en: solution.locales.en.deliverable,
         zh: solution.locales.zh.deliverable,
         "pt-BR": solution.locales["pt-BR"].deliverable,
-        de: solution.locales.en.deliverable,
+        de: solution.locales.de.deliverable,
       },
       prompts: {
         en: solution.locales.en.prompts,
         zh: solution.locales.zh.prompts,
         "pt-BR": solution.locales["pt-BR"].prompts,
-        de: solution.locales.en.prompts,
+        de: solution.locales.de.prompts,
       },
       hasSolutionArticle: true,
     };

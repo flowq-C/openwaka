@@ -100,15 +100,14 @@ describe("skill solutions compiler and bundle", () => {
     assert.deepEqual(amazonEntry.audiences, ["ecommerce"]);
   });
 
-  it("lets only de fall back to the English article when its section is missing", async () => {
+  it("requires the German article like the other locales", async () => {
     const valid = await readFile(amazonSolutionFile, "utf8");
-    const withoutDe = valid.split("\n## de\n")[0]!;
-    const parsed = parseSolutionMarkdown(withoutDe, "skills/amazon-category-report/solution.md", "amazon-category-report");
+    const parsed = parseSolutionMarkdown(valid, "skills/amazon-category-report/solution.md", "amazon-category-report");
     const locales = parsed.locales as Record<string, unknown>;
-    assert.equal(locales.de, locales.en);
+    assert.notDeepEqual(locales.de, locales.en);
     assert.throws(
-      () => parseSolutionMarkdown(withoutDe.split("\n## zh\n")[0]!, "skills/amazon-category-report/solution.md", "amazon-category-report"),
-      /missing locale section "zh"/,
+      () => parseSolutionMarkdown(valid.split("\n## de\n")[0]!, "skills/amazon-category-report/solution.md", "amazon-category-report"),
+      /missing locale section "de"/,
     );
   });
 
