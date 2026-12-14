@@ -103,6 +103,43 @@ test("Lark binding consumes only the current unexpired code on the matching conn
   assert.equal(linked?.orgId, orgId);
 });
 
+test("Lark binding evaluates UTC expiry correctly under non-UTC PostgreSQL session time zones", async () => {
+  const { orgId, connection } = await makeOrgWithLark();
+  const { memberId } = await addVerifiedMember(orgId);
+  const { memberId: expiredMemberId } = await addVerifiedMember(orgId);
+  const pending = await startLarkBinding(memberId, connection.id);
+  const recentlyExpired = await startLarkBinding(expiredMemberId, connection.id, new Date(Date.now() - 11 * 60_000));
+
+  const setPoolTimeZone = async (sqlText: string) => {
+    const count = Math.max(db.$client.totalCount, 1);
+    const clients = [];
+    try {
+      for (let i = 0; i < count; i++) {
+        const client = await db.$client.connect();
+        await client.query(sqlText);
+        clients.push(client);
+      }
+    } finally {
+      for (const client of clients) client.release();
+    }
+  };
+
+  try {
+    await setPoolTimeZone("SET TIME ZONE 'Asia/Shanghai'");
+    const outcome = await consumeLarkCode(connection.id, "ou_shanghai", pending.code);
+    assert.equal(outcome.status, "linked");
+    const linked = await larkMemberOf(connection.id, "ou_shanghai");
+    assert.equal(linked?.memberId, memberId);
+
+    // Under UTC-8, a code expired 1 minute ago must still be rejected rather than shifted +8h into the future.
+    await setPoolTimeZone("SET TIME ZONE 'America/Los_Angeles'");
+    const expiredOutcome = await consumeLarkCode(connection.id, "ou_la", recentlyExpired.code);
+    assert.equal(expiredOutcome.status, "invalid");
+  } finally {
+    await setPoolTimeZone("RESET TIME ZONE");
+  }
+});
+
 test("moving a Lark open_id between members requires explicit confirmation and cascades on delete", async () => {
   const { orgId, connection } = await makeOrgWithLark();
   const first = await addVerifiedMember(orgId);

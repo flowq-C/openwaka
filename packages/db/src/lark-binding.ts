@@ -164,12 +164,14 @@ async function resolveLarkBinding(
     codeHash = pending.codeHash;
   } else {
     codeHash = request.codeHash;
-    await tx.execute(sql`DELETE FROM verification WHERE identifier = ${namespace} AND "expiresAt" <= clock_timestamp()`);
+    await tx.execute(
+      sql`DELETE FROM verification WHERE identifier = ${namespace} AND "expiresAt" <= (clock_timestamp() AT TIME ZONE 'UTC')`,
+    );
   }
 
   const rows = await tx.execute<BindingRow>(sql`
     SELECT b."memberId", m."userId", m."organizationId", o.name AS "organizationName", u.email, u."emailVerified",
-      b."larkOpenId", b."codeHash", b."codeExpiresAt" > clock_timestamp() AS valid
+      b."larkOpenId", b."codeHash", b."codeExpiresAt" > (clock_timestamp() AT TIME ZONE 'UTC') AS valid
     FROM lark_binding b
     JOIN lark_connection c ON c.id = b."larkConnectionId"
     JOIN member m ON m.id = b."memberId" AND m."organizationId" = c."organizationId"
