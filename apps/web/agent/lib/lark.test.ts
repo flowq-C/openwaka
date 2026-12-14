@@ -67,6 +67,11 @@ before(async () => {
       res.end(JSON.stringify({ code: 0, data: { chat_type: "group", external: true } }));
       return;
     }
+    if (url === "/open-apis/im/v1/chats/oc_ambiguous_group") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ code: 0, data: { chat_type: "group" } }));
+      return;
+    }
     if (url.startsWith("/open-apis/im/v1/messages")) {
       postedMessages.push({ url, body: bodyText ? JSON.parse(bodyText) : null });
       res.writeHead(200, { "Content-Type": "application/json" });
@@ -120,7 +125,7 @@ async function setupTeamAndMember() {
       botName: "Waka Bot",
     })
     .returning();
-  const connection = await larkConnectionById(requireRow(connRow).id, true);
+  const connection = await larkConnectionById(requireRow(connRow).id);
   assert.ok(connection);
   return { orgId, userId, memberId, connection };
 }
@@ -338,6 +343,7 @@ describe("lark intake, webhook, audience, and live link revocation", () => {
         address: expectedAddress,
         memberId,
         openId: "ou_bob",
+        boundAt: boundAtIso,
         chatId: "oc_internal_group",
         chatType: "group",
         rootId: "om_root_1",
@@ -408,8 +414,13 @@ describe("lark intake, webhook, audience, and live link revocation", () => {
       await chatAudience({ current: larkAuth(memberObj, { chatId: "oc_external_group", chatType: "group", rootId: "om_root_1" }) }),
       { audience: "external", room: [connection.id, "oc_external_group"] },
     );
+    assert.deepEqual(
+      await chatAudience({ current: larkAuth(memberObj, { chatId: "oc_ambiguous_group", chatType: "group", rootId: "om_root_1" }) }),
+      { audience: "unknown" },
+    );
 
-    // 6. Live unbind immediately revokes currentLarkLink and requireMember.
+    // 6. Unbinding and rebinding invalidates pre-unbind card callbacks via boundAt check,
+    // and live unbind immediately revokes currentLarkLink and requireMember.
     const dmAuth = larkAuth(memberObj, { chatId: "oc_dm", chatType: "p2p" });
     assert.equal(await currentLarkLink(dmAuth, connection.id), true);
     await requireMember({ current: dmAuth });
@@ -417,5 +428,24 @@ describe("lark intake, webhook, audience, and live link revocation", () => {
     await db.delete(tables.larkBinding).where(eq(tables.larkBinding.memberId, memberId));
     assert.equal(await currentLarkLink(dmAuth, connection.id), false);
     await assert.rejects(requireMember({ current: dmAuth }), /no longer linked/i);
+
+    // Rebind the same open_id to the same member (gets a newer boundAt): clicking the pre-unbind card must be rejected.
+    const rebindCode = (await startLarkBinding(memberId, connection.id)).code;
+    assert.equal((await consumeLarkCode(connection.id, "ou_bob", rebindCode)).status, "linked");
+    const staleCardClick = await route.handler(
+      makeSignedRequest(connection.id, {
+        schema: "2.0",
+        header: { event_id: `ev_${randomUUID()}`, event_type: "card.action.trigger", token: VERIFY_TOKEN },
+        event: {
+          operator: { open_id: "ou_bob" },
+          context: { open_message_id: cardMsgId, open_chat_id: "oc_internal_group" },
+          action: { value: { waka_action: "approval", interaction_id: "int_approve_1", option_id: "approve" } },
+        },
+      }),
+      makeArgs(connection.id),
+    );
+    assert.equal(staleCardClick.status, 200);
+    await Promise.all(pendingTasks.splice(0));
+    assert.equal(responds.length, 1, "pre-unbind card click must not dispatch after rebind");
   });
 });

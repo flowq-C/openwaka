@@ -4,6 +4,7 @@ import {
   isLarkDomain,
   sealChannelSecret,
   tables,
+  transaction,
   type LarkDomain,
 } from "@waka/db";
 import { and, eq, sql } from "drizzle-orm";
@@ -137,31 +138,37 @@ export async function POST(request: Request, { params }: Params) {
   }
 
   const organizationId = ctx.actor.organizationId;
-  const existing = await db.query.larkConnection
-    .findFirst({ where: { organizationId }, columns: { id: true, domain: true, appId: true } })
-    .then((row) => row ?? null);
-
   let saved: ConnectionSummary | undefined;
+  let replaced: { id: string; appId: string } | null = null;
   try {
-    if (existing && existing.domain === domain && existing.appId === appId) {
-      // Updating credentials on the same app keeps the Webhook URL and existing member bindings intact.
-      const [updated] = await db
-        .update(tables.larkConnection)
-        .set({
-          ...sealed,
-          botOpenId: botInfo.openId,
-          botName: botInfo.appName,
-          createdById: ctx.actor.userId,
-        })
-        .where(eq(tables.larkConnection.id, existing.id))
-        .returning(returningFields);
-      saved = updated;
-    } else {
-      if (existing) {
-        // Switching to a different app invalidates app-scoped open_id bindings via cascade.
-        await db.delete(tables.larkConnection).where(eq(tables.larkConnection.id, existing.id));
+    await transaction(async (tx) => {
+      const existing = await tx.query.larkConnection
+        .findFirst({ where: { organizationId }, columns: { id: true, domain: true, appId: true } })
+        .then((row) => row ?? null);
+
+      if (existing && existing.domain === domain && existing.appId === appId) {
+        // Updating credentials on the same app keeps the Webhook URL and existing member bindings intact.
+        const [updated] = await tx
+          .update(tables.larkConnection)
+          .set({
+            ...sealed,
+            botOpenId: botInfo.openId,
+            botName: botInfo.appName,
+            createdById: ctx.actor.userId,
+          })
+          .where(eq(tables.larkConnection.id, existing.id))
+          .returning(returningFields);
+        saved = updated;
+        return;
       }
-      const [inserted] = await db
+
+      if (existing) {
+        // Switching to a different app atomically replaces the old connection inside the same transaction
+        // so a unique-constraint conflict (23505) rolls back cleanly without deleting existing bindings.
+        await tx.delete(tables.larkConnection).where(eq(tables.larkConnection.id, existing.id));
+        replaced = { id: existing.id, appId: existing.appId };
+      }
+      const [inserted] = await tx
         .insert(tables.larkConnection)
         .values({
           organizationId,
@@ -174,7 +181,7 @@ export async function POST(request: Request, { params }: Params) {
         })
         .returning(returningFields);
       saved = inserted;
-    }
+    });
   } catch (error) {
     if (hasDatabaseError(error, "23505")) {
       return json({ error: "lark_app_in_use" }, 409);
@@ -183,7 +190,18 @@ export async function POST(request: Request, { params }: Params) {
   }
 
   invalidateLarkConnections(appId);
-  if (existing && existing.appId !== appId) invalidateLarkConnections(existing.appId);
+  if (replaced) {
+    const oldConn: { id: string; appId: string } = replaced;
+    if (oldConn.appId !== appId) invalidateLarkConnections(oldConn.appId);
+    const prefix = `${oldConn.id}:`;
+    const rebindNamespace = `rebind:lark:${oldConn.id}`;
+    await db.execute(sql`
+      DELETE FROM chat_state_cache
+      WHERE key_prefix IN ('lark-event', 'lark-card', 'lark-batch-selection')
+        AND left(cache_key, ${prefix.length}) = ${prefix}
+    `).catch(() => {});
+    await db.execute(sql`DELETE FROM "verification" WHERE identifier = ${rebindNamespace}`).catch(() => {});
+  }
 
   const binding = await readMemberBinding(organizationId, ctx.actor.userId);
   return connectionPayload(saved ?? null, true, binding);

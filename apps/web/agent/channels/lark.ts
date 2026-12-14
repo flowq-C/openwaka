@@ -109,6 +109,7 @@ type LarkCardCacheEntry = {
   address: string;
   memberId: string;
   openId: string;
+  boundAt: string;
   chatId: string;
   chatType: "p2p" | "group";
   rootId: string;
@@ -290,6 +291,9 @@ async function handleCardAction(
   if (meta.openId !== operatorOpenId || meta.memberId !== member.memberId) {
     return toastResponse("warning", "Only the person who requested this can respond.");
   }
+  if (!meta.boundAt || meta.boundAt !== member.boundAt.toISOString()) {
+    return toastResponse("info", "This prompt is no longer active.");
+  }
 
   // Handle batch row toggle synchronously in the callback response.
   if (action.kind === "batch_toggle") {
@@ -463,7 +467,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
     if (!(await currentLarkLink(auth, parsed.connectionId))) {
       throw new Error("Your Lark account is no longer linked.");
     }
-    const connection = await larkConnectionById(parsed.connectionId, true);
+    const connection = await larkConnectionById(parsed.connectionId);
     if (!connection) throw new Error("Lark workspace is no longer connected.");
     return downloadLarkResource(credsOf(connection), {
       messageId: parsed.messageId,
@@ -494,7 +498,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
     const occurrence = input.auth?.attributes.scheduledOccurrenceId;
     if (typeof occurrence !== "string") throw new Error("lark_scheduled_only");
     const { connectionId, chatId, chatType, rootId, openId } = input.target;
-    const connection = await larkConnectionById(connectionId, true);
+    const connection = await larkConnectionById(connectionId);
     if (!connection) throw new Error("lark_not_configured");
     const baseAddress = larkThreadId(connectionId, chatId, rootId);
     const sessionAddress = scheduledSessionAddress("lark", baseAddress, input.auth);
@@ -557,6 +561,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
               address: sessionAddress,
               memberId,
               openId: state.openId,
+              boundAt: state.larkBoundAt,
               chatId: state.chatId,
               chatType: state.chatType,
               rootId: state.rootId,
@@ -644,6 +649,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
               address: sessionAddress,
               memberId,
               openId: state.openId,
+              boundAt: state.larkBoundAt,
               chatId: state.chatId,
               chatType: state.chatType,
               rootId: state.rootId,
@@ -768,7 +774,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
       const state = ctx.channel.state;
       const auth = ctx.session.auth.current;
       const segmentId = auth?.attributes.scheduledSegmentId;
-      const connection = await larkConnectionById(state.connectionId, true);
+      const connection = await larkConnectionById(state.connectionId);
 
       if (auth && typeof segmentId === "string") {
         if (!connection || !(await verifyLarkScheduledRun(auth, segmentId))) {
@@ -819,7 +825,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
       }
       const auth = session.auth.current;
       const segmentId = auth?.attributes.scheduledSegmentId;
-      const connection = await larkConnectionById(state.connectionId, true);
+      const connection = await larkConnectionById(state.connectionId);
       if (auth && typeof segmentId === "string") {
         await failScheduledRun(segmentId, data.error?.code ?? "eve_turn_cancelled", async (notice) => {
           if (connection && (await verifyLarkScheduledRun(auth, segmentId, "failed"))) {
@@ -842,7 +848,7 @@ const channel = defineChannel<LarkChannelState, { state: LarkChannelState }, Lar
       state.pendingQuestions = undefined;
       const auth = session.auth.current ?? session.auth.initiator;
       if (auth?.attributes.scheduledOccurrenceId) return;
-      const connection = await larkConnectionById(state.connectionId, true);
+      const connection = await larkConnectionById(state.connectionId);
       if (!connection || !(await currentLarkLink(auth, state.connectionId))) return;
       const notice = await turnFailureNotice(data, true);
       if (notice) await sendLarkMarkdownReply(connection, state, notice).catch(() => {});

@@ -64,6 +64,12 @@ before(async () => {
       return;
     }
 
+    if (url === "/open-apis/im/v1/chats/oc_missing_external") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ code: 0, data: { chat_type: "group", name: "Unknown Scope Group" } }));
+      return;
+    }
+
     if (url.startsWith("/open-apis/im/v1/messages?") || /\/open-apis\/im\/v1\/messages\/[^/]+\/reply$/.test(url)) {
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ code: 0, data: { message_id: "om_sent_1" } }));
@@ -148,6 +154,10 @@ describe("lark-api", () => {
     const external = await getLarkChatInfo(creds, "oc_external");
     assert.equal(external.chatType, "group");
     assert.equal(external.external, true);
+
+    const missingExternal = await getLarkChatInfo(creds, "oc_missing_external");
+    assert.equal(missingExternal.chatType, "group");
+    assert.equal(missingExternal.external, null);
   });
 
   it("sends, replies in thread, updates cards, uploads attachments, and enforces 25 MB download cap", async () => {

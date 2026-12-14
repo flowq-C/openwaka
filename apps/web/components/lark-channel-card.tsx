@@ -121,10 +121,46 @@ export function LarkChannelCard({ orgId, locale }: { orgId: string | null; local
   const { t } = useLocale();
   const { connection, loadError, reload, retry, update } = useLarkConnection(orgId);
   const [configOpen, setConfigOpen] = React.useState(false);
-  const [bindOpen, setBindOpen] = React.useState(false);
+  const [bindState, setBindState] = React.useState<{
+    open: boolean;
+    loading: boolean;
+    code: string | null;
+    expiresAt: string | null;
+    error?: TranslationKey;
+  }>({ open: false, loading: false, code: null, expiresAt: null });
+  const bindReqRef = React.useRef(0);
   const [disconnectOpen, setDisconnectOpen] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [actionError, setActionError] = React.useState<TranslationKey>();
+
+  async function issueBindCode() {
+    if (!orgId) return;
+    const reqId = ++bindReqRef.current;
+    setBindState({ open: true, loading: true, code: null, expiresAt: null, error: undefined });
+    const result = await startLarkLink(orgId);
+    if (bindReqRef.current !== reqId) return;
+    if (result.status === 200 && typeof result.body.code === "string") {
+      setBindState({
+        open: true,
+        loading: false,
+        code: result.body.code,
+        expiresAt: typeof result.body.expiresAt === "string" ? result.body.expiresAt : null,
+      });
+    } else {
+      setBindState({
+        open: true,
+        loading: false,
+        code: null,
+        expiresAt: null,
+        error: errorCopyKey(result.body.error ?? { status: result.status }),
+      });
+    }
+  }
+
+  function closeBindDialog() {
+    bindReqRef.current += 1;
+    setBindState({ open: false, loading: false, code: null, expiresAt: null });
+  }
 
   if (!orgId || (!connection && !loadError)) {
     return <ChannelCardSkeleton />;
@@ -197,7 +233,7 @@ export function LarkChannelCard({ orgId, locale }: { orgId: string | null; local
                   {t("larkUnlinkAccount")}
                 </Button>
               ) : (
-                <Button type="button" size="sm" disabled={busy} onClick={() => setBindOpen(true)}>
+                <Button type="button" size="sm" disabled={busy} onClick={() => void issueBindCode()}>
                   {t("larkLinkAccount")}
                 </Button>
               )}
@@ -229,15 +265,20 @@ export function LarkChannelCard({ orgId, locale }: { orgId: string | null; local
         />
       ) : null}
 
-      {bindOpen && connection?.connected ? (
+      {bindState.open && connection?.connected ? (
         <LarkBindDialog
           orgId={orgId}
           botName={connection.botName ?? "Lark"}
+          loading={bindState.loading}
+          code={bindState.code}
+          expiresAt={bindState.expiresAt}
+          error={bindState.error}
+          onRegenerate={() => void issueBindCode()}
           onLinked={() => {
             void reload();
-            setBindOpen(false);
+            closeBindDialog();
           }}
-          onClose={() => setBindOpen(false)}
+          onClose={closeBindDialog}
         />
       ) : null}
 
@@ -418,45 +459,26 @@ function LarkConfigDialog({
 function LarkBindDialog({
   orgId,
   botName,
+  loading,
+  code,
+  expiresAt,
+  error,
+  onRegenerate,
   onLinked,
   onClose,
 }: {
   orgId: string;
   botName: string;
+  loading: boolean;
+  code: string | null;
+  expiresAt: string | null;
+  error?: TranslationKey;
+  onRegenerate: () => void;
   onLinked: () => void;
   onClose: () => void;
 }) {
   const { t } = useLocale();
-  const [code, setCode] = React.useState<string | null>(null);
-  const [expiresAt, setExpiresAt] = React.useState<string | null>(null);
   const [now, setNow] = React.useState(() => Date.now());
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState<TranslationKey>();
-
-  const [attempt, setAttempt] = React.useState(0);
-
-  React.useEffect(() => {
-    let cancelled = false;
-    void startLarkLink(orgId).then((result) => {
-      if (cancelled) return;
-      setLoading(false);
-      if (result.status === 200 && typeof result.body.code === "string") {
-        setCode(result.body.code);
-        setExpiresAt(typeof result.body.expiresAt === "string" ? result.body.expiresAt : null);
-      } else {
-        setError(errorCopyKey(result.body.error ?? { status: result.status }));
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [orgId, attempt]);
-
-  function regenerate() {
-    setLoading(true);
-    setError(undefined);
-    setAttempt((n) => n + 1);
-  }
 
   React.useEffect(() => {
     if (!expiresAt) return;
@@ -507,7 +529,7 @@ function LarkBindDialog({
         ) : null}
 
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={regenerate} disabled={loading}>
+          <Button type="button" variant="outline" onClick={onRegenerate} disabled={loading}>
             {t("larkRegenerateCode")}
           </Button>
           <Button type="button" onClick={onClose}>

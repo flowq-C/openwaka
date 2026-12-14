@@ -18,9 +18,6 @@ export type LarkConnectionRecord = {
   updatedAt: Date;
 };
 
-const CACHE_TTL_MS = 60_000;
-const byIdCache = new Map<string, { value: LarkConnectionRecord | null; expiresAt: number }>();
-
 function decodeConnection(row: {
   id: string;
   organizationId: string;
@@ -48,23 +45,16 @@ function decodeConnection(row: {
   };
 }
 
-export async function larkConnectionById(id: string, fresh = false): Promise<LarkConnectionRecord | null> {
+/** Always reads live DB state so multi-instance credential updates and disconnects take effect immediately. */
+export async function larkConnectionById(id: string): Promise<LarkConnectionRecord | null> {
   if (!id) return null;
-  if (!fresh) {
-    const cached = byIdCache.get(id);
-    if (cached && cached.expiresAt > Date.now()) return cached.value;
-  }
   const row = await db.query.larkConnection
     .findFirst({ where: { id } })
     .then((found) => found ?? null);
-  const value = decodeConnection(row);
-  const expiresAt = Date.now() + CACHE_TTL_MS;
-  byIdCache.set(id, { value, expiresAt });
-  return value;
+  return decodeConnection(row);
 }
 
 export function invalidateLarkConnections(appId?: string): void {
-  byIdCache.clear();
   invalidateLarkTokenCache(appId);
 }
 

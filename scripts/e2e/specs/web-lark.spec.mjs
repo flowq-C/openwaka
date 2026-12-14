@@ -162,11 +162,17 @@ test("lark: admin configures app on /bots, member links via encrypted webhook, c
     t.assert.equal(await memberLark.getByRole("button", { name: "Settings", exact: true }).count(), 0);
     t.assert.equal(await memberLark.getByRole("button", { name: "Disconnect", exact: true }).count(), 0);
 
+    let bindPosts = 0;
+    memberPage.on("request", (req) => {
+      if (req.method() === "POST" && req.url().endsWith("/channels/lark/binding")) bindPosts += 1;
+    });
+
     await memberLark.getByRole("button", { name: "Link account", exact: true }).click();
     const codeInput = memberPage.locator('input[readonly]').first();
     await codeInput.waitFor();
     const bindCode = await codeInput.inputValue();
     t.assert.match(bindCode, /^WAKA-/);
+    t.assert.equal(bindPosts, 1, "opening the link dialog must issue exactly one binding code POST");
 
     // 4. Send encrypted DM containing bind code to Eve webhook -> member dialog auto-closes & shows Linked!
     const bindWebhook = signWebhook({

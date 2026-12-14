@@ -756,7 +756,7 @@ export function exportDocPdfTool(blobs: () => BlobStore = workspaceBlobStore, pd
         if (!auth.attributes.scheduledOccurrenceId && !(await currentLarkLink(auth, connectionId))) {
           throw new Error("Your Lark account is no longer linked to this chat.");
         }
-        const connection = await larkConnectionById(connectionId, true);
+        const connection = await larkConnectionById(connectionId);
         if (!connection || connection.organizationId !== orgId) {
           throw new Error("Lark workspace is no longer connected.");
         }

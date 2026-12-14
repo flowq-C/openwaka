@@ -181,7 +181,8 @@ export async function getLarkBotInfo(creds: LarkApiCredentials, options?: LarkRe
 
 export type LarkChatInfo = {
   chatType: "p2p" | "group" | string;
-  external: boolean;
+  /** Explicit boolean from Lark API; null when omitted so callers fail closed. */
+  external: boolean | null;
   name?: string;
   chatMode?: string;
 };
@@ -201,7 +202,7 @@ export async function getLarkChatInfo(
   }
   return {
     chatType: data.chat_type,
-    external: data.external === true,
+    external: typeof data.external === "boolean" ? data.external : null,
     name: typeof data.name === "string" ? data.name : undefined,
     chatMode: typeof data.chat_mode === "string" ? data.chat_mode : undefined,
   };

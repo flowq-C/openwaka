@@ -215,7 +215,8 @@ describe("Lark console API routes", () => {
     assert.equal(unlinked.status, 200);
     assert.equal(await larkMemberOf(connRow.id, "ou_member_1"), null);
 
-    // Re-link and verify admin DELETE cascades the binding.
+    // Re-link member, then verify attempting to switch orgId to an appId already owned by otherOrgId
+    // returns 409 and rolls back cleanly without deleting the existing connection or member bindings.
     const started2 = await startBind(
       new Request(`${BASE}/api/orgs/${orgId}/channels/lark/binding`, { method: "POST", headers: { Origin: BASE } }),
       { params: Promise.resolve({ orgId }) },
@@ -223,7 +224,44 @@ describe("Lark console API routes", () => {
     const { code: code2 } = await started2.json() as { code: string };
     assert.equal((await consumeLarkCode(connRow.id, "ou_member_2", code2)).status, "linked");
 
+    const otherAppId = `cli_${randomUUID().replaceAll("-", "").slice(0, 16)}`;
+    setSessionResolverForTests(async () => otherAdminId);
+    const otherSaved = await saveConn(
+      new Request(`${BASE}/api/orgs/${otherOrgId}/channels/lark`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: BASE },
+        body: JSON.stringify({
+          domain: "lark",
+          appId: otherAppId,
+          appSecret: "valid-secret",
+          encryptKey: "enc-key-other",
+          verificationToken: "ver-tok-other",
+        }),
+      }),
+      { params: Promise.resolve({ orgId: otherOrgId }) },
+    );
+    assert.equal(otherSaved.status, 200);
+
     setSessionResolverForTests(async () => adminId);
+    const switchConflict = await saveConn(
+      new Request(`${BASE}/api/orgs/${orgId}/channels/lark`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: BASE },
+        body: JSON.stringify({
+          domain: "lark",
+          appId: otherAppId,
+          appSecret: "valid-secret",
+          encryptKey: "enc-key-123",
+          verificationToken: "ver-tok-123",
+        }),
+      }),
+      { params: Promise.resolve({ orgId }) },
+    );
+    assert.equal(switchConflict.status, 409);
+    assert.equal((await switchConflict.json()).error, "lark_app_in_use");
+    // Original connection and member binding must still be intact.
+    assert.equal((await larkMemberOf(connRow.id, "ou_member_2"))?.orgId, orgId);
+
     const deleted = await deleteConn(
       new Request(`${BASE}/api/orgs/${orgId}/channels/lark`, { method: "DELETE", headers: { Origin: BASE } }),
       { params: Promise.resolve({ orgId }) },

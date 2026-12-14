@@ -54,7 +54,7 @@ export async function currentLarkLink(
   }
   if (expectedConnectionId && connectionId !== expectedConnectionId) return false;
   const [connection, member] = await Promise.all([
-    larkConnectionById(connectionId, true),
+    larkConnectionById(connectionId),
     larkMemberOf(connectionId, openId),
   ]);
   if (!connection || connection.organizationId !== orgId || !member) return false;
@@ -94,7 +94,7 @@ export async function verifyLarkScheduledRun(
         },
       })
       .then((row) => row ?? null),
-    larkConnectionById(connectionId, true),
+    larkConnectionById(connectionId),
     larkMemberOf(connectionId, openId),
   ]);
   return (

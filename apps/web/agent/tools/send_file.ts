@@ -103,7 +103,7 @@ export default defineTool({
         if (!attrs?.scheduledOccurrenceId && !(await currentLarkLink(auth, connectionId))) {
           throw new Error("Your Lark account is no longer linked.");
         }
-        const connection = await larkConnectionById(connectionId, true);
+        const connection = await larkConnectionById(connectionId);
         if (!connection || connection.organizationId !== identity.orgId) {
           throw new Error("Lark workspace is no longer connected.");
         }

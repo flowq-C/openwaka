@@ -64,7 +64,7 @@ async function larkRoom(auth: MemberAuth, signal: AbortSignal): Promise<ChatAudi
   } else if (!(await currentLarkLink(auth.current, connectionId))) {
     return unknown;
   }
-  const connection = await larkConnectionById(connectionId, true);
+  const connection = await larkConnectionById(connectionId);
   if (!connection || connection.organizationId !== identity.orgId) return unknown;
   const info = await getLarkChatInfo(
     { domain: connection.domain, appId: connection.appId, appSecret: connection.appSecret },
@@ -77,7 +77,9 @@ async function larkRoom(auth: MemberAuth, signal: AbortSignal): Promise<ChatAudi
   }
   if (info.chatType === "group") {
     if (attrs.larkChatType === "p2p") return unknown;
-    return { audience: info.external ? "external" : "private", room: [connectionId, chatId] };
+    if (info.external === false) return { audience: "private", room: [connectionId, chatId] };
+    if (info.external === true) return { audience: "external", room: [connectionId, chatId] };
+    return unknown;
   }
   return unknown;
 }
