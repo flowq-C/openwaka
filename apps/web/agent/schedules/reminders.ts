@@ -1,5 +1,6 @@
 import { defineSchedule } from "eve/schedules";
 
+import lark from "../channels/lark";
 import slack from "../channels/slack";
 import telegram from "../channels/telegram";
 import web from "../channels/web";
@@ -24,6 +25,14 @@ export default defineSchedule({
             return to(slack, slackThreadTarget(target.threadId)).send(text, options);
           case "telegram":
             return to(telegram, { chatId: target.telegramUserId }).send(text, options);
+          case "lark":
+            return to(lark, {
+              connectionId: target.larkConnectionId,
+              chatId: target.larkChatId,
+              chatType: target.larkRootId ? "group" : "p2p",
+              rootId: target.larkRootId,
+              openId: target.larkOpenId,
+            }).send(text, options);
           case "whatsapp":
             return to(whatsapp, { adapterName: "whatsapp", threadId: target.threadId }).send(text, options);
         }

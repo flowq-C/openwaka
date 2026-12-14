@@ -113,6 +113,7 @@ test("runtimeCapabilities exposes memberRole, teamAdmins (name + email), and cha
   assert.deepEqual(adminCaps.chatApps, {
     slack: { configured: true, connected: false },
     telegram: { configured: true, linked: false },
+    lark: { connected: false, linked: false },
   });
 
   const memberCaps = await runtimeCapabilities(webCtx(memberUserId, regularMemberId).session.auth, signal);

@@ -6,12 +6,13 @@ import { useId } from "react";
 // Slack: OOMOL's integration catalog file (static.oomol.com/logo/third-party/).
 
 /** Chat apps with a logo here. */
-export type BrandChannelId = "whatsapp" | "telegram" | "slack";
+export type BrandChannelId = "whatsapp" | "telegram" | "slack" | "lark";
 
 /** The channel's logo; className sets the size (for example h-5 w-5). */
 export function ChannelLogo({ id, className }: { id: BrandChannelId; className?: string }) {
   if (id === "telegram") return <TelegramLogo className={className} />;
   if (id === "slack") return <SlackLogo className={className} />;
+  if (id === "lark") return <LarkLogo className={className} />;
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
       <path
@@ -56,6 +57,38 @@ function SlackLogo({ className }: { className?: string }) {
       <path fill="#2EB67D" d="M94.3322 47.114C94.3322 54.5147 88.2866 60.5603 80.8859 60.5603C73.4853 60.5603 67.4397 54.5147 67.4397 47.114V13.4463C67.4397 6.0456 73.4853 0 80.8859 0C88.2866 0 94.3322 6.0456 94.3322 13.4463V47.114Z" />
       <path fill="#ECB22E" d="M80.8859 101.107C88.2866 101.107 94.3322 107.153 94.3322 114.554C94.3322 121.954 88.2866 128 80.8859 128C73.4853 128 67.4397 121.954 67.4397 114.554V101.107H80.8859Z" />
       <path fill="#ECB22E" d="M80.8859 94.3323C73.4853 94.3323 67.4397 88.2866 67.4397 80.886C67.4397 73.4853 73.4853 67.4397 80.8859 67.4397H114.554C121.954 67.4397 128 73.4853 128 80.886C128 88.2866 121.954 94.3323 114.554 94.3323H80.8859Z" />
+    </svg>
+  );
+}
+
+function LarkLogo({ className }: { className?: string }) {
+  const gradMain = useId();
+  const gradWing = useId();
+  return (
+    <svg viewBox="0 0 128 128" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={gradMain} x1="12%" y1="15%" x2="88%" y2="85%">
+          <stop offset="0%" stopColor="#00D6B9" />
+          <stop offset="100%" stopColor="#3370FF" />
+        </linearGradient>
+        <linearGradient id={gradWing} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#3370FF" />
+          <stop offset="100%" stopColor="#1456F0" />
+        </linearGradient>
+      </defs>
+      <path
+        fill={`url(#${gradMain})`}
+        d="M21 26.5c0-3.2 3.5-5.2 6.2-3.5l76.8 48.2c2.8 1.8 2.4 6-.7 7.1l-33.5 11.7c-1.5.5-3.1.2-4.3-.8L22.5 52.8c-1-1-1.5-2.3-1.5-3.6V26.5Z"
+      />
+      <path
+        fill={`url(#${gradWing})`}
+        d="M21 56.2c0-2.9 3.3-4.6 5.7-2.9l45.2 32.1c1.8 1.3 1.7 4-.2 5.1L34.4 111c-2.6 1.5-5.9-.4-5.9-3.4V78.2c0-1.5-.6-3-1.7-4l-4.2-4c-1-.9-1.6-2.3-1.6-3.7V56.2Z"
+      />
+      <path
+        fill="#00B69B"
+        d="M42.8 54.4 103.6 71.8c3.1.9 3.4 5.1.4 6.4l-34.2 14.8-27-38.6Z"
+        opacity="0.88"
+      />
     </svg>
   );
 }

@@ -109,7 +109,7 @@ function withAccount(action: string, account: string, locale: Locale) {
   return locale === "zh" ? account + action + "？" : action + account + "?";
 }
 
-const limits: Record<string, number> = { "waka-web": Infinity, "waka-telegram": 3900, "waka-slack": 2800, "waka-whatsapp": 1024 };
+const limits: Record<string, number> = { "waka-web": Infinity, "waka-telegram": 3900, "waka-slack": 2800, "waka-lark": 3900, "waka-whatsapp": 1024 };
 function fits(prompt: string, channel: string) {
   const length = channel === "waka-slack" ? prompt.replace(/[<>&]/g, "xxxxx").length : prompt.length;
   return length <= (limits[channel] ?? 1024);

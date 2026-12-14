@@ -14,7 +14,14 @@ type Grants = Partial<Record<MemorySlot, Grant>>;
  * Conversation memory for a turn. A scheduled run reads but never writes it. A task-mode run (isolated) reads
  * organization memory and, in a 1:1 chat, the member's personal memory, but not the room's channel memory.
  */
-export function memoryGrants(identity: SessionIdentity, audience: SlackAudience, scheduled: boolean, room?: [string, string], isolated = false): Grants {
+export function memoryGrants(
+  identity: SessionIdentity,
+  audience: SlackAudience,
+  scheduled: boolean,
+  room?: [string, string],
+  isolated = false,
+  roomPlatform: "slack" | "lark" = "slack",
+): Grants {
   const { orgId, memberId } = identity;
   const grants: Grants = {};
   if (teamAudience(audience)) {
@@ -22,7 +29,7 @@ export function memoryGrants(identity: SessionIdentity, audience: SlackAudience,
   }
   if (!memberId) return grants;
   if (audience === "direct") grants.personal = { scope: [orgId, memberId], writable: !scheduled };
-  else if (room && !isolated) grants.channel = { scope: [orgId, "slack", ...room], writable: !scheduled };
+  else if (room && !isolated) grants.channel = { scope: [orgId, roomPlatform, ...room], writable: !scheduled };
   return grants;
 }
 
@@ -84,8 +91,17 @@ async function authorizedGrants(auth: MemberAuth, signal: AbortSignal, fresh = f
     signal.throwIfAborted();
     const { audience, room } = await chatAudience(auth, fresh ? undefined : signal);
     if (!room) return {};
-    const grants = memoryGrants(identity, audience, scheduled, room, isolated);
+    const grants = memoryGrants(identity, audience, scheduled, room, isolated, "slack");
     if (slackOnly) delete grants.personal;
+    const task = scheduled ? await taskGrant(orgId, attrs, audience) : undefined;
+    if (task) grants.task = task;
+    return grants;
+  }
+  if (principal.authenticator === "waka-lark") {
+    signal.throwIfAborted();
+    const { audience, room } = await chatAudience(auth, fresh ? undefined : signal);
+    if (audience === "unknown" || audience === "external") return {};
+    const grants = memoryGrants(identity, audience, scheduled, room, isolated, "lark");
     const task = scheduled ? await taskGrant(orgId, attrs, audience) : undefined;
     if (task) grants.task = task;
     return grants;

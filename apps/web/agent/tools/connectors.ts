@@ -91,7 +91,7 @@ function sameMemberConnectorResponder({ request: { principal: requester }, respo
 }
 type ActionResult = { ok: true; service: string; account: string; operationType: string; result: { output: unknown } };
 /** Chats that can show a private sign-in link. */
-const CHAT_CONNECT_CHANNELS = new Set(["waka-slack", "waka-web", "waka-telegram", "waka-whatsapp"]);
+const CHAT_CONNECT_CHANNELS = new Set(["waka-slack", "waka-web", "waka-telegram", "waka-whatsapp", "waka-lark"]);
 
 /** Provider rejections and action failures immediately following a successful sign-in. */
 type ActionFailedResult = { ok: false; status: "action_failed"; service: string; account: string; error: string; httpStatus?: number; detail?: string };

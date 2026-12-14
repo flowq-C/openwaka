@@ -1,4 +1,4 @@
-import { readWhatsappSettings, telegramThreadId, webThreadId, whatsappThreadId, type ChatType } from "@waka/db";
+import { larkThreadId, readWhatsappSettings, telegramThreadId, webThreadId, whatsappThreadId, type ChatType } from "@waka/db";
 
 /** Who an Eve session acts for. Set by chat channels and scheduled runs. */
 export type SessionIdentity = { orgId: string; userId: string | null; memberId: string | null };
@@ -9,12 +9,12 @@ export function sessionIdentity(auth: { current?: { attributes?: Record<string, 
   return { orgId: a.orgId, userId: typeof a.userId === "string" ? a.userId : null, memberId: typeof a.memberId === "string" ? a.memberId : null };
 }
 
-export const reminderChannelNames = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack", web: "Web chat" } as const;
+export const reminderChannelNames = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack", lark: "Lark", web: "Web chat" } as const;
 
 export function reminderChatOf(auth: { authenticator: string; attributes: Record<string, unknown> } | null | undefined):
   { platform: keyof typeof reminderChannelNames; channelId: string; chatType: ChatType } | null {
   if (!auth) return null;
-  const { waUserId, telegramUserId, slackThreadId, memberId, webThreadId: threadId } = auth.attributes;
+  const { waUserId, telegramUserId, slackThreadId, memberId, webThreadId: threadId, larkConnectionId, larkChatId, larkChatType, larkRootId } = auth.attributes;
   switch (auth.authenticator) {
     case "waka-web":
       return typeof memberId === "string" && threadId === webThreadId(memberId)
@@ -28,6 +28,12 @@ export function reminderChatOf(auth: { authenticator: string; attributes: Record
       return typeof slackThreadId === "string"
         ? { platform: "slack", channelId: slackThreadId, chatType: slackThreadId.startsWith("D") ? "p2p" : "group" }
         : null;
+    case "waka-lark": {
+      if (typeof larkConnectionId !== "string" || typeof larkChatId !== "string") return null;
+      const root = typeof larkRootId === "string" ? larkRootId : "";
+      const chatType: ChatType = larkChatType === "group" ? "group" : "p2p";
+      return { platform: "lark", channelId: larkThreadId(larkConnectionId, larkChatId, root), chatType };
+    }
     case "waka-whatsapp": {
       const phoneId = readWhatsappSettings()?.phoneNumberId;
       return phoneId && typeof waUserId === "string"
@@ -42,6 +48,7 @@ export function reminderChatOf(auth: { authenticator: string; attributes: Record
 export function reminderChannelName(authenticator: string) {
   if (authenticator === "waka-slack") return reminderChannelNames.slack;
   if (authenticator === "waka-telegram") return reminderChannelNames.telegram;
+  if (authenticator === "waka-lark") return reminderChannelNames.lark;
   if (authenticator === "waka-web") return reminderChannelNames.web;
   return reminderChannelNames.whatsapp;
 }

@@ -33,6 +33,9 @@ const REASON_KEYS = {
   whatsapp_not_paired: "remindersReasonWhatsappNotPaired",
   whatsapp_awaiting_reply: "remindersReasonWhatsappAwaitingReply",
   whatsapp_window_closed: "remindersReasonWhatsappWindowClosed",
+  lark_not_configured: "remindersReasonLarkNotConfigured",
+  lark_not_linked: "remindersReasonLarkNotLinked",
+  lark_task_audience_unavailable: "remindersReasonLarkAudienceUnavailable",
 } as const;
 
 export type ReasonCopyKey = (typeof REASON_KEYS)[keyof typeof REASON_KEYS] | "remindersReasonGeneric";
@@ -119,6 +122,9 @@ export function qrCountdown(expiresAt: string | null, now: number): string | nul
 export function userFacingChannelName(value: string | null | undefined, locale: Locale): string {
   const raw = (value ?? "").trim().toLowerCase();
   if (raw === "whatsapp") return "WhatsApp";
+  if (raw === "telegram") return "Telegram";
+  if (raw === "slack") return "Slack";
+  if (raw === "lark") return "Lark";
   if (raw === "web") return deliveryChannelName("web", locale);
   return locale === "zh" ? "未指定" : locale === "pt-BR" ? "Não definido" : "Not set";
 }

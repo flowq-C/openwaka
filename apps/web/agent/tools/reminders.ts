@@ -35,6 +35,7 @@ import { DEFAULT_AISA_TURN_CAP_MICROS, formatAisaUsd, latestTurnAisaQuote, type 
 import { chatAudience, requireTeamAudience, teamAudience } from "../lib/chat-audience";
 import { memberPreferences } from "../lib/member-preferences";
 import { reminderChannelNames, reminderChatOf } from "../lib/identity";
+import { currentLarkLink } from "../lib/lark-auth";
 import { checkSlackScheduledMember } from "../lib/slack-auth";
 import { currentTelegramLink } from "../lib/telegram-auth";
 import { checkScheduledRecipient } from "../lib/whatsapp-auth";
@@ -303,6 +304,11 @@ async function reminderActor(auth: MemberAuth, visibility?: "org" | "personal") 
         throw new Error("Your Telegram account is no longer linked.");
       }
       break;
+    case "lark":
+      if (!await currentLarkLink(auth.current)) {
+        throw new Error("Your Lark account is no longer linked.");
+      }
+      break;
     case "slack":
       await checkSlackScheduledMember(scope.orgId, scope.userId, scope.memberId);
       break;
@@ -331,7 +337,7 @@ async function lookup(actor: { organizationId: string; userId: string; role?: st
 function view(task: Task) {
   const schedule = scheduleFromColumns(task);
   const platform = task.chat?.platform;
-  const destination = platform === "slack" ? "Slack thread" : platform === "web" ? "creator's Web chat" :
+  const destination = platform === "slack" ? "Slack thread" : platform === "lark" ? "Lark chat" : platform === "web" ? "creator's Web chat" :
     `creator's ${platform === "telegram" ? reminderChannelNames.telegram : reminderChannelNames.whatsapp} chat`;
   return {
     id: task.id, title: task.title, instruction: task.instruction, status: task.status,

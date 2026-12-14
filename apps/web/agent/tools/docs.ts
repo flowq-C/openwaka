@@ -34,6 +34,9 @@ import { chatAudience, requireTeamAudience, teamAudience } from "../lib/chat-aud
 import { docPdfDelivery } from "../lib/doc-export";
 import { reminderChatOf } from "../lib/identity";
 import { hasSlackReview, stageSlackDoc } from "../lib/slack-external-review";
+import { sendLarkAttachment } from "../../lib/lark-api";
+import { larkConnectionById } from "../../lib/lark-connection";
+import { currentLarkLink } from "../lib/lark-auth";
 import { currentTelegramLink } from "../lib/telegram-auth";
 import { memberScope, needsUserApproval, parseToolInput, requireMember, WRITE_UNKNOWN } from "../lib/tool-support";
 import { CHAT_FILE_LIMIT, sandboxFilePath } from "../lib/whatsapp-files";
@@ -739,6 +742,36 @@ export function exportDocPdfTool(blobs: () => BlobStore = workspaceBlobStore, pd
       } else if (auth?.authenticator === "waka-telegram" && typeof telegramChatId === "string") {
         if (!await currentTelegramLink(auth, telegramChatId)) throw new Error("Your Telegram account is no longer linked to this chat.");
         await sendTelegramDocument(telegramChatId, filename, found.bytes, ctx.abortSignal);
+      } else if (auth?.authenticator === "waka-lark") {
+        const connectionId = ctx.channel?.metadata.connectionId;
+        const chatId = ctx.channel?.metadata.chatId;
+        const chatType = ctx.channel?.metadata.chatType;
+        const replyToMessageId = typeof ctx.channel?.metadata.replyToMessageId === "string" && ctx.channel.metadata.replyToMessageId
+          ? ctx.channel.metadata.replyToMessageId
+          : undefined;
+        if (typeof connectionId !== "string" || typeof chatId !== "string" ||
+            connectionId !== auth.attributes.larkConnectionId || chatId !== auth.attributes.larkChatId) {
+          throw new Error("There is no Lark chat to send this file to.");
+        }
+        if (!auth.attributes.scheduledOccurrenceId && !(await currentLarkLink(auth, connectionId))) {
+          throw new Error("Your Lark account is no longer linked to this chat.");
+        }
+        const connection = await larkConnectionById(connectionId, true);
+        if (!connection || connection.organizationId !== orgId) {
+          throw new Error("Lark workspace is no longer connected.");
+        }
+        await sendLarkAttachment(
+          { domain: connection.domain, appId: connection.appId, appSecret: connection.appSecret },
+          {
+            chatId,
+            replyToMessageId: chatType === "group" ? replyToMessageId : undefined,
+            replyInThread: chatType === "group" && Boolean(replyToMessageId),
+            filename,
+            data: Buffer.from(found.bytes),
+            mimeType: "application/pdf",
+          },
+          { signal: ctx.abortSignal },
+        );
       }
       return { docId, ...selection, filename, url: url.href };
     },

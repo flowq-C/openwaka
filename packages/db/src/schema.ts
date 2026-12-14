@@ -245,6 +245,60 @@ export const invitation = pgTable("invitation", {
   index("invitation_organizationId_idx").on(table.organizationId),
 ]);
 
+export const larkConnection = pgTable("lark_connection", {
+  id: text().primaryKey().$defaultFn(cuid),
+  organizationId: text().notNull(),
+  domain: text().default("lark").notNull(),
+  appId: text().notNull(),
+  appSecretSealed: text().notNull(),
+  encryptKeySealed: text().notNull(),
+  verificationTokenSealed: text().notNull(),
+  botOpenId: text().notNull(),
+  botName: text().notNull(),
+  createdById: text(),
+  createdAt: timestamp({ precision: 3 }).default(sql`CURRENT_TIMESTAMP`).notNull(),
+  updatedAt: timestamp({ precision: 3 }).notNull().$onUpdate(() => new Date()),
+}, (table) => [
+  foreignKey({
+    columns: [table.createdById],
+    foreignColumns: [user.id],
+    name: "lark_connection_createdById_fkey"
+  }).onUpdate("cascade").onDelete("set null"),
+  foreignKey({
+    columns: [table.organizationId],
+    foreignColumns: [organization.id],
+    name: "lark_connection_organizationId_fkey"
+  }).onUpdate("cascade").onDelete("cascade"),
+  uniqueIndex("lark_connection_organizationId_key").on(table.organizationId),
+  uniqueIndex("lark_connection_domain_appId_key").on(table.domain, table.appId),
+  check("lark_connection_domain_check", sql`(domain = ANY (ARRAY['lark'::text, 'feishu'::text]))`),
+]);
+
+export const larkBinding = pgTable("lark_binding", {
+  memberId: text().primaryKey(),
+  larkConnectionId: text().notNull(),
+  larkOpenId: text(),
+  codeHash: text(),
+  codeExpiresAt: timestamp({ precision: 3 }),
+  boundAt: timestamp({ precision: 3 }),
+}, (table) => [
+  foreignKey({
+    columns: [table.memberId],
+    foreignColumns: [member.id],
+    name: "lark_binding_memberId_fkey"
+  }).onUpdate("cascade").onDelete("cascade"),
+  foreignKey({
+    columns: [table.larkConnectionId],
+    foreignColumns: [larkConnection.id],
+    name: "lark_binding_larkConnectionId_fkey"
+  }).onUpdate("cascade").onDelete("cascade"),
+  uniqueIndex("lark_binding_codeHash_key").on(table.codeHash),
+  uniqueIndex("lark_binding_connection_openId_key").on(table.larkConnectionId, table.larkOpenId),
+  check("lark_binding_code_check", sql`(("codeHash" IS NULL) = ("codeExpiresAt" IS NULL))`),
+  check("lark_binding_linked_check", sql`(("larkOpenId" IS NULL) = ("boundAt" IS NULL))`),
+  check("lark_binding_state_check", sql`(("larkOpenId" IS NOT NULL) OR ("codeHash" IS NOT NULL))`),
+]);
+
 export const mcpServer = pgTable("mcp_server", {
   id: text().primaryKey().$defaultFn(cuid),
   organizationId: text().notNull(),

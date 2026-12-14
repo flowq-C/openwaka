@@ -2,6 +2,7 @@ import { db } from "@waka/db";
 import type { z } from "zod";
 
 import { reminderChannelName, sessionIdentity } from "./identity";
+import { currentLarkLink, verifyLarkScheduledRun } from "./lark-auth";
 import { verifySlackScheduledRun } from "./slack-auth";
 import { currentTelegramLink, verifyTelegramScheduledRun } from "./telegram-auth";
 import { verifyWebScheduledRun } from "./web-scheduled";
@@ -48,6 +49,12 @@ export async function requireMember(auth: MemberAuth) {
       }
       return scope;
     }
+    if (auth.current?.authenticator === "waka-lark") {
+      if (!await verifyLarkScheduledRun(auth.current, attrs.scheduledSegmentId)) {
+        throw new Error("This scheduled run has no verified Lark recipient.");
+      }
+      return scope;
+    }
     if (typeof attrs.waUserId !== "string") {
       throw new Error("This scheduled run has no verified WhatsApp recipient.");
     }
@@ -58,6 +65,9 @@ export async function requireMember(auth: MemberAuth) {
     if (auth.current?.authenticator === "waka-telegram" &&
         (typeof attrs?.telegramUserId !== "string" || !await currentTelegramLink(auth.current, attrs.telegramUserId))) {
       throw new Error("Your Telegram account is no longer linked.");
+    }
+    if (auth.current?.authenticator === "waka-lark" && !await currentLarkLink(auth.current)) {
+      throw new Error("Your Lark account is no longer linked.");
     }
   }
   return scope;

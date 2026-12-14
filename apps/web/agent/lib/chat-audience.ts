@@ -1,6 +1,9 @@
 import { db } from "@waka/db";
 
+import { getLarkChatInfo } from "../../lib/lark-api";
+import { larkConnectionById } from "../../lib/lark-connection";
 import { slackConnectionForTeam } from "../../lib/slack-connection";
+import { currentLarkLink } from "./lark-auth";
 import { slackThreadTarget } from "./slack-auth";
 import { readSlackRoom, verifiedSlackAudience, type SlackAudience } from "./slack-channel-meta";
 import { resolveSlackMember, scheduledSlackMember } from "./slack-member";
@@ -47,17 +50,52 @@ async function slackRoom(auth: MemberAuth, signal: AbortSignal): Promise<ChatAud
   return { audience, room: [team, channelId] };
 }
 
+async function larkRoom(auth: MemberAuth, signal: AbortSignal): Promise<ChatAudience> {
+  const identity = memberScope(auth);
+  const attrs = auth.current?.attributes;
+  if (!identity || !attrs || typeof attrs.larkConnectionId !== "string" || typeof attrs.larkChatId !== "string") {
+    return unknown;
+  }
+  const connectionId = attrs.larkConnectionId;
+  const chatId = attrs.larkChatId;
+  const scheduled = !!attrs.scheduledOccurrenceId;
+  if (scheduled) {
+    await requireMember(auth);
+  } else if (!(await currentLarkLink(auth.current, connectionId))) {
+    return unknown;
+  }
+  const connection = await larkConnectionById(connectionId, true);
+  if (!connection || connection.organizationId !== identity.orgId) return unknown;
+  const info = await getLarkChatInfo(
+    { domain: connection.domain, appId: connection.appId, appSecret: connection.appSecret },
+    chatId,
+    { signal },
+  );
+  if (info.chatType === "p2p") {
+    if (attrs.larkChatType === "group") return unknown;
+    return { audience: "direct" };
+  }
+  if (info.chatType === "group") {
+    if (attrs.larkChatType === "p2p") return unknown;
+    return { audience: info.external ? "external" : "private", room: [connectionId, chatId] };
+  }
+  return unknown;
+}
+
 // Share directory reads for one principal and turn. Execution and delivery omit the cache key.
 const reads = new WeakMap<object, WeakMap<object, Promise<ChatAudience>>>();
 export async function chatAudience(auth: MemberAuth, readScope?: AbortSignal | { id: string } | null): Promise<ChatAudience> {
   const principal = auth.current;
   if (!principal) return unknown;
-  if (principal.authenticator !== "waka-slack") {
+  if (principal.authenticator !== "waka-slack" && principal.authenticator !== "waka-lark") {
     return ["waka-web", "waka-telegram", "waka-whatsapp"].includes(principal.authenticator) ? { audience: "direct" } : unknown;
   }
   const signal = readScope instanceof AbortSignal ? readScope : undefined;
   signal?.throwIfAborted();
-  const read = () => slackRoom(auth, signal ?? new AbortController().signal).catch(() => {
+  const read = () => (principal.authenticator === "waka-lark"
+    ? larkRoom(auth, signal ?? new AbortController().signal)
+    : slackRoom(auth, signal ?? new AbortController().signal)
+  ).catch(() => {
     signal?.throwIfAborted();
     return unknown;
   });
@@ -84,5 +122,13 @@ export async function requireScheduledSlackAudience(auth: MemberAuth) {
   const visibility = auth.current?.attributes.scheduledVisibility;
   if (!teamAudience(audience) || (visibility !== "org" && audience !== "direct")) {
     throw new Error("slack_task_audience_unavailable");
+  }
+}
+
+export async function requireScheduledLarkAudience(auth: MemberAuth) {
+  const { audience } = await chatAudience(auth);
+  const visibility = auth.current?.attributes.scheduledVisibility;
+  if (!teamAudience(audience) || (visibility !== "org" && audience !== "direct")) {
+    throw new Error("lark_task_audience_unavailable");
   }
 }

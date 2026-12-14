@@ -1,6 +1,7 @@
 import {
   db,
   describeInstant,
+  larkMemberOf,
   pollDueReminders,
   scheduledTriggerParts,
   startScheduledTurn,
@@ -12,7 +13,8 @@ import {
 import { and, eq } from "drizzle-orm";
 import { formatAisaUsd } from "../tools/aisa";
 import { reminderChannelNames } from "./identity";
-import { requireScheduledSlackAudience } from "./chat-audience";
+import { requireScheduledLarkAudience, requireScheduledSlackAudience } from "./chat-audience";
+import { larkAuth } from "./lark-auth";
 import { checkSlackScheduledMember } from "./slack-auth";
 import { telegramAuth } from "./telegram-auth";
 import { checkScheduledRecipient, memberAuth } from "./whatsapp-auth";
@@ -60,6 +62,11 @@ export function scheduledSessionAddress(
     case "telegram": {
       const boundAt = attrs?.telegramBoundAt;
       if (typeof boundAt !== "string" || !boundAt) throw new Error("Telegram session requires a linked member");
+      return JSON.stringify([address, memberId, boundAt]);
+    }
+    case "lark": {
+      const boundAt = attrs?.larkBoundAt;
+      if (typeof boundAt !== "string" || !boundAt) throw new Error("Lark session requires a linked member");
       return JSON.stringify([address, memberId, boundAt]);
     }
   }
@@ -146,6 +153,19 @@ export async function dispatchDueReminders(send: Dispatch, now = new Date(), { r
         const slackTeamId = await checkSlackScheduledMember(target.organizationId, target.userId, target.memberId);
         auth = memberAuth("waka-slack", memberIdentity, { ...extra, slackTeamId });
         await requireScheduledSlackAudience({ current: auth });
+      } else if (target.platform === "lark") {
+        const member = await larkMemberOf(target.larkConnectionId, target.larkOpenId);
+        if (!member || member.orgId !== target.organizationId || member.memberId !== target.memberId || member.userId !== target.userId) {
+          throw new Error("lark_not_linked");
+        }
+        const chatType = target.larkRootId ? "group" : "p2p";
+        auth = larkAuth(
+          member,
+          { chatId: target.larkChatId, chatType, rootId: target.larkRootId },
+          extra,
+          job.visibility === "org",
+        );
+        await requireScheduledLarkAudience({ current: auth });
       } else if (target.platform === "web") {
         auth = memberAuth("waka-web", memberIdentity, { ...extra, webThreadId: target.threadId, webRecipientUserId: target.userId });
       } else {
@@ -154,7 +174,7 @@ export async function dispatchDueReminders(send: Dispatch, now = new Date(), { r
       }
       await send({ occurrenceId, target, title: job.title, text: scheduledTriggerText(job), auth });
     } catch (error) {
-      const reason = error instanceof Error && /^(whatsapp|telegram|slack)_[a-z_]+$/.test(error.message) ? error.message : null;
+      const reason = error instanceof Error && /^(whatsapp|telegram|slack|lark)_[a-z_]+$/.test(error.message) ? error.message : null;
       // An admission without a receipt is ambiguous. Keep the existing unknown outcome and never dispatch it again.
       if (reason) {
         await db

@@ -97,6 +97,16 @@ export function startWhatsappLink(orgId: string) { return sendJson(`/api/orgs/${
 
 export function readSlackConnection(orgId: string) { return getJson(`/api/orgs/${orgId}/channels/slack`); }
 
+export function readLarkConnection(orgId: string) { return getJson(`/api/orgs/${orgId}/channels/lark`); }
+export function saveLarkConnection(
+  orgId: string,
+  payload: { domain: "lark" | "feishu"; appId: string; appSecret: string; encryptKey: string; verificationToken: string },
+) {
+  return sendJson(`/api/orgs/${orgId}/channels/lark`, "POST", payload);
+}
+export function startLarkLink(orgId: string) { return sendJson(`/api/orgs/${orgId}/channels/lark/binding`, "POST"); }
+export function unlinkLarkAccount(orgId: string) { return sendJson(`/api/orgs/${orgId}/channels/lark/binding`, "DELETE"); }
+
 export async function unbindOrgChannel(orgId: string, platform: string) {
   return sendJson(`/api/orgs/${orgId}/channels/${platform}`, "DELETE");
 }

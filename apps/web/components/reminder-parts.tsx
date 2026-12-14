@@ -102,6 +102,7 @@ export function useReminderCopy() {
     if (item.channel === "web") return t("remindersChannelWeb");
     if (item.channel === "slack") return t("remindersTargetSlack");
     if (item.channel === "telegram") return "Telegram";
+    if (item.channel === "lark") return "Lark";
     if (item.chatId) return t("remindersTargetWhatsappP2p");
     return item.mine || !item.createdBy
       ? t("remindersTargetWhatsapp")

@@ -63,6 +63,7 @@ export async function runtimeCapabilities(auth: MemberAuth, signal: AbortSignal)
     with: {
       user: { columns: { email: true } },
       telegramBinding: { columns: { boundAt: true } },
+      larkBinding: { columns: { boundAt: true } },
     },
   });
   if (!member) throw new Error("A current workspace member is required.");
@@ -70,7 +71,7 @@ export async function runtimeCapabilities(auth: MemberAuth, signal: AbortSignal)
   const slackOnly = isSlackPlaceholderEmail(member.user.email);
   const personal = audience === "direct" && !slackOnly;
   const connectorConfigured = !!oomolTeamConfigFromEnv(process.env);
-  const [connectors, mcpServers, skills, memory, teamAdmins, slackConnection] = await Promise.all([
+  const [connectors, mcpServers, skills, memory, teamAdmins, slackConnection, larkConnection] = await Promise.all([
     !connectorConfigured ? { status: "unavailable" as const, reason: "not_configured" } : snapshot(async () => {
       const accounts = await listConnectionAccounts(orgId, undefined, personal ? userId : null);
       return { accounts: accounts.map(({ provider, label, scope, status }) => ({ provider, name: label, scope, status })) };
@@ -91,6 +92,10 @@ export async function runtimeCapabilities(auth: MemberAuth, signal: AbortSignal)
       where: { organizationId: orgId },
       columns: { slackTeamName: true },
     }).then((row) => row ?? null),
+    db.query.larkConnection.findFirst({
+      where: { organizationId: orgId },
+      columns: { botName: true, domain: true },
+    }).then((row) => row ?? null),
   ]);
   return {
     channel, audience, chatType: chat?.chatType, accountStatus: slackOnly ? "slack_only_unlinked" : "linked_member",
@@ -104,6 +109,11 @@ export async function runtimeCapabilities(auth: MemberAuth, signal: AbortSignal)
       telegram: {
         configured: Boolean(telegramBotToken()),
         ...(audience === "direct" && { linked: Boolean(member.telegramBinding?.boundAt) }),
+      },
+      lark: {
+        connected: Boolean(larkConnection),
+        ...(larkConnection ? { botName: larkConnection.botName, domain: larkConnection.domain } : {}),
+        ...(audience === "direct" && { linked: Boolean(member.larkBinding?.boundAt) }),
       },
     },
     personalConnectorsVisibility: personal ? "visible" : slackOnly ? "requires_link" : "dm_only",

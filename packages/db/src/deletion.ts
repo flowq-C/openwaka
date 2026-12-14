@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 
 import { CHARGE_ROW_ID_PREFIX, UNATTRIBUTED_CHARGE_CHANNEL, webThreadId } from "./chat";
+import { parseLarkThreadId } from "./lark-binding";
 import { poolSlots } from "./pool-slots";
 import { db as database, transaction, type Database } from "./client";
 import type { ObjectStore } from "./object-store";
@@ -242,9 +243,13 @@ export function collectOrgMemoryKeys(
   }
   const slackChannels = new Set<string>(input.slackChannelIds);
   for (const chat of input.chats) {
-    if (chat.platform !== "slack") continue;
-    const ch = slackChannelFromChat(chat.channelId);
-    if (ch) slackChannels.add(ch);
+    if (chat.platform === "slack") {
+      const ch = slackChannelFromChat(chat.channelId);
+      if (ch) slackChannels.add(ch);
+    } else if (chat.platform === "lark") {
+      const parsed = parseLarkThreadId(chat.channelId);
+      if (parsed) keys.add(resolveKey("channel", [orgId, "lark", parsed.connectionId, parsed.chatId]));
+    }
   }
   for (const teamId of input.slackTeamIds) {
     for (const channelId of slackChannels) {
@@ -258,7 +263,7 @@ export function collectOrgMemoryKeys(
       ? (chatById.has(reminder.chatId) ? [chatById.get(reminder.chatId)!] : [])
       : whatsappChats;
     for (const chat of targets) {
-      const audiences = chat.platform === "slack" ? TASK_AUDIENCES : (["direct"] as const);
+      const audiences = chat.platform === "slack" || chat.platform === "lark" ? TASK_AUDIENCES : (["direct"] as const);
       for (const visibility of ["personal", "org"] as const) {
         for (const audience of audiences) {
           keys.add(resolveKey("task", [orgId, reminder.id, visibility, chat.platform, audience, chat.id]));
@@ -288,7 +293,7 @@ export function collectMemberMemoryKeys(
       ? (chatById.has(reminder.chatId) ? [chatById.get(reminder.chatId)!] : [])
       : whatsappChats;
     for (const chat of targets) {
-      const audiences = chat.platform === "slack" ? TASK_AUDIENCES : (["direct"] as const);
+      const audiences = chat.platform === "slack" || chat.platform === "lark" ? TASK_AUDIENCES : (["direct"] as const);
       for (const audience of audiences) {
         keys.add(resolveKey("task", [input.orgId, reminder.id, "personal", chat.platform, audience, chat.id]));
       }
@@ -460,6 +465,20 @@ export async function deleteOrganizationDatabaseRecords(
   return transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`waka:delete-org-tx:${orgId}`}, 0))`);
     await deleteChatStateForMembers(tx, { memberIds: input.memberIds, waUserIds: input.waUserIds });
+    const larkConns = await tx.query.larkConnection.findMany({
+      where: { organizationId: orgId },
+      columns: { id: true },
+    });
+    for (const conn of larkConns) {
+      const prefix = `${conn.id}:`;
+      const rebindNamespace = `rebind:lark:${conn.id}`;
+      await tx.execute(sql`
+        DELETE FROM chat_state_cache
+        WHERE key_prefix IN ('lark-event', 'lark-card', 'lark-batch-selection')
+          AND left(cache_key, ${prefix.length}) = ${prefix}
+      `);
+      await tx.execute(sql`DELETE FROM "verification" WHERE identifier = ${rebindNamespace}`);
+    }
     await tx.execute(sql`DELETE FROM chat_state_locks WHERE key_prefix = 'credit-turn-hold' AND thread_id = ${orgId}`);
     await tx
       .update(tables.session)

@@ -18,6 +18,7 @@ import {
   failPendingOccurrence,
   skipPendingOccurrence,
 } from "./reminder";
+import { parseLarkThreadId } from "./lark-binding";
 import { scheduleFromColumns, slotsBetween } from "./reminder-schedule";
 import { telegramThreadId } from "./telegram-binding";
 import { runOf, summarizeTurn } from "./turn-outcome";
@@ -42,6 +43,7 @@ type ScheduledTarget = {
   | { platform: "whatsapp"; phoneNumberId: string; waUserId: string }
   | { platform: "telegram"; telegramUserId: string }
   | { platform: "slack" }
+  | { platform: "lark"; larkConnectionId: string; larkChatId: string; larkRootId: string; larkOpenId: string }
   | { platform: "web" }
 );
 
@@ -91,7 +93,7 @@ async function resolveScheduledTarget(
       .then((row) => row ?? null)
     : null;
   if (reminder.chatId && (!chat || chat.organizationId !== reminder.organizationId ||
-      (chat.platform !== "whatsapp" && chat.platform !== "telegram" && chat.platform !== "slack" && chat.platform !== "web"))) {
+      (chat.platform !== "whatsapp" && chat.platform !== "telegram" && chat.platform !== "slack" && chat.platform !== "web" && chat.platform !== "lark"))) {
     return { ok: false, reason: "channel_not_connected" };
   }
   if (chat?.platform === "web") {
@@ -110,6 +112,51 @@ async function resolveScheduledTarget(
       platform: "web", organizationId: reminder.organizationId, chatRowId: chat.id,
       threadId: chat.channelId, memberId: member.id, userId: member.userId,
     } };
+  }
+  if (chat?.platform === "lark") {
+    const parsed = parseLarkThreadId(chat.channelId);
+    if (!parsed) return { ok: false, reason: "lark_not_configured" };
+    const connection = await db.query.larkConnection
+      .findFirst({
+        where: { id: parsed.connectionId, organizationId: reminder.organizationId },
+        columns: { id: true },
+      })
+      .then((row) => row ?? null);
+    if (!connection) return { ok: false, reason: "lark_not_configured" };
+    const member = reminder.createdByUserId
+      ? await db.query.member
+        .findFirst({
+          where: {
+            id: chat.threadRootId,
+            organizationId: reminder.organizationId,
+            userId: reminder.createdByUserId,
+          },
+          columns: { id: true, userId: true },
+          with: {
+            larkBinding: { columns: { larkConnectionId: true, larkOpenId: true, boundAt: true } },
+          },
+        })
+        .then((row) => row ?? null)
+      : null;
+    const larkOpenId = member?.larkBinding?.larkConnectionId === connection.id && member.larkBinding.boundAt
+      ? member.larkBinding.larkOpenId
+      : null;
+    if (!member || !larkOpenId) return { ok: false, reason: "lark_not_linked" };
+    return {
+      ok: true,
+      target: {
+        platform: "lark",
+        organizationId: reminder.organizationId,
+        chatRowId: chat.id,
+        threadId: chat.channelId,
+        memberId: member.id,
+        userId: member.userId,
+        larkConnectionId: connection.id,
+        larkChatId: parsed.chatId,
+        larkRootId: parsed.rootId,
+        larkOpenId,
+      },
+    };
   }
   if (chat?.platform === "telegram" || chat?.platform === "slack") {
     const { platform } = chat;

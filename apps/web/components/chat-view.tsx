@@ -737,7 +737,7 @@ function ChatAppsHint({ chatApps }: { chatApps: ChatAppId[] }) {
   );
 }
 
-const APP_NAMES: Record<ChatAppId, string> = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack" };
+const APP_NAMES: Record<ChatAppId, string> = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack", lark: "Lark" };
 
 function listApps(apps: ChatAppId[], locale: Locale) {
   const names = apps.map((app) => APP_NAMES[app]);

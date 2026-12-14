@@ -2,8 +2,11 @@ import { defineTool, toolOutput } from "eve/tools";
 import { z } from "zod";
 
 import { shareChatFile } from "../../lib/api/chat-file";
+import { sendLarkAttachment } from "../../lib/lark-api";
+import { larkConnectionById } from "../../lib/lark-connection";
 import { slackConnectionForTeam } from "../../lib/slack-connection";
 import { chatAudience, teamAudience } from "../lib/chat-audience";
+import { currentLarkLink } from "../lib/lark-auth";
 import { isExternalSlackTurn, stageSlackFile } from "../lib/slack-external-review";
 import { requireMember } from "../lib/tool-support";
 import { requireWhatsappFileThread, resolveChatFile, workspaceUpload } from "../lib/whatsapp-files";
@@ -82,6 +85,40 @@ export default defineTool({
           },
         });
         await adapter.postMessage(adapter.encodeThreadId({ channel: channelId, threadTs }), { markdown: "", files: [upload] });
+        break;
+      }
+      case "waka-lark": {
+        const { audience } = await chatAudience(ctx.session.auth);
+        const allowed = audience === "direct" ? directory === "/member/workspace" || directory === "/workspace"
+          : teamAudience(audience) ? directory === "/team/workspace" : directory === SCRATCH_WORKSPACE;
+        if (!allowed || !teamAudience(audience)) throw new Error("The Lark audience does not permit file delivery.");
+        const connectionId = metadata?.connectionId;
+        const chatId = metadata?.chatId;
+        const chatType = metadata?.chatType;
+        const replyToMessageId = typeof metadata?.replyToMessageId === "string" && metadata.replyToMessageId ? metadata.replyToMessageId : undefined;
+        if (typeof connectionId !== "string" || typeof chatId !== "string" ||
+            connectionId !== attrs?.larkConnectionId || chatId !== attrs?.larkChatId) {
+          throw new Error("Lark chat is unavailable.");
+        }
+        if (!attrs?.scheduledOccurrenceId && !(await currentLarkLink(auth, connectionId))) {
+          throw new Error("Your Lark account is no longer linked.");
+        }
+        const connection = await larkConnectionById(connectionId, true);
+        if (!connection || connection.organizationId !== identity.orgId) {
+          throw new Error("Lark workspace is no longer connected.");
+        }
+        await sendLarkAttachment(
+          { domain: connection.domain, appId: connection.appId, appSecret: connection.appSecret },
+          {
+            chatId,
+            replyToMessageId: chatType === "group" ? replyToMessageId : undefined,
+            replyInThread: chatType === "group" && Boolean(replyToMessageId),
+            filename: upload.filename,
+            data: Buffer.isBuffer(upload.data) ? upload.data : Buffer.from(upload.data as Uint8Array),
+            mimeType: upload.mimeType,
+          },
+          { signal: ctx.abortSignal },
+        );
         break;
       }
       default:

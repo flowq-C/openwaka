@@ -10,6 +10,7 @@ import { errorCopyKey } from "@/lib/error-copy";
 
 import { ChannelCard, ChannelConnected, ChannelOpenLink, UnconfiguredChannelCard } from "@/components/channel-card";
 import { ChannelLogo } from "@/components/brand-icons";
+import { LarkChannelCard } from "@/components/lark-channel-card";
 import { ChannelCardSkeleton } from "@/components/workbench-loading";
 import { TelegramLinkRow } from "@/components/telegram-link-row";
 import { WhatsappLinkDialog, WhatsappRegionHelp } from "@/components/whatsapp-link-dialog";
@@ -115,6 +116,7 @@ export function BotsView({ showWhatsappRegions, aiReadiness, whatsappConfigured,
         ) : slackNotSetUp ? null : (
           <SlackCard key={organizationId} orgId={organizationId} locale={locale} {...slack} />
         )}
+        <LarkChannelCard key={organizationId ? `lark-${organizationId}` : "lark-loading"} orgId={organizationId} locale={locale} />
       </ChatAppGroup>
       <ChatAppGroup title={t("chatAppsNotSetUp")}>
         {!whatsappConfigured ? <UnconfiguredChannelCard id="whatsapp" admin={canManageOrg} setupHint={t("whatsappSetupAdmin")} /> : null}

@@ -182,6 +182,17 @@ export {
 } from "./whatsapp-settings";
 
 export { consumeTelegramCode, resolveTelegramMove, startTelegramBinding, telegramMemberOf, telegramThreadId } from "./telegram-binding";
+export {
+  consumeLarkCode,
+  isLarkDomain,
+  larkBindCodeIn,
+  larkMemberOf,
+  larkThreadId,
+  resolveLarkMove,
+  startLarkBinding,
+  type LarkDomain,
+  type LarkMember,
+} from "./lark-binding";
 
 export {
   cancelOrgReminders,

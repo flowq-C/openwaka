@@ -69,6 +69,10 @@ const CODE_KEYS: Record<string, TranslationKey> = {
   aisa_budget_invalid: "remindersErrorAisaBudgetInvalid",
   whatsapp_unavailable: "whatsappUnavailable",
   whatsapp_already_linked: "whatsappAlreadyLinked",
+  lark_credentials_invalid: "larkErrorCredentials",
+  lark_bot_disabled: "larkErrorBotDisabled",
+  lark_app_in_use: "larkErrorAppInUse",
+  lark_not_configured: "larkErrorNotConfigured",
   channel_not_connected: "remindersRunRejectedChannel",
   conflict: "errorConflict",
   // Team settings

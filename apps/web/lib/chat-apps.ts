@@ -3,7 +3,7 @@ import { db, readWhatsappSettings } from "@waka/db";
 import { readSlackSettings } from "./slack-config";
 import { telegramBotToken } from "./telegram-bot";
 
-export type ChatAppId = "whatsapp" | "telegram" | "slack";
+export type ChatAppId = "whatsapp" | "telegram" | "slack" | "lark";
 
 export function slackConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
   return Boolean(readSlackSettings(env));
@@ -17,17 +17,25 @@ function configuredChatApps(env: NodeJS.ProcessEnv = process.env): ChatAppId[] {
   return apps;
 }
 
-/** Chat apps a member can use in the team: the configured ones, plus Slack when the team has connected its app. */
-export function teamChatApps(slackConnected: boolean): ChatAppId[] {
-  return slackConnected ? [...configuredChatApps(), "slack"] : configuredChatApps();
+/** Chat apps a member can use in the team: the configured ones, plus Slack / Lark when connected. */
+export function teamChatApps(slackConnected: boolean, larkConnected = false): ChatAppId[] {
+  const apps = configuredChatApps();
+  if (slackConnected) apps.push("slack");
+  if (larkConnected) apps.push("lark");
+  return apps;
 }
 
 export async function connectedChatApps(organizationId: string | null) {
-  const slack = organizationId && await db.query.slackConnection.findFirst({ where: { organizationId }, columns: { id: true } }).then((row) => row ?? null);
-  return teamChatApps(Boolean(slack));
+  const [slack, lark] = organizationId
+    ? await Promise.all([
+        db.query.slackConnection.findFirst({ where: { organizationId }, columns: { id: true } }).then((row) => row ?? null),
+        db.query.larkConnection.findFirst({ where: { organizationId }, columns: { id: true } }).then((row) => row ?? null),
+      ])
+    : [null, null];
+  return teamChatApps(Boolean(slack), Boolean(lark));
 }
 
-const NAMES: Record<ChatAppId, string> = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack" };
+const NAMES: Record<ChatAppId, string> = { whatsapp: "WhatsApp", telegram: "Telegram", slack: "Slack", lark: "Lark" };
 
 export function chatAppName(id: ChatAppId) {
   return NAMES[id];

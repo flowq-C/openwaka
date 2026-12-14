@@ -15,6 +15,7 @@ export const relations = defineRelations(tables, (r) => ({
     connectedConnections: r.many.connection({ from: r.user.id, to: r.connection.connectedByUserId }),
     createdMcpServers: r.many.mcpServer({ from: r.user.id, to: r.mcpServer.createdByUserId }),
     slackConnections: r.many.slackConnection({ from: r.user.id, to: r.slackConnection.createdById }),
+    larkConnections: r.many.larkConnection({ from: r.user.id, to: r.larkConnection.createdById }),
   },
   session: {
     user: r.one.user({ from: r.session.userId, to: r.user.id, optional: false }),
@@ -32,6 +33,7 @@ export const relations = defineRelations(tables, (r) => ({
     connections: r.many.connection({ from: r.organization.id, to: r.connection.organizationId }),
     mcpServers: r.many.mcpServer({ from: r.organization.id, to: r.mcpServer.organizationId }),
     slackConnection: r.one.slackConnection({ from: r.organization.id, to: r.slackConnection.organizationId }),
+    larkConnection: r.one.larkConnection({ from: r.organization.id, to: r.larkConnection.organizationId }),
     creditGrants: r.many.creditGrant({ from: r.organization.id, to: r.creditGrant.organizationId }),
     subscriptions: r.many.subscription({ from: r.organization.id, to: r.subscription.referenceId }),
   },
@@ -47,6 +49,7 @@ export const relations = defineRelations(tables, (r) => ({
     connections: r.many.connection({ from: r.member.id, to: r.connection.ownerMemberId }),
     whatsappBinding: r.one.whatsappBinding({ from: r.member.id, to: r.whatsappBinding.memberId }),
     telegramBinding: r.one.telegramBinding({ from: r.member.id, to: r.telegramBinding.memberId }),
+    larkBinding: r.one.larkBinding({ from: r.member.id, to: r.larkBinding.memberId }),
   },
   invitation: {
     organization: r.one.organization({ from: r.invitation.organizationId, to: r.organization.id, optional: false }),
@@ -61,6 +64,15 @@ export const relations = defineRelations(tables, (r) => ({
   slackConnection: {
     organization: r.one.organization({ from: r.slackConnection.organizationId, to: r.organization.id, optional: false }),
     createdBy: r.one.user({ from: r.slackConnection.createdById, to: r.user.id }),
+  },
+  larkConnection: {
+    organization: r.one.organization({ from: r.larkConnection.organizationId, to: r.organization.id, optional: false }),
+    createdBy: r.one.user({ from: r.larkConnection.createdById, to: r.user.id }),
+    bindings: r.many.larkBinding({ from: r.larkConnection.id, to: r.larkBinding.larkConnectionId }),
+  },
+  larkBinding: {
+    member: r.one.member({ from: r.larkBinding.memberId, to: r.member.id, optional: false }),
+    connection: r.one.larkConnection({ from: r.larkBinding.larkConnectionId, to: r.larkConnection.id, optional: false }),
   },
   reminder: {
     organization: r.one.organization({ from: r.reminder.organizationId, to: r.organization.id, optional: false }),
