@@ -61,7 +61,7 @@ before(async () => {
 });
 
 after(async () => {
-  setSessionResolverForTests(null);
+  setSessionResolverForTests(undefined);
   if (savedBaseUrl === undefined) delete process.env.WAKA_LARK_API_BASE_URL;
   else process.env.WAKA_LARK_API_BASE_URL = savedBaseUrl;
   if (savedOrigin === undefined) delete process.env.BETTER_AUTH_URL;

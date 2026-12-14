@@ -268,8 +268,8 @@ describe("lark intake, webhook, audience, and live link revocation", () => {
     const linked = await consumeLarkCode(connection.id, "ou_bob", code);
     assert.equal(linked.status, "linked");
 
-    const route = larkChannel.routes[0]!;
-    assert.notEqual(route.transport, "websocket");
+    const route = larkChannel.routes.find((candidate) => candidate.transport !== "websocket");
+    assert.ok(route);
 
     const sends: Array<{ address: string; message: unknown; options: unknown }> = [];
     const responds: Array<{ address: string; answers: unknown; options: unknown }> = [];
