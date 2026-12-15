@@ -99,11 +99,17 @@ describe("Brazilian Portuguese", () => {
     if (!invalid.ok) {
       assert.equal(skillErrorText(invalid.reason, "pt-BR"), "Falta o campo description nos metadados.");
       assert.equal(skillErrorText(invalid.reason, "zh"), "元信息中缺少 description。");
+      assert.equal(skillErrorText(invalid.reason, "de"), "Das Feld description fehlt in den Metadaten.");
     }
     const upload = await readSkillUpload({ files: [{ path: "notes.txt", size: 1, read: async () => new Uint8Array([1]) }] });
     assert.equal(upload.ok, false);
-    if (!upload.ok) assert.match(skillErrorText(upload.reason, "pt-BR"), /Falta SKILL.md/);
+    if (!upload.ok) {
+      assert.match(skillErrorText(upload.reason, "pt-BR"), /Falta SKILL.md/);
+      assert.match(skillErrorText(upload.reason, "de"), /SKILL\.md fehlt/);
+    }
     assert.equal(skillErrorText("data.bin is larger than 1MB", "pt-BR"), "data.bin ultrapassa o limite de 1MB.");
+    assert.equal(skillErrorText("data.bin is larger than 1MB", "de"), "data.bin überschreitet das Limit von 1MB.");
+    assert.match(skillErrorText("unexpected parser error", "de"), /Ungültiges Dateiformat/);
   });
 
   it("localizes Docs access and network errors without exposing server details", async () => {
