@@ -48,6 +48,18 @@ describe("approval-copy", () => {
     }
   });
 
+  it("parses German confirmation and cancellation only as whole messages", () => {
+    for (const word of ["ja", "Ja.", "Freigeben", "freigegeben", "in Ordnung", "einverstanden!", "bestätigt"]) {
+      assert.equal(parseTypedApprovalDecision(word), "approve", `expected approve for ${word}`);
+    }
+    for (const word of ["nein", "Nein.", "ablehnen", "abgebrochen", "stopp"]) {
+      assert.equal(parseTypedApprovalDecision(word), "deny", `expected deny for ${word}`);
+    }
+    for (const nonMatch of ["ja, aber nur die Hälfte", "ja?", "nein danke, später", "Freigabe heute nicht", "nicht freigeben"]) {
+      assert.equal(parseTypedApprovalDecision(nonMatch), null, `expected null for ${nonMatch}`);
+    }
+  });
+
   it("infers locale from prompt text before falling back to account locale", () => {
     assert.equal(inferApprovalLocale("断开 Gmail 连接「tom's Gmail」（个人）？", "en"), "zh");
     assert.equal(inferApprovalLocale("Desconectar a conta pessoal do Gmail?", "en"), "pt-BR");

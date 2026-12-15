@@ -84,6 +84,14 @@ const copy = {
     retry: "Não consegui publicar o rascunho. Tente novamente pelo cartão de revisão.",
     partial: "Só parte do rascunho foi publicada. Confira a conversa antes de enviar mais conteúdo.",
   },
+  de: {
+    warning: (channel: string) => `Der Thread in <#${channel}> kann externe Personen enthalten. Prüfen Sie ihn vor dem Veröffentlichen.`,
+    docWarning: (channel: string) => `Mit der Freigabe werden diese Dokumente öffentlich. Jeder mit dem Link kann sie ansehen. Waka veröffentlicht die Links in <#${channel}>.`,
+    post: "Hier veröffentlichen", reject: "Ablehnen",
+    failed: "Ich konnte die Prüfung nicht per Direktnachricht senden. Es wurde nichts veröffentlicht. Bitte versuchen Sie es erneut.",
+    retry: "Ich konnte den Entwurf nicht veröffentlichen. Sie können es über die Prüfkarte erneut versuchen.",
+    partial: "Nur ein Teil des Entwurfs wurde veröffentlicht. Prüfen Sie den Thread, bevor Sie weitere Inhalte senden.",
+  },
 };
 
 const filePrefix = (orgId: string) => `openwaka:slack-review-files:${orgId}`;

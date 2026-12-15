@@ -15,7 +15,8 @@ describe("pickLocale", () => {
 
   it("follows Accept-Language by quality", () => {
     assert.equal(pickLocale(undefined, "en;q=0.5,zh-TW;q=0.8"), "zh");
-    assert.equal(pickLocale(undefined, "de-DE,en;q=0.7,zh;q=0.3"), "en");
+    assert.equal(pickLocale(undefined, "de-DE,en;q=0.7,zh;q=0.3"), "de");
+    assert.equal(pickLocale(undefined, "ja-JP,en;q=0.7,zh;q=0.3"), "en");
   });
 
   it("falls back to English", () => {

@@ -1,0 +1,1363 @@
+{
+  "Billing": {
+    "limitError": "Das Limit pro Abrechnungszeitraum muss mindestens ein Aufladepaket abdecken ({price}).",
+    "thresholdError": "Wählen Sie einen Schwellenwert unter dem Guthaben des gewählten Pakets."
+  },
+  "Landing": {
+    "signIn": "Anmelden",
+    "openConsole": "Konsole öffnen",
+    "start": "Kostenlos starten",
+    "seeMore": "So funktioniert es",
+    "tagline": "Der KI-Kollege Ihres Teams, im Web und in Ihren Chat-Apps",
+    "byAisa": "Entwickelt von AIsa",
+    "nav": {
+      "joinDiscord": "Discord beitreten",
+      "community": "Community",
+      "github": "OpenWaka auf GitHub",
+      "what": "Was er kann",
+      "channels": "Chat-Apps",
+      "integrations": "Integrationen",
+      "pricing": "Preise",
+      "faq": "FAQ",
+      "menu": "Menu"
+    },
+    "hero": {
+      "repository": "Die Open-Source-Alternative zu Viktor",
+      "badge": "In WhatsApp, Telegram und Slack",
+      "title": [
+        "Open-Source-KI-Mitarbeiter:",
+        "Kein Chatbot. Ein neuer Kollege."
+      ],
+      "body": "Waka ist der KI-Kollege Ihres Teams. Fragen Sie im Browser oder in <channels>Slack, WhatsApp oder Telegram</channels>. Er holt die Daten, schreibt den Bericht, erledigt Folgeaufgaben zum geplanten Zeitpunkt und fragt nach, bevor etwas schwer Rückgängiges passiert.",
+      "note": "Nichts zu installieren · Web-Chat ab dem ersten Tag · E‑Commerce- und Recherchedaten integriert"
+    },
+    "demo": {
+      "apps": "Ein Waka, überall, wo Sie fragen",
+      "sample": "Beispiel",
+      "play": "Beispiel abspielen",
+      "pause": "Beispiel pausieren",
+      "ask": "Wer gibt frei",
+      "slack": {
+        "workspace": "Bloom Shoes",
+        "channels": "Kanäle",
+        "replies": "{n} Antworten",
+        "composer": "Nachricht an {chat}",
+        "scenes": [
+          {
+            "chat": "marketing",
+            "label": "Beispiel für einen Slack-Kanal: Mia erwähnt Waka mit @ und fragt, welche Anzeigen ein Wettbewerber schaltet. Waka antwortet im Thread mit einer Zusammenfassung und einer Tabelle der Anzeigen. Leo stellt im Thread eine Anschlussfrage, ohne Waka zu erwähnen",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Mia",
+                "time": "10:02",
+                "mention": true,
+                "text": "welche Anzeigen schaltet Rival Shoes gerade auf Instagram und Facebook?"
+              },
+              {
+                "kind": "waka",
+                "time": "10:03",
+                "text": "Rival Shoes hat 14 aktive Anzeigen, 9 davon seit dieser Woche. Die meisten bieten 30 % Rabatt zum Black Friday, 4 sind kurze Videos. Text, Format und Startdatum jeder Anzeige stehen in der Tabelle.",
+                "file": {
+                  "name": "Rival-Shoes-Anzeigen.xlsx",
+                  "size": "18 KB",
+                  "type": "sheet"
+                },
+                "reactions": [
+                  {
+                    "emoji": "🙌",
+                    "count": 2
+                  }
+                ]
+              },
+              {
+                "kind": "person",
+                "who": "Leo",
+                "time": "10:15",
+                "text": "welche läuft am längsten?"
+              },
+              {
+                "kind": "waka",
+                "time": "10:16",
+                "text": "Das Karussell mit kostenlosem Versand, aktiv seit dem 2. Oktober. Es steht in der ersten Zeile der Tabelle."
+              }
+            ]
+          },
+          {
+            "chat": "shop-ops",
+            "label": "Beispiel für einen Slack-Kanal: Mia fragt Waka, wie der Shop letzte Woche lief. Waka antwortet mit einer Zusammenfassung und einer Tabelle. Mia bittet darum, den Bericht per E-Mail an Ana zu senden. Waka zeigt die Schaltflächen Approve und Deny und sendet nach Mias Freigabe",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Mia",
+                "time": "09:30",
+                "mention": true,
+                "text": "wie lief der Shop letzte Woche?"
+              },
+              {
+                "kind": "waka",
+                "time": "09:31",
+                "text": "Letzte Woche: 312 Bestellungen, rund 11 % mehr als in der Woche davor. Die meisten Rückerstattungen betrafen die Größe, und 2 Produkte haben weniger als eine Woche Bestand. Details in der Tabelle.",
+                "file": {
+                  "name": "Shop-Bericht, letzte Woche.xlsx",
+                  "size": "31 KB",
+                  "type": "sheet"
+                }
+              },
+              {
+                "kind": "person",
+                "who": "Mia",
+                "time": "09:34",
+                "text": "schick das an Ana per E-Mail"
+              },
+              {
+                "kind": "waka",
+                "time": "09:34",
+                "text": "Den Bericht mit der Tabelle im Anhang vom Team-Postfach an Ana senden?",
+                "buttons": [
+                  "Approve",
+                  "Deny"
+                ]
+              },
+              {
+                "kind": "waka",
+                "time": "09:36",
+                "text": "Gesendet. Sie finden die Mail im Ordner „Gesendet“ des Team-Postfachs.",
+                "reactions": [
+                  {
+                    "emoji": "✅",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "chat": "berichte",
+            "label": "Beispiel für einen Slack-Kanal: Leo bittet Waka, den Shop-Bericht jeden Montag um 9:00 im Thread zu posten. Waka zeigt die Aufgabe mit den Schaltflächen Approve und Deny, Leo gibt frei, und am Montag postet Waka den Bericht im selben Thread",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Leo",
+                "time": "Fr 16:05",
+                "mention": true,
+                "text": "poste diesen Bericht jeden Montag um 9:00 hier"
+              },
+              {
+                "kind": "waka",
+                "time": "16:05",
+                "text": "Neue geplante Aufgabe: jeden Montag um 09:00 der Shop-Bericht der letzten Woche, gepostet in diesem Thread.",
+                "buttons": [
+                  "Approve",
+                  "Deny"
+                ]
+              },
+              {
+                "kind": "waka",
+                "time": "16:06",
+                "text": "Gespeichert: Der erste Bericht kommt am Montag um 09:00."
+              },
+              {
+                "kind": "waka",
+                "time": "Mo 09:00",
+                "text": "Montag 09:00 · Letzte Woche: 298 Bestellungen, 4 % weniger als in der Woche davor. Die Größe bleibt der häufigste Rückerstattungsgrund. Details in der Tabelle.",
+                "file": {
+                  "name": "Shop-Bericht, letzte Woche.xlsx",
+                  "size": "29 KB",
+                  "type": "sheet"
+                },
+                "reactions": [
+                  {
+                    "emoji": "👍",
+                    "count": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "whatsapp": {
+        "chats": "Chats",
+        "composer": "Nachricht eingeben",
+        "scenes": [
+          {
+            "chat": "Wettbewerber-Anzeigen",
+            "label": "Beispiel für einen WhatsApp-Chat: Die Person fragt, welche Anzeigen ein Wettbewerber schaltet. Waka antwortet mit einer Zusammenfassung und einer Tabelle der Anzeigen und beantwortet dann eine Anschlussfrage",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "10:02",
+                "text": "welche Anzeigen schaltet Rival Shoes gerade auf Instagram und Facebook?"
+              },
+              {
+                "kind": "waka",
+                "time": "10:03",
+                "text": "Rival Shoes hat 14 aktive Anzeigen, 9 davon seit dieser Woche. Die meisten bieten 30 % Rabatt zum Black Friday, 4 sind kurze Videos. Text, Format und Startdatum jeder Anzeige stehen in der Tabelle.",
+                "file": {
+                  "name": "Rival-Shoes-Anzeigen.xlsx",
+                  "size": "18 KB",
+                  "type": "sheet"
+                }
+              },
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "10:05",
+                "text": "welche läuft am längsten?"
+              },
+              {
+                "kind": "waka",
+                "time": "10:05",
+                "text": "Das Karussell mit kostenlosem Versand, aktiv seit dem 2. Oktober. Es steht in der ersten Zeile der Tabelle."
+              }
+            ]
+          },
+          {
+            "chat": "Bericht + E-Mail",
+            "label": "Beispiel für einen WhatsApp-Chat: Die Person fragt, wie der Shop letzte Woche lief. Waka antwortet mit einer Zusammenfassung und einer Tabelle. Die Person bittet darum, einen Partner per E-Mail zu informieren. Waka listet Approve und Deny als nummerierte Optionen und sendet, nachdem die Person mit 1 geantwortet hat",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "08:12",
+                "text": "wie lief der Shop letzte Woche?"
+              },
+              {
+                "kind": "waka",
+                "time": "08:14",
+                "text": "Letzte Woche: 312 Bestellungen, rund 11 % mehr als in der Woche davor. Die meisten Rückerstattungen betrafen die Größe, und 2 Produkte haben weniger als eine Woche Bestand. Details in der Tabelle.",
+                "file": {
+                  "name": "Shop-Bericht, letzte Woche.xlsx",
+                  "size": "31 KB",
+                  "type": "sheet"
+                }
+              },
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "08:15",
+                "text": "schick das an Ana per E-Mail"
+              },
+              {
+                "kind": "waka",
+                "time": "08:15",
+                "text": "Den Bericht mit der Tabelle im Anhang von Ihrem verbundenen Postfach an Ana senden?",
+                "options": [
+                  "Approve",
+                  "Deny"
+                ]
+              },
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "08:16",
+                "text": "1"
+              },
+              {
+                "kind": "waka",
+                "time": "08:16",
+                "text": "Gesendet. Sie finden die Mail im Ordner „Gesendet“ Ihres Postfachs."
+              }
+            ]
+          }
+        ]
+      },
+      "telegram": {
+        "chats": "Chats",
+        "bot": "bot",
+        "composer": "Nachricht schreiben…",
+        "scenes": [
+          {
+            "chat": "Leadliste",
+            "label": "Beispiel für einen Telegram-Chat: Die Person bittet Waka um 50 Zahnarztpraxen in Campinas. Waka antwortet mit einer Zusammenfassung, sendet die Liste als Tabelle im Anhang und beantwortet dann eine Anschlussfrage",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "14:20",
+                "text": "Liste 50 Zahnarztpraxen in Campinas mit Telefonnummer und Website auf."
+              },
+              {
+                "kind": "waka",
+                "time": "14:22",
+                "text": "Hier sind 50 Zahnarztpraxen in Campinas. 46 geben eine Telefonnummer an, 38 haben eine Website. Ich habe sie nach Anzahl der Bewertungen sortiert. Die Durchschnittsbewertung liegt bei 4,7.",
+                "file": {
+                  "name": "zahnarztpraxen-campinas.xlsx",
+                  "size": "24 KB",
+                  "type": "sheet"
+                }
+              },
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "14:25",
+                "text": "welche haben die meisten Bewertungen?"
+              },
+              {
+                "kind": "waka",
+                "time": "14:25",
+                "text": "Die ersten fünf Zeilen der Tabelle: Jede hat mehr als 400 Bewertungen."
+              }
+            ]
+          },
+          {
+            "chat": "Montagsbericht",
+            "label": "Beispiel für einen Telegram-Chat: Die Person bittet jeden Montag um den Shop-Bericht. Waka zeigt die geplante Aufgabe mit den Inline-Schaltflächen Approve und Deny, die Person gibt frei, und am Montag sendet Waka den Bericht mit der Tabelle im Anhang",
+            "messages": [
+              {
+                "kind": "person",
+                "who": "Ich",
+                "time": "Fr 17:02",
+                "text": "schick mir den Shop-Bericht jeden Montag um 8:00"
+              },
+              {
+                "kind": "waka",
+                "time": "17:02",
+                "text": "Neue geplante Aufgabe: jeden Montag um 08:00 der Shop-Bericht der letzten Woche, gesendet an diesen Chat.",
+                "buttons": [
+                  "Approve",
+                  "Deny"
+                ]
+              },
+              {
+                "kind": "waka",
+                "time": "17:03",
+                "text": "Freigegeben. Gespeichert: Der erste Bericht kommt am Montag um 08:00."
+              },
+              {
+                "kind": "divider",
+                "text": "Montag 08:00"
+              },
+              {
+                "kind": "waka",
+                "time": "08:00",
+                "text": "Letzte Woche: 1.284 Bestellungen und 32.140 $ Umsatz, beides 12 % mehr als in der Woche davor. Brasilien wuchs am stärksten, die Retouren blieben bei 3,1 %. Die Aufschlüsselung nach Produkt und Kanal steht in der Tabelle.",
+                "file": {
+                  "name": "shop-bericht-woche-47.xlsx",
+                  "size": "31 KB",
+                  "type": "sheet"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "integrations": {
+      "title": "Funktioniert mit den Diensten, die Sie nutzen",
+      "body": "Verbinden Sie Shop, Werbung, Postfach, CRM und Analytics mit einem Klick und binden Sie jedes interne oder spezielle Tool über einen eigenen MCP-Server an.",
+      "all": "Alle Integrationen ansehen",
+      "categories": [
+        "E-commerce",
+        "Marketing & Werbung",
+        "E-Mail & Dokumente",
+        "CRM & Support",
+        "Analytics",
+        "Entwicklung"
+      ],
+      "mcp": "+ Eigener MCP-Server",
+      "builtin": "Integrierte AIsa-Daten"
+    },
+    "rotate": {
+      "before": "Waka erledigt die Arbeit,",
+      "words": [
+        "für die Sie keine Zeit haben",
+        "die keine Neueinstellung wert ist",
+        "die Sie nicht selbst machen sollten",
+        "die jede Woche wiederkehrt"
+      ],
+      "after": ".",
+      "sentence": "Waka erledigt die Arbeit, für die Sie keine Zeit haben, die keine Neueinstellung wert ist, die Sie nicht selbst machen sollten und die jede Woche wiederkehrt."
+    },
+    "collab": {
+      "title": "Menschen und ein KI-Kollege erledigen es im selben Chat.",
+      "body": "Jemand erwähnt ein Problem, und Waka prüft die verbundenen Dienste und kommt mit einer Empfehlung zurück. Vor einer folgenreichen Änderung wie dem Pausieren einer Kampagne oder dem Senden einer E-Mail hält er an und wartet auf das Okay der zuständigen Person.",
+      "label": "Illustration eines Slack-Kanals: Ethan sieht einen Anstieg der Werbeausgaben und fragt @Waka nach dem Grund. Waka findet heraus, dass das Gebot einer Anzeigengruppe erhöht wurde, und sendet eine Karte zum Pausieren, die auf Ethans Bestätigung wartet",
+      "who": "Ethan",
+      "where": "Werbung",
+      "ask": "Die Werbeausgaben haben sich gestern verdoppelt. @Waka, kannst du herausfinden, warum?",
+      "answer": "Ich habe das verbundene Werbekonto geprüft: Das Gebot der Anzeigengruppe „Herbststart“ wurde gestern Abend erhöht und hat den Großteil der Tagesausgaben verbraucht. Soll ich sie vorerst pausieren?",
+      "card": {
+        "title": "Anzeigengruppe „Herbststart“ pausieren",
+        "line": "Konto: Shop-Anzeigen (Team)",
+        "approver": "Ethan",
+        "confirm": "Bestätigen",
+        "cancel": "Abbrechen",
+        "tone": "pending",
+        "waiting": "Wartet auf Sie"
+      }
+    },
+    "why": {
+      "kicker": "Ein Kollege, keine Software",
+      "title": "Was Waka zum Kollegen macht",
+      "items": [
+        {
+          "title": "Packt in der Arbeit selbst mit an",
+          "body": "Läuft nach Zeitplan und postet das Ergebnis zurück in den Chat, sodass niemand nachhaken muss."
+        },
+        {
+          "title": "Arbeitet über Ihre Tools hinweg",
+          "body": "Verbinden Sie Shop, Werbung, Postfach und CRM einmal, und Waka holt Daten und erledigt Aufgaben. Nicht im Katalog? Binden Sie es über MCP an."
+        },
+        {
+          "title": "Lernt, wie Ihr Team arbeitet",
+          "body": "Fakten und Arbeitsweisen, auf die sich Ihr Team einigt, landen im Teamwissen, das jeder Chat nutzt. So müssen Sie sich nie wiederholen."
+        }
+      ],
+      "report": {
+        "line": "Mo 09:00 · Der Bericht der letzten Woche ist fertig",
+        "title": "Shop-Bericht, Woche 3 im November",
+        "meta": "Geplante Aufgabe · montags 09:00"
+      },
+      "more": "Mehr",
+      "memory": {
+        "title": "Teamwissen",
+        "saved": "Gespeichert",
+        "items": [
+          "Retouren gehen an das neue Lager",
+          "Wochenbericht nach Land",
+          "Nachbestellung anhand der Verkäufe der letzten 4 Wochen"
+        ]
+      }
+    },
+    "compare": {
+      "kicker": "Der Unterschied",
+      "title": "Gleiche Aufgabe. Anderes Ergebnis.",
+      "body": "Die heutigen KI-Tools lesen alle Dateien und erstellen Tabellen. Der Unterschied: Ein persönliches KI-Tool lebt in Ihrem eigenen privaten Tab, Waka dagegen ist ein KI-Kollege im Chat Ihres Teams.",
+      "pick": "Aufgabe wählen",
+      "who": "Persönliche KI-Tools (wie ChatGPT oder Claude)",
+      "result": "Ergebnis: ",
+      "note": "Produktnamen gehören ihren jeweiligen Inhabern.",
+      "items": [
+        {
+          "label": "Wöchentliche Bestellprüfung",
+          "left": [
+            "Jeden Montag Bestellungen aus dem Shop-Admin exportieren",
+            "In den eigenen Chat-Tab hochladen und zusammenfassen lassen",
+            "Die Erkenntnisse in die Gruppe einfügen und die Tabelle separat senden"
+          ],
+          "leftResult": "Jede Woche manuelles Kopieren",
+          "right": [
+            "Mit verbundenem Shop richtet eine Nachricht eine Aufgabe für Montag 9:00 ein",
+            "Er holt die Daten pünktlich und fasst sie nach Land zusammen",
+            "Die Erkenntnisse landen im Ops-Kanal"
+          ],
+          "rightResult": "Montagmorgen wartet die Auswertung in der Gruppe"
+        },
+        {
+          "label": "E-Mail an einen Lieferanten",
+          "left": [
+            "Entwirft den E-Mail-Text für Sie",
+            "Sie wechseln ins Postfach, fügen ein, hängen an und prüfen die Empfänger",
+            "Sie klicken auf Senden"
+          ],
+          "leftResult": "Ein Entwurf, den Sie trotzdem selbst senden",
+          "right": [
+            "Sagen Sie es in der Gruppe, und Waka bereitet Empfänger, Text und Anhang vor",
+            "Sie postet eine Bestätigungskarte in die Gruppe",
+            "Mit einem Klick auf Bestätigen sendet er über das verbundene Gmail des Teams"
+          ],
+          "rightResult": "Ein Klick, E-Mail gesendet"
+        },
+        {
+          "label": "Teamregeln und Arbeitsabläufe",
+          "left": [
+            "Jeder neue Chat heißt: Berichtsformate und Nachbestellregeln neu erklären",
+            "Ein anderes Teammitglied fängt wieder bei null an"
+          ],
+          "leftResult": "Die Regeln stecken in den Köpfen der Leute",
+          "right": [
+            "Teamdefinitionen und Entscheidungen kommen ins Teamwissen",
+            "Arbeitsabläufe werden zu wiederverwendbaren Skills, die jeder Chat nutzt",
+            "Wer @Waka erwähnt, bekommt denselben Standard"
+          ],
+          "rightResult": "Einmal beibringen, das ganze Team profitiert"
+        }
+      ]
+    },
+    "steps": {
+      "title": "Drei Schritte zur ersten Aufgabe",
+      "items": [
+        {
+          "title": "Wählen Sie, wo Sie chatten",
+          "body": "Chatten Sie ab dem ersten Tag im Browser mit Waka. Sobald ein Admin WhatsApp, Telegram oder Slack hinzugefügt hat, verknüpft jede Person ihr eigenes Konto."
+        },
+        {
+          "title": "Verbinden Sie Ihre Tools",
+          "body": "Verbinden Sie Shop, Werbung, Postfach und andere Dienste einmal in der Konsole oder dann, wenn Waka sie zum ersten Mal braucht."
+        },
+        {
+          "title": "Erteilen Sie die erste Aufgabe",
+          "body": "Schreiben Sie Waka direkt oder erwähnen Sie ihn mit @ in einem Slack-Kanal und sagen Sie, was Sie brauchen."
+        }
+      ],
+      "connect": "Verbinden",
+      "ask": "Poste jeden Montag die Bestellungen der letzten Woche hier"
+    },
+    "trust": {
+      "title": "Arbeitet selbstständig, aber nie nach Laune.",
+      "points": [
+        "Routinerecherchen und Vorbereitungen laufen ohne Rückfrage bei jedem Schritt.",
+        "Alles, was schwer rückgängig zu machen ist, etwa Senden, Bezahlen oder Löschen, wird vorher abgefragt.",
+        "Team- und persönliche Bereiche sind getrennt, und eine private Verbindung gehört nur Ihnen.",
+        "Zugangsdaten der Konnektoren werden verschlüsselt gespeichert."
+      ],
+      "label": "Chat-Illustration: Mia bittet Waka, 30 ausgelistete Produkte zu löschen. Waka sagt, dass sich das Löschen nicht rückgängig machen lässt, archiviert sie zuerst und sendet eine Bestätigungskarte",
+      "ask": "Lösche die 30 ausgelisteten Produkte aus dem Shop",
+      "answer": "Das Löschen von Produkten lässt sich nicht rückgängig machen. Ich exportiere diese 30 zuerst als Archiv in eine Tabelle. Das Löschen braucht Ihr Okay.",
+      "card": {
+        "title": "30 ausgelistete Produkte löschen",
+        "line": "Archiv: ausgelistete-produkte.xlsx",
+        "approver": "Mia",
+        "confirm": "Löschen bestätigen",
+        "cancel": "Abbrechen",
+        "tone": "warning"
+      }
+    },
+    "channels": {
+      "title": "In den Chat-Apps, die Sie schon nutzen",
+      "note": "Ein Admin verbindet jede Chat-App einmal. Danach verknüpft jede Person ihr eigenes Konto.",
+      "cards": {
+        "whatsapp": {
+          "name": "WhatsApp",
+          "body": "Verknüpfen Sie Ihre Nummer mit einem Einmalcode und fragen Sie in einem privaten Chat. Waka liest Dateien und Sprachnachrichten und sendet fertige Dateien zurück. KI-Chat funktioniert für Nummern aus Brasilien, der EU und dem EWR sowie der Türkei.",
+          "demo": "So funktioniert es in WhatsApp"
+        },
+        "telegram": {
+          "name": "Telegram",
+          "body": "Tippen Sie in der Konsole auf „Telegram verknüpfen“, dann im Bot-Chat auf Start. Fragen Sie in einem privaten Chat und geben Sie Schritte per Tipp frei.",
+          "demo": "So funktioniert es in Telegram"
+        },
+        "slack": {
+          "name": "Slack",
+          "body": "Schreiben Sie Waka eine Direktnachricht oder erwähnen Sie ihn mit @ in einem Kanal, dem er beigetreten ist. Vollständige Mitglieder des Workspace können ihn nutzen, ohne Code zum Verknüpfen.",
+          "demo": "So funktioniert es in Slack"
+        }
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "more": "Alle 7 Fragen anzeigen",
+      "less": "Weniger anzeigen",
+      "items": [
+        {
+          "q": "Was ist Waka, und wie startet ein Team?",
+          "a": "Waka ist ein KI-Kollege, den Ihr ganzes Team gemeinsam nutzt. Legen Sie ein Team an und chatten Sie sofort im Web mit ihm. Fügen Sie WhatsApp, Telegram oder Slack hinzu, wenn Sie ihn auch in Ihren Chat-Apps haben möchten. Teams sehen die Chats, Dateien und Verbindungen der anderen nicht."
+        },
+        {
+          "q": "In welchen Chat-Apps funktioniert Waka?",
+          "a": "WhatsApp, Telegram und Slack sowie der Web-Chat in der Konsole. Ein Admin verbindet jede Chat-App einmal. Danach verknüpft jede Person ihr eigenes WhatsApp mit einem Einmalcode oder ihr Telegram mit einem Start-Link. In Slack können vollständige Workspace-Mitglieder sofort loslegen. WhatsApp und Telegram sind private Chats, in Slack können Sie Waka auch in einem Kanal mit @ erwähnen. In WhatsApp funktioniert der KI-Chat für Nummern aus Brasilien, der EU und dem EWR sowie der Türkei."
+        },
+        {
+          "q": "Welche Dateien kann Waka verarbeiten?",
+          "a": "Senden Sie Fotos, PDFs und andere Dateien in WhatsApp, Telegram oder Slack. In WhatsApp transkribiert Waka außerdem Sprachnachrichten und sendet fertige Tabellen, PDFs und Bilder zurück in den Chat. Der Web-Chat ist vorerst reiner Text."
+        },
+        {
+          "q": "Mit welchen Diensten kann Waka sich verbinden?",
+          "a": "Mit Shop-, Werbe-, E-Mail-, CRM-, Analytics- und Dokumentdiensten aus dem Integrationskatalog. Verbinden Sie jeden Dienst einmal in der Konsole per Ein-Klick-Anmeldung oder API-Schlüssel, und Waka holt Daten und erledigt Aufgaben ohne Exporte. Alles andere lässt sich über einen eigenen MCP-Server anbinden. Webrecherche sowie Unternehmens-, E-Commerce-, SEO-, Finanz- und Social-Daten sind über AIsa integriert. Sie können jeden Dienst jederzeit trennen."
+        },
+        {
+          "q": "Wie funktionieren geplante Aufgaben?",
+          "a": "Sagen Sie Waka im Web-Chat, in WhatsApp, Telegram oder Slack, wie oft etwas laufen soll, oder legen Sie die Aufgabe auf der Seite „Geplante Aufgaben“ der Konsole an. Aufgaben laufen einmalig, täglich, werktags, wöchentlich, monatlich oder alle 10 Minuten, und das Ergebnis geht an den Chat, zu dem die Aufgabe gehört. In WhatsApp kommt ein Ergebnis nur innerhalb von 24 Stunden nach Ihrer letzten Nachricht an, das ist eine WhatsApp-Regel."
+        },
+        {
+          "q": "Kann ich Skills oder eigene Arbeitsweisen hinzufügen?",
+          "a": "Ja. Ein Admin lädt in der Konsole einen Skill-Ordner oder eine ZIP-Datei hoch, oder Sie bitten Waka, einen Arbeitsablauf in einen Skill umzuwandeln. Jeder Chat im Team nutzt ihn ab der nächsten Nachricht."
+        },
+        {
+          "q": "Kann jemand meine Chats oder API-Zugangsdaten sehen?",
+          "a": "Teams sehen die Chats, Dateien und Verbindungen der anderen nicht, und Ihre privaten Dateien und Verbindungen gehören nur Ihnen. Zugangsdaten der Konnektoren werden verschlüsselt gespeichert."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Kostenlos starten. Ich erledige die Arbeit.",
+      "body": "Legen Sie ein Team an, geben Sie Waka im Web die erste Aufgabe und holen Sie ihn in Ihre Chat-Apps, wenn Sie bereit sind.",
+      "other": "Einsatzorte ansehen"
+    },
+    "footer": {
+      "followUs": "Folgen Sie uns",
+      "product": "Produkt",
+      "resources": "Ressourcen",
+      "company": "Unternehmen",
+      "catalog": "Integrationskatalog",
+      "console": "Console",
+      "support": "Support",
+      "privacy": "Datenschutzerklärung",
+      "terms": "Nutzungsbedingungen"
+    }
+  },
+  "Channels": {
+    "names": {
+      "whatsapp": "WhatsApp",
+      "slack": "Slack"
+    }
+  },
+  "Product": {
+    "shared": {
+      "menu": {
+        "product": "Produkt",
+        "solutions": "Lösungen",
+        "overview": {
+          "menu": "Lernen Sie Waka kennen",
+          "blurb": "Der KI-Kollege, den Ihr ganzes Team gemeinsam nutzt: Er nimmt Aufgaben im Chat an, nutzt Ihre Tools und fragt nach, bevor etwas schwer Rückgängiges passiert."
+        },
+        "sections": {
+          "ask": {
+            "menu": "So fragen Sie",
+            "blurb": "Schreiben Sie ihr direkt oder erwähnen Sie sie mit @ in einem Slack-Kanal"
+          },
+          "tools": {
+            "menu": "Genutzte Tools",
+            "blurb": "Ihre Konten, integrierte Daten und eigene MCP-Server"
+          },
+          "memory": {
+            "menu": "Gedächtnis & Skills",
+            "blurb": "Einmal sagen; wiederkehrende Aufgaben werden zu Skills"
+          },
+          "scheduled": {
+            "menu": "Geplante Arbeit",
+            "blurb": "Berichte, die ohne Erinnerung ankommen"
+          }
+        },
+        "trust": {
+          "menu": "Sicherheit & Vertrauen",
+          "blurb": "Fragt nach, bevor etwas schwer Rückgängiges passiert"
+        },
+        "explore": "Produkt entdecken",
+        "byRole": "Nach Rolle",
+        "resources": {
+          "label": "Ressourcen",
+          "docs": {
+            "menu": "Docs",
+            "blurb": "So nutzen Sie Waka, ein kurzer Artikel pro Funktion"
+          },
+          "channels": "Wo Sie mit Waka sprechen können",
+          "integrations": "Die Tools, mit denen Waka sich verbindet",
+          "faq": "Häufige Fragen, beantwortet",
+          "support": {
+            "menu": "Support",
+            "blurb": "Hilfe zu Ihrem Konto oder Team"
+          }
+        }
+      },
+      "sample": "Beispiel",
+      "you": "Sie",
+      "whatsappMarkets": "WhatsApp: für Nummern aus Brasilien, der EU und dem EWR sowie der Türkei.",
+      "steps": {
+        "title": "Von einer Nachricht zum fertigen Ergebnis",
+        "items": [
+          {
+            "h": "Kostenloses Konto erstellen",
+            "b": "Registrieren Sie sich im Web und verknüpfen Sie WhatsApp, indem Sie von Ihrem Handy eine Nachricht senden."
+          },
+          {
+            "h": "In einer Nachricht fragen",
+            "b": "Schreiben Sie, was Sie brauchen, so wie Sie einen Kollegen fragen würden: was, wo und wie viele."
+          },
+          {
+            "h": "Ergebnis im Chat erhalten",
+            "b": "Waka antwortet mit der kurzen Antwort und sendet die vollständige Liste oder den Bericht als Tabelle."
+          }
+        ]
+      },
+      "forWho": "Gemacht für",
+      "open": "Mehr erfahren",
+      "playbooks": {
+        "title": "Playbooks zum direkten Einsatz",
+        "read": "Playbook lesen",
+        "seeDeliverable": "Das bekommen Sie",
+        "promptsTitle": "So fragen Sie",
+        "all": "Alle Playbooks ansehen",
+        "library": {
+          "title": "Playbook-Bibliothek",
+          "body": "Playbooks zum direkten Einsatz. Wählen Sie eines, sagen Sie im Chat, was Sie brauchen, und Waka sendet Liste, Recherche oder Bericht zurück.",
+          "all": "Alle",
+          "filter": "Playbooks nach Kategorie filtern"
+        }
+      },
+      "cta": {
+        "title": "Bitten Sie Waka um Ihre erste Liste.",
+        "body": "Kostenlos starten, WhatsApp verknüpfen und die erste Anfrage senden."
+      }
+    },
+    "overview": {
+      "kicker": "Produkt",
+      "title": "Lernen Sie Waka kennen, den KI-Kollegen Ihres ganzen Teams.",
+      "body": "Waka arbeitet in Ihrem Team-Chat. Geben Sie ihm eine Aufgabe in einfachen Worten. Er nutzt die verbundenen Tools, liefert die fertige Arbeit zurück und fragt nach, bevor etwas schwer Rückgängiges passiert.",
+      "card": {
+        "label": "Wakas Steckbrief",
+        "badge": "Teammitglied",
+        "rows": [
+          {
+            "k": "Rolle",
+            "v": "KI-Kollege für das ganze Team"
+          },
+          {
+            "k": "Arbeitet in",
+            "v": "Web-Chat, Slack und Telegram"
+          },
+          {
+            "k": "Wer sie nutzen kann",
+            "v": "Alle im Team, jeweils im eigenen privaten Chat"
+          },
+          {
+            "k": "Wann sie arbeitet",
+            "v": "Wenn Sie fragen oder nach dem von Ihnen festgelegten Zeitplan"
+          }
+        ]
+      },
+      "ask": {
+        "title": "Geben Sie ihm Arbeit, so wie Sie einen Kollegen fragen würden.",
+        "body": "Schreiben Sie Waka eine Direktnachricht oder erwähnen Sie ihn mit @ in einem Slack-Kanal. Er antwortet im Thread, und ein Teammitglied kann dort nachfragen, ohne ihn erneut zu erwähnen. Derselbe Waka ist im Web-Chat und in Telegram."
+      },
+      "tools": {
+        "title": "Sie arbeitet in Ihren Tools, mit dem Zugriff, den Sie ihr geben.",
+        "body": "Verbinden Sie Shop, Werbung, Postfach, CRM und Analytics einmal. Waka liest und handelt nur über diese Konten. Web-, Unternehmens- und Social-Daten sind integriert, interne Tools binden Sie über einen eigenen MCP-Server an.",
+        "points": [
+          "Teamkonten fügt ein Admin hinzu, und sie werden in den Chats aller genutzt.",
+          "Ein privates Konto, das Sie hinzufügen, gehört nur Ihnen. Admins können es weder sehen noch nutzen."
+        ]
+      },
+      "memory": {
+        "title": "Einmal sagen. Sie merkt es sich.",
+        "body": "Fakten, auf die sich Ihr Team einigt, kommen ins Team-Gedächtnis, und Waka ruft sie zu Beginn jeder Anfrage ab. Eine wiederkehrende Aufgabe kann zu einem Team-Skill werden: einem schriftlichen Ablauf, den alle lesen und ein Admin korrigieren kann.",
+        "ask": "mach aus dem, was wir gerade getan haben, einen Team-Skill",
+        "playbooks": "Fertige Playbooks sind integriert. Hier sind drei:"
+      },
+      "scheduled": {
+        "title": "Sie liefert die Arbeit pünktlich. Niemand muss nachhaken.",
+        "body": "Bitten Sie einmal um einen Montagsbericht, und er kommt jeden Montag im selben Chat an, als Tabelle, PDF oder Doc mit Link. Ist etwas noch nicht fertig, setzt Waka selbst eine Nachfrage an und sagt Ihnen Bescheid.",
+        "points": [
+          "Einmalig, an den gewählten Wochentagen oder an einem Tag im Monat",
+          "Das Ergebnis geht zurück in den Chat, in dem Sie gefragt haben",
+          "Eine neue wiederkehrende Aufgabe wartet auf Ihr Okay, bevor sie gespeichert wird"
+        ]
+      },
+      "approvals": {
+        "title": "Sie fragt nach, bevor etwas nicht Rückgängiges passiert.",
+        "body": "Senden, Löschen, Bezahlen und neue wiederkehrende Aufgaben warten auf eine Freigabe (Approve) der Person, die gefragt hat. Die Regeln sind fest: Waka lässt sich nicht davon abbringen nachzufragen, und ein geplanter Lauf gibt nie selbst frei."
+      },
+      "team": {
+        "title": "Eine Waka für das Team. Ein privater Chat für jede Person.",
+        "body": "Skills, Dateien und verbundene Konten werden einmal eingerichtet und geteilt. Ihre Unterhaltung, privaten Dateien und privaten Konten bleiben bei Ihnen, und Admins können sie nicht öffnen. Alle nutzen ein gemeinsames Team-Guthaben.",
+        "shared": {
+          "title": "Vom Team geteilt",
+          "items": [
+            "Team-Skills und Playbooks",
+            "Team-Dateien und Docs",
+            "Verbundene Team-Konten",
+            "Team-Gedächtnis",
+            "Ein Guthaben"
+          ]
+        },
+        "private": {
+          "title": "Nur für Sie",
+          "items": [
+            "Ihre Unterhaltung mit Waka",
+            "Ihre privaten Dateien",
+            "Ihre privaten verbundenen Konten",
+            "Ihr persönliches Gedächtnis"
+          ]
+        }
+      },
+      "solutions": {
+        "title": "Sehen Sie Waka jetzt bei einer konkreten Aufgabe.",
+        "body": "„Lösungen“ zeigt die Arbeit selbst: Wettbewerber-Anzeigen, Leadlisten, Keyword-Recherche, Auswertung von Bewertungen."
+      },
+      "faq": [
+        {
+          "q": "Was ist ein KI-Kollege (oder KI-Mitarbeiter)?",
+          "a": "Software, die Arbeit so übernimmt wie ein Kollege. Sie geben ihm in Ihrem Team-Chat in einfachen Worten eine Aufgabe, er erledigt die Schritte mit den Tools, die Ihr Team verbunden hat, und sendet das fertige Ergebnis zurück. Waka ist ein KI-Kollege, den das ganze Team gemeinsam nutzt."
+        },
+        {
+          "q": "Worin unterscheidet sich Waka von einem Chatbot?",
+          "a": "Ein Chatbot beantwortet Fragen. Waka erledigt auch die Arbeit: Er holt Daten aus Ihren verbundenen Tools, erstellt Tabelle, PDF oder Doc, führt Aufgaben nach Zeitplan aus und merkt sich, worauf sich Ihr Team geeinigt hat. Alles, was schwer rückgängig zu machen ist, wartet auf Ihr Okay."
+        },
+        {
+          "q": "Worin unterscheidet sie sich von einem Automatisierungs-Builder?",
+          "a": "Es gibt keinen Ablauf zu zeichnen. Sie beschreiben die Aufgabe im Chat, und Waka findet die Schritte jedes Mal selbst. Eine geänderte Anfrage heißt also nicht, einen Workflow neu zu bauen. Eine wiederkehrende Aufgabe kann zu einem schriftlichen Team-Skill oder einer geplanten Aufgabe werden."
+        },
+        {
+          "q": "Kann das ganze Team eine Waka teilen?",
+          "a": "Ja. Es gibt einen Waka pro Team, mit denselben Skills, Dateien und Verbindungen im Web-Chat, in Slack und in Telegram. Jede Person hat eine private Unterhaltung. Geteilt wird nur, was in Team-Dateien, im Team-Gedächtnis oder in einem Team-Doc gespeichert ist."
+        },
+        {
+          "q": "Was kann Waka noch nicht?",
+          "a": "Sie tritt keinen Telegram-Gruppenchats bei. Für eine Gruppe erwähnen Sie sie mit @ in einem Slack-Kanal. Sie startet keine Arbeit durch äußere Ereignisse und meldet sich nicht von selbst: Sie arbeitet, wenn jemand fragt oder eine geplante Aufgabe läuft. Der Web-Chat nimmt nur Text an. Senden Sie Dateien daher über Slack oder Telegram."
+        },
+        {
+          "q": "Was kostet es?",
+          "a": "Jedes neue Team startet mit einer einmaligen Gutschrift an kostenlosem Guthaben, das nicht verfällt. Danach kann ein Admin das Team auf den Team-Tarif umstellen, der jeden Monat Guthaben hinzufügt, oder Aufladepakete kaufen. Die Anfragen aller zehren von einem gemeinsamen Team-Guthaben, und die Seite „Abrechnung“ listet Tarife und Preise auf."
+        }
+      ]
+    },
+    "solutions": {
+      "agencies": {
+        "menu": "Agenturen & Mediaeinkäufer",
+        "blurb": "Wettbewerber-Anzeigen, Creator und Berichte für jeden Kunden",
+        "title": "Mehr Kunden, ohne mehr Kleinarbeit.",
+        "body": "Waka übernimmt die Recherche, die einer Agentur die Woche frisst: Was die Wettbewerber jedes Kunden schalten, welche Creator zur nächsten Kampagne passen und wie die letzte Woche lief. Fragen Sie im Chat und geben Sie das Ergebnis direkt an den Kunden weiter.",
+        "sample": {
+          "label": "Slack-Beispiel: Eine Agentur bittet Waka vor einem Kundentermin, die Anzeigen von drei Marken zu vergleichen. Waka antwortet im Thread und sendet eine Tabelle mit jeder Anzeige",
+          "chat": "marketing",
+          "who": "Mia",
+          "ask": "vergleiche die aktiven Anzeigen von Aurora Cosméticos, Vila Pele und Bem Natural für den Kundentermin morgen",
+          "askTime": "18:05",
+          "reply": "Aurora schaltet 23 aktive Anzeigen, Vila Pele 9 und Bem Natural 4. Aurora und Vila Pele werben beide mit Black-Friday-Sets in kurzen Videos. Bem Natural schaltet nur Bildanzeigen, die auf die Website führen. Jede Anzeige steht in der Tabelle, mit einer Zusammenfassung pro Marke.",
+          "replyTime": "18:08",
+          "file": "wettbewerber-anzeigen-3-marken.xlsx",
+          "sheet": {
+            "columns": [
+              "Marke",
+              "Format",
+              "Hook",
+              "Seit"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Aurora Cosméticos",
+                  "Video",
+                  "“Black Friday: leve 3, pague 2”",
+                  "14. Nov."
+                ]
+              },
+              {
+                "cells": [
+                  "Aurora Cosméticos",
+                  "Video",
+                  "“Pele pronta em 3 passos”",
+                  "2. Nov."
+                ]
+              },
+              {
+                "cells": [
+                  "Vila Pele",
+                  "Video",
+                  "“Seu kit de verão chegou”",
+                  "18. Nov."
+                ]
+              },
+              {
+                "cells": [
+                  "Bem Natural",
+                  "Bild",
+                  "“Frete grátis acima de R$ 99”",
+                  "28. Okt."
+                ]
+              }
+            ],
+            "note": "4 von 36 Anzeigen aus der Meta Ad Library. Die Tabelle enthält außerdem Text, Handlungsaufforderung und Landingpage jeder Anzeige. Werbeausgaben und Ergebnisse sind nicht öffentlich und deshalb nicht enthalten."
+          }
+        },
+        "jobs": {
+          "title": "Was Waka Ihnen abnimmt",
+          "items": [
+            {
+              "href": "/solutions/ad-library-spy",
+              "h": "Wettbewerber-Anzeigen für jeden Kunden",
+              "b": "Senden Sie eine Liste von Marken und erhalten Sie vor dem Planungstermin die aktiven Anzeigen jeder Marke in einer Tabelle."
+            },
+            {
+              "href": "/solutions/influencer-outreach",
+              "h": "Creator-Shortlists",
+              "b": "Nennen Sie Nische, Ort und Reichweite und erhalten Sie Creator mit Engagement und öffentlichem Kontakt."
+            },
+            {
+              "href": "/solutions/ecommerce",
+              "h": "Kundenberichte",
+              "b": "Holen Sie Ausgaben und Ergebnisse aus den verbundenen Werbe- und Analytics-Konten in eine Tabelle oder ein Doc."
+            },
+            {
+              "href": "/solutions/b2b-lead-finder",
+              "h": "Neugeschäft für die Agentur",
+              "b": "Erstellen Sie aus Google Maps eine Liste von Unternehmen nach Nische und Stadt für Ihre eigene Akquise."
+            }
+          ]
+        },
+        "why": {
+          "title": "Warum Agenturen Waka einsetzen",
+          "items": [
+            {
+              "h": "Antworten zwischen Terminen",
+              "b": "Fragen Sie per WhatsApp auf dem Handy. Es gibt keine neue App zu lernen."
+            },
+            {
+              "h": "Daten ohne Logins",
+              "b": "Anzeigenbibliotheken, Google Maps und Creator-Daten sind integriert, sodass für die erste Antwort weder Konto noch API-Schlüssel nötig sind."
+            },
+            {
+              "h": "Sie behalten die Kontrolle",
+              "b": "Große Datenabrufe zeigen zuerst den Preis, und alles, was schwer rückgängig zu machen ist, etwa das Senden einer E-Mail, wartet auf Ihr Okay."
+            }
+          ]
+        },
+        "faq": [
+          {
+            "q": "Kann das ganze Team Waka nutzen?",
+            "a": "Ja. Legen Sie ein Team an und laden Sie Ihr Team ein. In WhatsApp verknüpft jede Person ihr eigenes Konto und arbeitet in einem privaten Chat."
+          },
+          {
+            "q": "Brauche ich Zugriff auf die Werbekonten meiner Kunden?",
+            "a": "Nicht für Wettbewerber-Anzeigen, Creator oder Leadlisten: Diese Daten sind integriert. Um über die eigenen Ergebnisse eines Kunden zu berichten, verbinden Sie dessen Werbe- oder Analytics-Konto in der Konsole."
+          },
+          {
+            "q": "Funktioniert WhatsApp mit meiner Nummer?",
+            "a": "Der KI-Chat in WhatsApp funktioniert für Nummern aus Brasilien, der EU und dem EWR sowie der Türkei."
+          }
+        ]
+      },
+      "ecommerce": {
+        "menu": "E-Commerce-Marken",
+        "blurb": "Shop-Berichte, Wettbewerber-Anzeigen und Creator",
+        "title": "Führen Sie den Shop, nicht die Tabellen.",
+        "body": "Waka holt Bestellungen und Umsätze aus Ihrem Shop, behält im Blick, was Wettbewerber bewerben, und findet Creator für Ihren nächsten Launch. Fragen Sie im Chat und erhalten Sie eine Tabelle oder einen Bericht zurück.",
+        "sample": {
+          "label": "Slack-Beispiel: Jemand aus dem Shop fragt Waka nach den Bestsellern der letzten Woche und ihrem Bestand. Waka antwortet im Thread und sendet eine Tabelle",
+          "chat": "shop-ops",
+          "who": "Mia",
+          "ask": "welche 10 Produkte haben letzte Woche am meisten verkauft, und wie viel Bestand ist jeweils noch da?",
+          "askTime": "09:30",
+          "reply": "Das Vitamin-C-Serum führt mit 412 verkauften Einheiten. Im Tempo der letzten Woche haben 3 der Top 10 weniger als zwei Wochen Bestand: das Serum, die Nachtcreme und das Reiseset. Die Details stehen in der Tabelle.",
+          "replyTime": "09:32",
+          "file": "top-produkte-woche-47.xlsx",
+          "sheet": {
+            "columns": [
+              "Produkt",
+              "Verkaufte Einheiten",
+              "Auf Lager",
+              "Wochen übrig"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Vitamin-C-Serum",
+                  "412",
+                  "590",
+                  "1,4"
+                ],
+                "mark": 3
+              },
+              {
+                "cells": [
+                  "Nachtcreme",
+                  "301",
+                  "520",
+                  "1,7"
+                ],
+                "mark": 3
+              },
+              {
+                "cells": [
+                  "Reiseset",
+                  "264",
+                  "430",
+                  "1,6"
+                ],
+                "mark": 3
+              },
+              {
+                "cells": [
+                  "Sanfter Reiniger",
+                  "238",
+                  "1.910",
+                  "8,0"
+                ]
+              },
+              {
+                "cells": [
+                  "Sonnenschutz LSF 50",
+                  "221",
+                  "1.460",
+                  "6,6"
+                ]
+              }
+            ],
+            "note": "Top 5 von 10, aus Ihrem verbundenen Shop. „Wochen übrig“ ist der Bestand geteilt durch die in der letzten Woche verkauften Einheiten."
+          }
+        },
+        "jobs": {
+          "title": "Was Waka Ihnen abnimmt",
+          "items": [
+            {
+              "href": "/solutions/ecommerce",
+              "h": "Umsatz- und Bestandsberichte",
+              "b": "Verbinden Sie Shopify, WooCommerce oder einen anderen Shop und fragen Sie nach Umsätzen je Produkt, Land oder Kanal."
+            },
+            {
+              "href": "/solutions/ad-library-spy",
+              "h": "Was Wettbewerber bewerben",
+              "b": "Sehen Sie die Angebote und Videos, die andere Marken gerade auf Facebook und Instagram schalten."
+            },
+            {
+              "href": "/solutions/influencer-outreach",
+              "h": "Creator für Ihren Launch",
+              "b": "Eine Shortlist von Creatorn in Ihrer Nische, mit Engagement und öffentlichem Kontakt."
+            },
+            {
+              "href": "/solutions/b2b-lead-finder",
+              "h": "Shops für den Vertrieb",
+              "b": "Wenn Sie im Großhandel verkaufen, finden Sie über Google Maps Geschäfte, Salons oder Fitnessstudios in einer Stadt."
+            }
+          ]
+        },
+        "why": {
+          "title": "Warum Shops Waka einsetzen",
+          "items": [
+            {
+              "h": "Verbindet sich mit Ihrem Shop",
+              "b": "Shopify, WooCommerce, BigCommerce sowie weitere Shop-, Versand- und Zahlungsdienste verbinden Sie einmal in der Konsole."
+            },
+            {
+              "h": "Marktdaten integriert",
+              "b": "Wettbewerber-Anzeigen, Creator- und Marktplatzdaten sind integriert, ohne dass Sie etwas verbinden müssen."
+            },
+            {
+              "h": "Fragt nach, bevor sie etwas ändert",
+              "b": "Alles, was schwer rückgängig zu machen ist, etwa das Löschen von Produkten, wartet auf Ihr Okay."
+            }
+          ]
+        },
+        "faq": [
+          {
+            "q": "Mit welchen Shops kann sich Waka verbinden?",
+            "a": "Shopify, WooCommerce, BigCommerce, Adobe Commerce und BaseLinker stehen im Katalog, dazu Versand-, Zahlungs- und E-Mail-Tools wie AfterShip, Stripe und Klaviyo. Verbinden Sie jedes einmal in der Konsole."
+          },
+          {
+            "q": "Kann Waka etwas in meinem Shop ändern?",
+            "a": "Soweit der verbundene Dienst es zulässt. Alles, was schwer rückgängig zu machen ist, etwa das Löschen von Produkten, wartet zuerst auf Ihr Okay."
+          },
+          {
+            "q": "Kann ich einen wöchentlichen Umsatzbericht bekommen?",
+            "a": "Ja. Fragen Sie einmal, zum Beispiel jeden Montag um 9:00, und die Zahlen kommen im selben Chat an. In WhatsApp kann sie nur innerhalb von 24 Stunden nach Ihrer letzten Nachricht schreiben."
+          }
+        ]
+      },
+      "small-business": {
+        "menu": "Kleine Unternehmen",
+        "blurb": "Akquise, Recherche und Zahlen in einem Chat",
+        "title": "Die Hilfe eines großen Teams für ein kleines Unternehmen.",
+        "body": "Keine Zeit, jemanden für Akquise, Recherche oder Wochenzahlen einzustellen? Schreiben Sie Waka in WhatsApp, so wie Sie einen Kollegen anschreiben würden. Er erstellt Kundenlisten, prüft, was Wettbewerber bewerben, und antwortet mit den Zahlen.",
+        "sample": {
+          "label": "Slack-Beispiel: Ein Unternehmer bittet Waka um Coworking-Spaces in Belo Horizonte, die er besuchen kann. Waka antwortet im Thread und sendet die Liste als Tabelle",
+          "chat": "vertrieb",
+          "who": "Leo",
+          "ask": "Ich verkaufe Kaffeemaschinen an Büros. Finde 40 Coworking-Spaces in Belo Horizonte, die ich besuchen könnte.",
+          "askTime": "11:47",
+          "reply": "Hier sind 40 Coworking-Spaces in Belo Horizonte, 37 davon mit Telefonnummer. Ich habe sie nach Stadtteil gruppiert, damit Sie Besuche besser planen können. Savassi und Funcionários haben die meisten. E-Mail-Adressen, die ich auf einer Website nicht finden konnte, sind als „Nicht verifiziert“ markiert.",
+          "replyTime": "11:49",
+          "file": "coworkings-belo-horizonte.xlsx",
+          "sheet": {
+            "columns": [
+              "Space",
+              "Stadtteil",
+              "Telefon / WhatsApp",
+              "E-Mail"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Casa Savassi",
+                  "Savassi",
+                  "(31) 3245-••••",
+                  "Verifiziert"
+                ]
+              },
+              {
+                "cells": [
+                  "Ponto Cowork",
+                  "Savassi",
+                  "(31) 9 8871-••••",
+                  "Verifiziert"
+                ]
+              },
+              {
+                "cells": [
+                  "Lab Funcionários",
+                  "Funcionários",
+                  "(31) 3224-••••",
+                  "Nicht verifiziert"
+                ],
+                "mark": 3
+              },
+              {
+                "cells": [
+                  "Praça Sete Hub",
+                  "Centro",
+                  "—",
+                  "Verifiziert"
+                ]
+              }
+            ],
+            "note": "4 von 40, Telefonnummern hier maskiert. „Nicht verifiziert“ heißt: Waka hat die E-Mail-Adresse nicht auf der eigenen Website des Space gefunden, und er rät nie eine."
+          }
+        },
+        "jobs": {
+          "title": "Was Waka Ihnen abnimmt",
+          "items": [
+            {
+              "href": "/solutions/b2b-lead-finder",
+              "h": "Neue Kunden in der Nähe",
+              "b": "Unternehmen nach Branche und Stadt aus Google Maps, mit Telefon, Website und Bewertung."
+            },
+            {
+              "href": "/solutions/ad-library-spy",
+              "h": "Was Wettbewerber bewerben",
+              "b": "Die Anzeigen, die andere Unternehmen in Ihrem Markt auf Facebook und Instagram schalten."
+            },
+            {
+              "href": "/solutions/ecommerce",
+              "h": "Zahlen, wenn Sie sie brauchen",
+              "b": "Verbinden Sie Shop, Zahlungen oder CRM und fragen Sie, wie die Woche lief."
+            },
+            {
+              "href": "/solutions/influencer-outreach",
+              "h": "Lokale Creator",
+              "b": "Creator in Ihrer Nische und Region, um einen Launch oder eine Eröffnung zu bewerben."
+            }
+          ]
+        },
+        "why": {
+          "title": "Warum kleine Unternehmen Waka einsetzen",
+          "items": [
+            {
+              "h": "Startet mit einer Nachricht",
+              "b": "Kein Einrichtungsprojekt: Konto erstellen, WhatsApp verknüpfen, fragen."
+            },
+            {
+              "h": "Spricht Ihre Sprache",
+              "b": "Schreiben Sie auf Deutsch, Englisch, Portugiesisch oder Chinesisch, und Waka antwortet in der Sprache, die Sie verwenden."
+            },
+            {
+              "h": "Merkt sich Ihr Unternehmen",
+              "b": "Sagen Sie Waka einmal Ihre Produkte, Ihre Region und Ihre Vorlieben. Er speichert sie und nutzt sie beim nächsten Mal."
+            }
+          ]
+        },
+        "faq": [
+          {
+            "q": "Brauche ich technische Kenntnisse?",
+            "a": "Nein. Sie schreiben Waka in Alltagssprache, und er antwortet in der Sprache, die Sie verwenden. Die Daten, die er für Listen und Recherchen braucht, sind integriert."
+          },
+          {
+            "q": "Funktioniert WhatsApp mit meiner Nummer?",
+            "a": "Der KI-Chat in WhatsApp funktioniert für Nummern aus Brasilien, der EU und dem EWR sowie der Türkei."
+          },
+          {
+            "q": "Gibt es Einschränkungen in WhatsApp?",
+            "a": "Waka liest Fotos und PDFs und transkribiert Sprachnachrichten. WhatsApp-Gruppenchats werden noch nicht unterstützt, und WhatsApp erlaubt Waka nur, innerhalb von 24 Stunden nach Ihrer letzten Nachricht zu schreiben. Ein geplanter Bericht nach einem ruhigen Tag kommt deshalb nicht an."
+          }
+        ]
+      }
+    }
+  },
+  "Pricing": {
+    "hero": {
+      "title": "Bezahlen Sie Team-Guthaben, nicht Lizenzplätze.",
+      "body": "Starten Sie kostenlos mit 20.000 Guthaben ohne Verfallsdatum, wachsen Sie mit einem gemeinsamen monatlichen Team-Tarif oder hosten Sie den Open-Source-Stack selbst."
+    },
+    "plans": {
+      "sectionLabel": "Tarife",
+      "free": {
+        "name": "Kostenlos",
+        "subtitle": "Gehosteter Cloud-Einstieg für Ihr erstes Team.",
+        "price": "$0",
+        "cadence": "20.000 Guthaben kostenlos (Wert: 25 $)",
+        "ctaStart": "Kostenlos starten",
+        "ctaSignedIn": "Konsole öffnen",
+        "features": [
+          "20.000 Guthaben kostenlos (Wert: 25 $) bei der Registrierung, ohne Verfallsdatum",
+          "Keine Kreditkarte erforderlich",
+          "Unbegrenzt viele Teammitglieder",
+          "Web-Chat, Slack, Telegram und WhatsApp (der KI-Chat in WhatsApp funktioniert für Nummern aus Brasilien, der EU/dem EWR und der Türkei)",
+          "Integrierte Skills, Integrationskatalog, eigene MCP-Server, geplante Aufgaben und gemeinsame Docs"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "subtitle": "Gehostete Cloud mit gemeinsamem monatlichem Guthaben.",
+        "perMonth": "/Monat",
+        "creditsPerMonth": "{credits} Guthaben / Monat",
+        "creditsShort": "{credits} Guthaben",
+        "tierLabel": "Monatliche Stufe des Team-Tarifs wählen",
+        "ctaStart": "Team starten · {price}/Monat",
+        "ctaSignedIn": "Abrechnung öffnen · {price}/Monat",
+        "features": [
+          "Für unbegrenzt viele Teammitglieder gemeinsam: Sie bezahlen Team-Guthaben, nicht pro Lizenzplatz",
+          "Nicht genutztes monatliches Tarif-Guthaben wird für 1 Monat übertragen",
+          "Stufe wechseln oder jederzeit kündigen über Stripe Checkout und Kundenportal",
+          "Abrechnung in USD per Karte oder in Brasilien in BRL mit Pix und Karte",
+          "Optionale einmalige Aufladepakete (ohne Verfallsdatum) und automatisches Aufladen mit monatlichem Ausgabenlimit"
+        ]
+      },
+      "selfHosted": {
+        "name": "Selbst gehostet",
+        "subtitle": "Open Source auf Ihrer eigenen Infrastruktur.",
+        "price": "$0",
+        "cadence": "Plattformgebühr · OpenWaka-Lizenz",
+        "cta": "Auf GitHub ansehen",
+        "features": [
+          "Quellcode unter der OpenWaka-Lizenz auf GitHub",
+          "Betrieb auf Ihrem eigenen Vercel, Postgres und S3 mit voller Datenhoheit",
+          "Eigene LLM- und Tool-API-Schlüssel mitbringen",
+          "Unbegrenzt viele Teams, Mitglieder und eigene Skills"
+        ]
+      }
+    },
+    "topUps": {
+      "title": "Aufladepakete und automatisches Aufladen",
+      "body": "Fügen Sie einmalig Guthaben hinzu, wenn die Nachfrage bei einem aktiven Team-Tarif steigt, oder aktivieren Sie das automatische Aufladen mit monatlichem Ausgabenlimit, damit geplante Workflows weiterlaufen.",
+      "ctaStart": "In der Abrechnung verwalten",
+      "ctaSignedIn": "Abrechnung öffnen",
+      "packs": {
+        "title": "Einmalige Aufladepakete",
+        "caption": "Einmalige Aufladepakete und Preise in USD",
+        "colPack": "Paket",
+        "colCredits": "Guthaben",
+        "colPrice": "Preis",
+        "note": "Einmalig aufgeladenes Guthaben verfällt nie und bleibt bei Ihrem Team, auch wenn Sie ein Team-Abonnement kündigen."
+      },
+      "auto": {
+        "title": "Automatisches Aufladen",
+        "body": "Halten Sie geplante Aufgaben und aktive Team-Chats ohne manuelles Nachladen in Gang, begrenzt durch ein monatliches Ausgabenlimit.",
+        "rows": [
+          {
+            "k": "Infrage kommende Pakete",
+            "v": "20.000, 40.000, 80.000 oder 200.000 Guthaben"
+          },
+          {
+            "k": "Auslöseschwelle",
+            "v": "Kauft automatisch ein Aufladepaket, wenn das Guthaben auf Ihre gewählte Schwelle sinkt"
+          },
+          {
+            "k": "Monatliches Ausgabenlimit",
+            "v": "Legen Sie ein Limit pro Abrechnungszeitraum fest. Das automatische Aufladen pausiert, bevor Ihr Limit überschritten wird"
+          },
+          {
+            "k": "Zahlungsmethode",
+            "v": "Automatische Kartenbelastung oder Pix-Rechnung per E-Mail für Teams, die in BRL abgerechnet werden"
+          }
+        ]
+      }
+    },
+    "howItWorks": {
+      "title": "So funktionieren Guthaben und Abrechnung",
+      "body": "Vorausbezahltes Team-Guthaben mit klarer Verbrauchsreihenfolge, 1 Monat Übertrag und ohne böse Überraschungen auf der Rechnung.",
+      "spendOrderLabel": "Verbrauchsreihenfolge",
+      "spendOrder": [
+        "Übertragen",
+        "Monatstarif",
+        "Aufgeladen"
+      ],
+      "items": [
+        {
+          "title": "Verfallendes Guthaben wird zuerst verbraucht",
+          "body": "Nicht genutztes monatliches Team-Guthaben wird für 1 Monat übertragen. Waka verbraucht immer zuerst übertragenes Guthaben, dann das Tarif-Guthaben dieses Monats und dann nicht verfallendes aufgeladenes und kostenloses Start-Guthaben."
+        },
+        {
+          "title": "Ein gemeinsamer Pool für das Team",
+          "body": "Alle im Team nutzen dasselbe Guthaben im Web-Chat, in Slack, Telegram und WhatsApp. Aufschlüsselung des Guthabens und 7-Tage-Reichweite sehen Sie jederzeit auf der Seite „Abrechnung“."
+        },
+        {
+          "title": "Vorausbezahltes Guthaben, keine Schulden",
+          "body": "Das Guthaben deckt die Nutzung von KI-Modellen und kostenpflichtige integrierte Datenabfragen ab (große Abfragen fragen zuerst nach Freigabe). Es wird nie negativ. Bei 0 Guthaben pausiert Waka, bis ein Admin mehr hinzufügt."
+        }
+      ]
+    },
+    "faq": {
+      "title": "FAQ zu den Preisen",
+      "items": [
+        {
+          "q": "Wofür wird das Guthaben verwendet?",
+          "a": "Das Guthaben bezahlt die Arbeit des KI-Modells bei jeder Antwort und jedem Tool-Schritt, geplante Aufgabenläufe und kostenpflichtige integrierte Web- oder E-Commerce-Datenabfragen. Große kostenpflichtige Abfragen nennen vorab ihre Kosten und fragen vor dem Start nach Freigabe. Das Verbinden eigener Konten oder eigener MCP-Server verursacht keine zusätzlichen Waka-Gebühren."
+        },
+        {
+          "q": "Was passiert am Monatsende mit nicht genutztem Guthaben?",
+          "a": "Nicht genutztes monatliches Guthaben des Team-Tarifs wird für 1 weiteren Monat übertragen und verfällt dann. Waka verbraucht immer zuerst übertragenes Guthaben, dann das Tarif-Guthaben des laufenden Monats und dann aufgeladenes und kostenloses Start-Guthaben, das nie verfällt."
+        },
+        {
+          "q": "Bezahle ich pro Teammitglied?",
+          "a": "Nein. Kostenlos und Team enthalten beide unbegrenzt viele Teammitglieder. Alle in Ihrem Team teilen ein Guthaben im Web-Chat, in Slack, Telegram und WhatsApp."
+        },
+        {
+          "q": "Kann ich die Stufe wechseln oder jederzeit kündigen?",
+          "a": "Ja. Jeder Team-Admin kann auf der Seite „Abrechnung“ über Stripe die Team-Stufe wechseln oder jederzeit kündigen. Upgrades werden anteilig berechnet und gelten sofort. Downgrades greifen zur nächsten Verlängerung, und aufgeladenes Guthaben sowie Start-Guthaben bleiben auch nach der Kündigung erhalten."
+        },
+        {
+          "q": "Welche Währungen und Zahlungsmethoden akzeptieren Sie?",
+          "a": "Gehostete Tarife werden über Stripe in USD per Karte abgerechnet, für Teams in Brasilien auch in BRL mit Pix Automático oder Karte."
+        },
+        {
+          "q": "Was ist der Unterschied zwischen gehosteter Waka und Selbsthosting?",
+          "a": "Das gehostete Waka auf openwaka.com umfasst Hosting, Updates, Stripe-Abrechnung und ein kostenloses Start-Guthaben von 20.000 zum Einstieg. Selbsthosting unter der OpenWaka-Lizenz auf GitHub ist ohne Plattformgebühr: Sie betreiben es auf Ihrem eigenen Vercel, Postgres und S3 mit Ihren eigenen LLM- und Tool-API-Schlüsseln."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Kostenlos starten. Wachsen, wie Sie es planen.",
+      "body": "Registrieren Sie sich für 20.000 Guthaben ohne Verfallsdatum oder öffnen Sie die Abrechnung, um eine monatliche Team-Stufe zu wählen und Aufladepakete zu verwalten.",
+      "start": "Zur Abrechnung",
+      "openConsole": "Abrechnung öffnen"
+    }
+  },
+  "Meta": {
+    "home": {
+      "title": "Waka · Der KI-Kollege Ihres Teams, im Web und in Chat-Apps",
+      "description": "Fragen Sie Waka im Browser, in WhatsApp, Telegram oder Slack. Er holt Daten, schreibt Berichte, führt Aufgaben nach Plan aus und fragt vor Heiklem nach."
+    },
+    "product": {
+      "overview": {
+        "title": "Waka · Der KI-Kollege, den Ihr ganzes Team gemeinsam nutzt",
+        "description": "Waka ist der KI-Kollege Ihres Teams in Web-Chat, Slack und Telegram. Er nutzt Ihre Tools, liefert nach Zeitplan und fragt vor Heiklem nach."
+      }
+    },
+    "solutions": {
+      "agencies": {
+        "title": "Waka für Agenturen und Mediaeinkäufer",
+        "description": "Wettbewerber-Anzeigen, Creator-Shortlists und Kundenberichte für jedes Konto. Fragen Sie in WhatsApp und erhalten Sie eine Tabelle zurück."
+      },
+      "ecommerce": {
+        "title": "Waka für E-Commerce-Marken",
+        "description": "Waka holt Umsätze und Bestände aus Ihrem Shop, verfolgt Wettbewerber-Anzeigen und findet Creator für Launches, alles aus einem Chat."
+      },
+      "small-business": {
+        "title": "Waka für kleine Unternehmen · Ein KI-Kollege in WhatsApp",
+        "description": "Kundenlisten aus Google Maps, Wettbewerber-Anzeigen und die Zahlen der Woche, angefragt in einer WhatsApp-Nachricht. Die Hilfe eines großen Teams."
+      }
+    },
+    "playbooks": {
+      "title": "Waka-Playbook-Bibliothek · KI-Playbooks zum direkten Einsatz",
+      "description": "Playbooks für Kundengewinnung, SEO und KI-Suche, Werbung und Social Media sowie E-Commerce. Wählen Sie eines und fragen Sie im Chat."
+    },
+    "pricing": {
+      "title": "Preise · Waka",
+      "description": "Starten Sie kostenlos mit 20.000 Guthaben ohne Verfallsdatum, wechseln Sie zum Team-Tarif ab 25 $/Monat oder hosten Sie den Open-Source-Stack selbst."
+    },
+    "info": {
+      "privacy": {
+        "title": "Datenschutzerklärung · Waka",
+        "description": "Wie Waka Konto-, Workspace- und Slack-App-Daten auf openwaka.com erhebt, verwendet, speichert und löscht, sowie Ihre Datenschutzrechte."
+      },
+      "terms": {
+        "title": "Nutzungsbedingungen · Waka",
+        "description": "Bedingungen für den gehosteten Waka-Dienst auf openwaka.com von AIPAY INC. (dba AIsa) zu Team-Konten, Chat-Apps und Daten."
+      },
+      "support": {
+        "title": "Hilfe & Support · Waka",
+        "description": "Richten Sie Waka in Slack, Telegram oder WhatsApp ein, beheben Sie häufige Probleme oder wenden Sie sich ohne Konto an den Support."
+      },
+      "security": {
+        "title": "Sicherheit & Vertrauen · Waka",
+        "description": "Wie Waka private und Team-Daten trennt, nur die von Ihnen verbundenen Konten nutzt, vor riskanten Aktionen nachfragt und entscheidet, wer ihn nutzen darf."
+      }
+    }
+  },
+  "LanguageBar": {
+    "text": "Diese Seite ist auch auf Englisch verfügbar.",
+    "action": "Auf Englisch ansehen",
+    "dismiss": "Schließen"
+  }
+}

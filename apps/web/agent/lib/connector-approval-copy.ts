@@ -7,18 +7,18 @@ type CatalogAction = Record<string, unknown>;
 type Words = Record<Locale, string>;
 
 const actions = {
-  email: { en: "Send an email", zh: "发送邮件", "pt-BR": "Enviar um e-mail" },
-  forward: { en: "Forward this message", zh: "转发这条消息", "pt-BR": "Encaminhar esta mensagem" },
-  reply: { en: "Send a reply", zh: "发送回复", "pt-BR": "Enviar uma resposta" },
-  message: { en: "Send a message", zh: "发送消息", "pt-BR": "Enviar uma mensagem" },
-  publish: { en: "Publish this post", zh: "发布帖子", "pt-BR": "Publicar esta postagem" },
-  comment: { en: "Post a comment", zh: "发表评论", "pt-BR": "Publicar um comentário" },
-  invite: { en: "Send an invitation", zh: "发送邀请", "pt-BR": "Enviar um convite" },
-  share: { en: "Share access", zh: "共享访问权限", "pt-BR": "Compartilhar acesso" },
-  payment: { en: "Request a payment", zh: "请求付款", "pt-BR": "Solicitar um pagamento" },
-  delete: { en: "Delete this item", zh: "删除此项", "pt-BR": "Excluir este item" },
-  cancel: { en: "Cancel this item", zh: "取消此项", "pt-BR": "Cancelar este item" },
-  change: { en: "Make this change", zh: "执行这项更改", "pt-BR": "Fazer esta alteração" },
+  email: { en: "Send an email", zh: "发送邮件", "pt-BR": "Enviar um e-mail", de: "E-Mail senden" },
+  forward: { en: "Forward this message", zh: "转发这条消息", "pt-BR": "Encaminhar esta mensagem", de: "Diese Nachricht weiterleiten" },
+  reply: { en: "Send a reply", zh: "发送回复", "pt-BR": "Enviar uma resposta", de: "Antwort senden" },
+  message: { en: "Send a message", zh: "发送消息", "pt-BR": "Enviar uma mensagem", de: "Nachricht senden" },
+  publish: { en: "Publish this post", zh: "发布帖子", "pt-BR": "Publicar esta postagem", de: "Diesen Beitrag veröffentlichen" },
+  comment: { en: "Post a comment", zh: "发表评论", "pt-BR": "Publicar um comentário", de: "Kommentar veröffentlichen" },
+  invite: { en: "Send an invitation", zh: "发送邀请", "pt-BR": "Enviar um convite", de: "Einladung senden" },
+  share: { en: "Share access", zh: "共享访问权限", "pt-BR": "Compartilhar acesso", de: "Zugriff teilen" },
+  payment: { en: "Request a payment", zh: "请求付款", "pt-BR": "Solicitar um pagamento", de: "Zahlung anfordern" },
+  delete: { en: "Delete this item", zh: "删除此项", "pt-BR": "Excluir este item", de: "Dieses Element löschen" },
+  cancel: { en: "Cancel this item", zh: "取消此项", "pt-BR": "Cancelar este item", de: "Dieses Element stornieren" },
+  change: { en: "Make this change", zh: "执行这项更改", "pt-BR": "Fazer esta alteração", de: "Diese Änderung vornehmen" },
 } satisfies Record<string, Words>;
 
 type Kind = keyof typeof actions;
@@ -46,11 +46,11 @@ function actionKind(id: string, action?: CatalogAction): Kind {
 }
 
 const fieldNames = {
-  cc: { en: "Cc", zh: "抄送", "pt-BR": "Cc" },
-  bcc: { en: "Bcc", zh: "密送", "pt-BR": "Cco" },
-  attachments: { en: "Attachments", zh: "附件", "pt-BR": "Anexos" },
-  subject: { en: "Subject", zh: "主题", "pt-BR": "Assunto" },
-  id: { en: "Item", zh: "项目", "pt-BR": "Item" },
+  cc: { en: "Cc", zh: "抄送", "pt-BR": "Cc", de: "Cc" },
+  bcc: { en: "Bcc", zh: "密送", "pt-BR": "Cco", de: "Bcc" },
+  attachments: { en: "Attachments", zh: "附件", "pt-BR": "Anexos", de: "Anhänge" },
+  subject: { en: "Subject", zh: "主题", "pt-BR": "Assunto", de: "Betreff" },
+  id: { en: "Item", zh: "项目", "pt-BR": "Item", de: "Element" },
 } satisfies Record<string, Words>;
 const textField = /^(?:text|body|content|message|description|html|plain text|body plain|body html)$/;
 const destination = /^(?:to|to recipients?|recipient(?:s| emails?)?|to emails?|channel(?: id)?|chat id|target|attendees|invitees)$/;
@@ -102,6 +102,7 @@ function fromAccount(account: string | undefined, mail: boolean, locale: Locale)
   if (!account) return "";
   if (locale === "zh") return mail ? `用 ${account} 邮箱` : `用 ${account} 账号`;
   if (locale === "pt-BR") return mail ? ` pela caixa de e-mail ${account}` : ` usando a conta ${account}`;
+  if (locale === "de") return mail ? ` über das Postfach ${account}` : ` mit dem Konto ${account}`;
   return mail ? ` from the ${account} mailbox` : ` using the ${account} account`;
 }
 
@@ -123,7 +124,7 @@ export function singlePrompt(item: Item & { account?: string; language?: Locale 
   const { to, subject, body, extra } = fields(item, locale, 80, web);
   const verb = actions[kind][locale];
   const targeted = ["email", "message", "invite", "reply", "forward"].includes(kind) && to;
-  const what = !targeted ? verb : locale === "zh" ? "向 " + to + " " + verb : verb + (locale === "pt-BR" ? " para " : " to ") + to;
+  const what = !targeted ? verb : locale === "zh" ? "向 " + to + " " + verb : verb + (locale === "pt-BR" ? " para " : locale === "de" ? " an " : " to ") + to;
   const details = [withAccount(what, source, locale), !targeted && to, subject && fieldNames.subject[locale] + ": " + subject, body, ...extra];
   const prompt = details.filter(Boolean).join(web ? "\n\n" : "\n");
   if (!fits(prompt, channel)) throw new Error("The full approval details exceed this chat’s limit. Ask the member to review in web chat.");
@@ -138,8 +139,8 @@ export function batchPrompt(input: ConnectorBatch, channel = "waka-whatsapp", ca
   const web = channel === "waka-web";
   const source = fromAccount(displayText(input.account, web), emails, locale);
   const heading: Words = emails
-    ? { en: `Send ${count} emails`, zh: `发送 ${count} 封邮件`, "pt-BR": `Enviar ${count} e-mails` }
-    : { en: `Proceed with these ${count} actions`, zh: `执行以下 ${count} 项操作`, "pt-BR": `Realizar estas ${count} ações` };
+    ? { en: `Send ${count} emails`, zh: `发送 ${count} 封邮件`, "pt-BR": `Enviar ${count} e-mails`, de: `${count} E-Mails senden` }
+    : { en: `Proceed with these ${count} actions`, zh: `执行以下 ${count} 项操作`, "pt-BR": `Realizar estas ${count} ações`, de: `Diese ${count} Aktionen ausführen` };
   for (const excerpt of [80, 40, 20]) {
     const rows = input.items.map((item, i) => {
       const { to, subject, body, extra } = fields(item, locale, excerpt, web);

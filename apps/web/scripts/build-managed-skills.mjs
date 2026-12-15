@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 
 export const SOLUTION_SCHEMA_VERSION = 1;
 
-const LOCALES = ["en", "zh", "pt-BR"];
+const LOCALES = ["en", "zh", "pt-BR", "de"];
+// Only these locales may omit their section; they then reuse the English article until translated.
+const ENGLISH_FALLBACK_LOCALES = new Set(["de"]);
 // Same list as PLAYBOOK_CATEGORIES in lib/skill-categories.ts (lib/skill-solutions.test.ts checks they match).
 export const CATEGORIES = ["leads", "seo", "ads-social", "commerce"];
 const SETUPS = ["aisa", "ready"];
@@ -424,7 +426,9 @@ export function parseSolutionMarkdown(text, file, slug) {
   }
 
   for (const locale of LOCALES) {
-    if (!seenLocales.has(locale)) throw new Error(`${file}: missing locale section "${locale}"`);
+    if (seenLocales.has(locale)) continue;
+    if (!ENGLISH_FALLBACK_LOCALES.has(locale)) throw new Error(`${file}: missing locale section "${locale}"`);
+    locales[locale] = locales.en;
   }
 
   return { slug, ...meta, locales };

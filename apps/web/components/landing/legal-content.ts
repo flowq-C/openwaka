@@ -41,7 +41,7 @@ export const SUPPORT_EMAIL = "developer@aisa.one";
 export const PRIVACY_EMAIL = "privacy@aisa.one";
 export const AISA_CONTACT_URL = "https://aisa.one/contact";
 
-const PRIVACY: Record<Locale, InfoDocument> = {
+const PRIVACY_TRANSLATED: Record<Exclude<Locale, "de">, InfoDocument> = {
   en: {
     kicker: "Legal",
     title: "Privacy Policy",
@@ -505,7 +505,10 @@ const PRIVACY: Record<Locale, InfoDocument> = {
   },
 };
 
-const TERMS: Record<Locale, InfoDocument> = {
+/** German uses the English original unchanged: legal text is not machine-translated (needs review by counsel). */
+const PRIVACY: Record<Locale, InfoDocument> = { ...PRIVACY_TRANSLATED, de: PRIVACY_TRANSLATED.en };
+
+const TERMS_TRANSLATED: Record<Exclude<Locale, "de">, InfoDocument> = {
   en: {
     kicker: "Legal",
     title: "Terms of Service",
@@ -774,7 +777,10 @@ const TERMS: Record<Locale, InfoDocument> = {
   },
 };
 
-const SUPPORT: Record<Locale, InfoDocument> = {
+/** German uses the English original unchanged: legal text is not machine-translated (needs review by counsel). */
+const TERMS: Record<Locale, InfoDocument> = { ...TERMS_TRANSLATED, de: TERMS_TRANSLATED.en };
+
+const SUPPORT_TRANSLATED: Record<Exclude<Locale, "de">, InfoDocument> = {
   en: {
     kicker: "Support",
     title: "Help & Support",
@@ -1017,6 +1023,9 @@ const SUPPORT: Record<Locale, InfoDocument> = {
     ],
   },
 };
+
+/** German uses the English original unchanged: legal text is not machine-translated (needs review by counsel). */
+const SUPPORT: Record<Locale, InfoDocument> = { ...SUPPORT_TRANSLATED, de: SUPPORT_TRANSLATED.en };
 
 export function getInfoDocument(page: InfoPageId, locale: Locale): InfoDocument {
   if (page === "privacy") return PRIVACY[locale];
