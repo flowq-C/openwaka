@@ -2,7 +2,7 @@
 id: connected-accounts
 title: Private Konten und Teamkonten
 summary: Verbundene Konten sind privat für ein Mitglied oder mit dem Team geteilt. Ein Dienst kann mehrere benannte Konten haben, und Sie können sie im Chat verbinden oder trennen.
-source: 0917cda3e86c
+source: f7211fadf882
 ---
 
 ## Was es leistet
@@ -24,7 +24,7 @@ Admins können ein Konto, das sie sehen können, auch zwischen privat und Team u
 
 - Nennen Sie das Konto beim Namen, wenn es darauf ankommt: „Poste das auf dem EU-Shop-Konto“.
 - Waka nutzt Ihre privaten Konten für Ihre eigene Arbeit und Teamkonten für gemeinsame Arbeit. Passt mehr als ein Konto und ist die Wahl wichtig, fragt Waka, welches er nutzen soll.
-- In Direktchats können Sie persönliche Konten und Teamkonten nutzen. In verifizierten internen Slack-Räumen können Sie nur Teamkonten auflisten, verbinden oder nutzen. In externen Räumen, Räumen mit Gästen und nicht verifizierten Räumen sind verbundene Konten nicht verfügbar.
+- In Direktchats können Sie persönliche Konten und Teamkonten nutzen. Verifizierte interne Slack-Räume und aktivierte [Slack-Connect-Kanäle](channel-slack.md) können nur Teamkonten nutzen. Räume mit Gästen und nicht verifizierte Räume haben keine verbundenen Konten.
 - Zum Umbenennen, erneuten Verbinden oder Trennen öffnen Sie das Konto auf der Seite Integrationen. Sie können Waka auch im Chat bitten, ein Drittanbieter-Konto zu trennen (Waka bittet Sie zuerst um Bestätigung. Mitglieder trennen ihre eigenen privaten Konten, Admins trennen Teamkonten). Das Trennen widerruft den Zugriff und entfernt das Konto. Um es wieder zu nutzen, fügen Sie es erneut hinzu. Beim Umbenennen funktioniert das Konto unter dem neuen Namen weiter.
 
 Ist die Anmeldung eines Kontos abgelaufen, sendet Waka Ihnen im Chat einen Link, um es erneut zu verbinden, oder Sie verbinden es auf der Seite Integrationen erneut. Sie verbinden Ihre eigenen privaten Konten erneut, ein Admin verbindet Teamkonten erneut. Das Konto behält seinen Namen und wer es nutzen darf. Läuft bereits eine Anmeldung, beenden Sie diese, statt eine neue zu beginnen. Eine unvollendete Anmeldung wird nach einer Stunde verworfen.

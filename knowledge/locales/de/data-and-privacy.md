@@ -2,7 +2,7 @@
 id: data-and-privacy
 title: Daten und Datenschutz
 summary: Was Teammitglieder und Admins in Waka sehen können, wie Teams und persönliche Bereiche getrennt bleiben, Telemetrie-Standards bei Eigenbetrieb und wie Sie Ihr Konto oder ein Team löschen.
-source: 18a732df603f
+source: 9cbecbfe7bae
 ---
 
 ## Was es leistet
@@ -11,7 +11,7 @@ Waka führt für jedes Mitglied einen persönlichen Bereich und für das Team ei
 
 Privat für Sie (Teammitglieder und Admins können es nicht öffnen):
 
-- Ihre Unterhaltungen und ausstehenden Freigaben in jeder App. Beiträge in Slack-Kanälen sind für den Kanal sichtbar. In externen Räumen, Räumen mit Gästen und nicht verifizierten Räumen sehen nur Sie den Entwurf und die Dateien von Waka per DM, bis Sie genehmigen, sie zu teilen.
+- Ihre Unterhaltungen und ausstehenden Freigaben in jeder App. Alle in einem Slack-Kanal sehen veröffentlichte Antworten. Prüfen Sie in geteilten Kanälen, ob Antworten automatisch gepostet werden oder zuerst zur Prüfung in Ihre Direktnachricht gehen.
 - Ihre privaten Dateien.
 - Ihre privaten verbundenen Konten.
 - Ihr persönliches Gedächtnis, das Waka nur in Ihren Einzelchats verwendet.
@@ -22,7 +22,7 @@ Mit dem ganzen Team geteilt:
 - Teamdateien, Team-Skills und verbundene Teamkonten.
 - Das Teamgedächtnis, das Waka in jedem internen Team-Chat lesen kann.
 - Geplante Team-Aufgaben.
-- Jedes Doc startet nur für das Team, auch während der Prüfung in Slack. Jede Person mit dem Link kann es lesen, nachdem die erstellende Person oder ein Admin es öffentlich gemacht hat, auch über **Hier veröffentlichen** in Slack.
+- Jedes Doc startet nur für das Team, auch während der Prüfung in Slack. Jede Person mit dem Link kann es lesen, nachdem die erstellende Person oder ein Admin es öffentlich gemacht hat, auch über die Freigabe-Schaltfläche in Slack.
 - Die Seite Mitglieder: Name, E-Mail, Rolle und Beitrittsdatum jedes Mitglieds sowie ob es WhatsApp oder Telegram verknüpft hat (nur ja oder nein, nie die Nummer oder der Benutzername).
 
 ## Verfügbarkeit und Voraussetzungen
@@ -48,7 +48,7 @@ Der gehostete Dienst auf openwaka.com unterliegt seiner Datenschutzerklärung, d
 - Hat Ihr Konto ein Start-Guthaben erhalten, behält Waka nach der Kontolöschung verschlüsselte Digests mit Schlüssel (aus Ihrer bestätigten E-Mail-Adresse oder Ihrer OAuth-Anmeldung), um wiederholte Ansprüche zu erkennen. Klartext-E-Mail-Adressen oder Anbieter-IDs werden nicht gespeichert.
 - Team-Admins verwalten das Team, nicht Ihren privaten Bereich. Sie können Ihre privaten Dateien, Konten, Ihr persönliches Gedächtnis und Ihre Unterhaltungen nicht öffnen.
 - Alle in einem Slack-Kanal sehen Ihre Beiträge dort, und Waka liest den Thread als Kontext. Nutzen Sie für private Anfragen eine DM.
-- In Slack-Kanälen lässt Waka das persönliche Gedächtnis aus. In extern geteilten Kanälen nutzt er nur das Gedächtnis dieses Kanals.
+- Slack-Kanäle nutzen nie das persönliche Gedächtnis. Aktivierte [Slack-Connect-Kanäle](channel-slack.md) können Team-Ressourcen nutzen, auch zum Lesen und Aktualisieren des Team-Gedächtnisses.
 - Geplante Team-Aufgaben laufen als das Team und greifen nie auf persönliche Dateien oder Konten zu.
 - Das Teamgedächtnis ist in jedem internen Team-Chat lesbar. Halten Sie private Angaben daher daraus fern.
 - Wer die Verknüpfung eines WhatsApp-Kontos aufhebt oder es verschiebt, löscht den gespeicherten Chatverlauf. Das Trennen von Slack löscht den gespeicherten Zugriff auf den Slack-Workspace.

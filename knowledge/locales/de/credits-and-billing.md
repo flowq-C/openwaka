@@ -2,7 +2,7 @@
 id: credits-and-billing
 title: Guthaben und Abrechnung
 summary: So funktionieren das vorausbezahlte Team-Guthaben von Waka: was es verbraucht, wo Sie das Guthaben sehen, die Tarife Free und Team, wer die Abrechnung nutzen kann und was bei null passiert.
-source: 31b9ad80a9c8
+source: ca3f55d2147e
 ---
 
 ## Was es leistet
@@ -31,6 +31,7 @@ Alle im Team können die Seite Abrechnung öffnen. Mitglieder sehen das Guthaben
 ## So verwenden Sie es
 
 - Tarife: Ein Team startet mit Free. Ein Admin kann auf Team wechseln, das jeden Monat Guthaben hinzufügt. Die Seite Abrechnung listet die Tarifgrößen mit Preisen und monatlichem Guthaben auf. Die Preise gelten in US-Dollar, für Teams in Brasilien in brasilianischen Real.
+- In einem Free-Team wird das Monatsguthaben, das Sie auf der Startseite oder der Seite Preise wählen, in der Abrechnung vorausgewählt, sofern es verfügbar ist. Ein Admin kann den lokalen Preis prüfen, die Auswahl ändern und das Upgrade bestätigen. Die Auswahl eines Monatsguthabens allein startet nie ein Abo.
 - Übertragung: Nicht genutztes Guthaben des Team-Tarifs wird einen Monat lang übertragen und verfällt dann.
 - Reihenfolge der Verwendung: Waka verbraucht zuerst das übertragene Guthaben, dann das Guthaben des Tarifs für diesen Monat, dann aufgeladenes Guthaben und zuletzt kostenloses Guthaben.
 - Größe ändern: Ein größerer Tarif beginnt sofort, anteilig für die verbleibenden Tage des Zyklus. Eine kleinere Größe beginnt mit der nächsten Verlängerung.

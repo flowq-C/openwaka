@@ -2,19 +2,19 @@
 id: files-and-code
 title: Dateien, Code und Medien
 summary: Waka arbeitet mit Dateien im gemeinsamen Teambereich und in Ihrem privaten Bereich, führt Code aus, verarbeitet Dokumente und Medien, liest öffentliche Webseiten und sendet Dateien in den Chat.
-source: 2f9a5c4f490d
+source: 19e8de6e5fc7
 ---
 
 ## Was es leistet
 
 Waka hält Dateien an zwei Orten:
 
-- Teamdateien stehen in Direktchats, in verifizierten internen Slack-Räumen und bei Team-Aufgaben in diesen Chats zur Verfügung.
+- Teamdateien stehen in Direktchats, in verifizierten internen Slack-Räumen, in aktivierten [Slack-Connect-Kanälen](channel-slack.md) und bei Team-Aufgaben in diesen Chats zur Verfügung.
 - Ihre privaten Dateien gehören Ihnen. Nur Ihre eigenen Chats und Ihre persönlichen geplanten Aufgaben können sie öffnen.
 
 Waka arbeitet standardmäßig in Ihren privaten Dateien (in den Teamdateien bei einem internen Slack-Raum oder einer Team-Aufgabe) und hält Entwürfe getrennt von fertiger Arbeit.
 
-In Slack-Connect-Räumen, Räumen mit Gästen und Räumen, die Waka nicht verifizieren kann, sind Team- und private Dateien nicht verfügbar. Waka kann Skripte ausführen und Dateien in einem temporären Ordner erstellen. Für lange Berichte bitten Sie um ein neues Doc oder ein PDF. Prüfen Sie sie in Ihrer Slack-DM, bevor Sie sie teilen. Das Freigeben eines Docs macht es für alle mit dem Link öffentlich.
+In Slack-Connect-Räumen ohne Team-Zugriff, Räumen mit Gästen und Räumen, die Waka nicht verifizieren kann, sind Team- und private Dateien nicht verfügbar. Waka kann Skripte ausführen und Dateien in einem temporären Ordner erstellen. Für lange Berichte bitten Sie um ein neues Doc oder ein PDF. Prüfen Sie sie in Ihrer Slack-DM, bevor Sie sie teilen. Das Freigeben eines Docs macht es für alle mit dem Link öffentlich.
 
 Waka führt Befehle und Code, etwa Python-Skripte, in einer isolierten Sandbox aus, die dieselben Dateien sieht. Er hat Tools für Office-Dokumente, PDFs, Bilder, Audio und Video sowie Texterkennung (OCR) für Englisch und vereinfachtes Chinesisch. Waka kann auch Bilder (PNG, JPEG, GIF, WebP) und PDFs ansehen, auch solche, die Sie aus einer Chat-App senden.
 

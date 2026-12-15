@@ -1,15 +1,15 @@
 ---
 id: who-can-use-waka
 title: Wer Waka nutzen kann
-summary: Waka arbeitet nur für Personen in Ihrem Team: wer im Web-Chat, in WhatsApp, Telegram und Slack mit Waka sprechen kann und was bei Gästen, externen Personen und nicht verknüpften Konten passiert.
-source: 4be7fa730db7
+summary: Wer in welcher App mit Waka sprechen kann und wann Slack Connect externe Teilnehmer zulässt.
+source: cac990d08dd4
 ---
 
 ## Was es leistet
 
-Waka arbeitet für die Mitglieder Ihres Teams und für niemanden sonst. Bevor er mit einer Nachricht etwas tut, prüft er, wer sie gesendet hat und zu welchem Team diese Person gehört. Kann er die absendende Person keinem Teammitglied zuordnen, führt er die Anfrage nicht aus. Höchstens sendet er eine kurze Antwort, die erklärt, was zu tun ist.
+Waka prüft Absender und Team, bevor er eine Anfrage ausführt. Der Zugriff ist auf Mitglieder beschränkt, es sei denn, ein Admin aktiviert externe Anfragen für einen verifizierten Slack-Connect-Kanal.
 
-Jede Anfrage läuft als die Person, die gefragt hat, mit ihrer eigenen Unterhaltung, ihren privaten Dateien und Konten, soweit der Chat das erlaubt, und den gemeinsamen Ressourcen des Teams.
+Mitglieder haben getrennte Unterhaltungen und können in Direktchats ihre persönlichen Dateien und Konten nutzen.
 
 ## Verfügbarkeit und Voraussetzungen
 
@@ -30,9 +30,10 @@ WhatsApp und Telegram müssen für Ihre Installation eingerichtet und Slack muss
 
 ## Grenzen
 
-- Slack-Gäste (mit einem oder mehreren Kanälen) können Waka nicht nutzen, es sei denn, ihre verifizierte Slack-E-Mail-Adresse stimmt mit einem Konto im Team überein. Dann nutzen sie dieses Konto. Andere Gäste erhalten auf eine Direktnachricht oder @-Erwähnung eine kurze Antwort, in Kanälen privat, dass Slack-Gäste Waka noch nicht nutzen können.
-- Personen aus einem anderen Slack-Workspace, auch in Slack-Connect-Kanälen, können keine Anfrage starten. Waka teilt ihnen privat mit, dass er auf ihr Konto nicht antworten kann. Slack-Bots und gelöschte Konten werden ignoriert.
-- In einem Slack-Kanal, der mit einer anderen Organisation geteilt wird, oder in einem, den Waka nicht einordnen kann, nutzt Waka nur das Gedächtnis dieses Kanals: kein Team-Gedächtnis und das persönliche Gedächtnis von niemandem.
+- Slack-Gäste (mit einem oder mehreren Kanälen) können Waka nicht nutzen, es sei denn, ihre verifizierte Slack-E-Mail-Adresse stimmt mit einem Konto im Team überein. Dann nutzen sie dieses Konto. Andere Gäste erfahren von Waka, dass Slack-Gäste Waka noch nicht nutzen können.
+- Externe Teilnehmer müssen Waka in einem aktivierten Kanal mit @ erwähnen. Das gibt ihnen keine Team-Mitgliedschaft. Bots und gelöschte Konten können keine Anfragen stellen.
+- Waka erklärt Zugriffsbeschränkungen standardmäßig privat. Teams mit aktivierten öffentlichen Hinweisen sehen die erste Ablehnung im Thread. In den nächsten 10 Minuten sieht nur der Absender jeden weiteren Hinweis in diesem Thread.
+- Geteilte Kanäle nutzen standardmäßig nur das Kanal-Gedächtnis. [Slack-Connect-Berechtigungen](channel-slack.md) können auch das Lesen und Aktualisieren des Team-Gedächtnisses erlauben.
 - Das persönliche Gedächtnis wird nur in Eins-zu-eins-Chats genutzt: Web-Chat, verknüpftes WhatsApp oder Telegram und Slack-Direktnachrichten (für Personen mit vollwertigem Konto). In Kanälen nutzt Waka das Team- und Kanal-Gedächtnis, soweit der Kanal es zulässt.
 - KI-Antworten in WhatsApp sind nach Region begrenzt. Standardmäßig erhalten nur Nummern aus der EU, Island, Liechtenstein, Norwegen, Brasilien und der Türkei Antworten. Andere Nummern können sich verknüpfen, erhalten aber den Hinweis „Für diese Nummer nicht verfügbar“. Der Admin der Installation kann die Prüfung abschalten oder ein Team ausnehmen, damit seine verknüpften Mitglieder aus jeder Region chatten können.
 - WhatsApp und Telegram sind nur private Chats. Waka nimmt nicht an WhatsApp-Gruppen teil und ignoriert Telegram-Gruppennachrichten.
@@ -41,6 +42,6 @@ WhatsApp und Telegram müssen für Ihre Installation eingerichtet und Slack muss
 ## Häufige Irrtümer
 
 - „Jede Person, die die WhatsApp-Nummer oder den Telegram-Bot findet, kann unsere Waka nutzen.“ Nein. Nicht verknüpfte Konten erhalten eine Einrichtungsanleitung, keine Antworten.
-- „Alle in unserem Slack können Waka nutzen.“ Nur vollwertige Mitglieder des verbundenen Workspaces sowie Gäste, deren verifizierte Slack-E-Mail-Adresse mit einem Konto im Team übereinstimmt. Andere Gäste und Personen aus anderen Workspaces werden abgewiesen.
+- Der Beitritt zu einem Slack-Kanal gibt Gästen keinen Zugriff auf Waka.
 - „Nur-Slack-Mitglieder sind dasselbe wie vollwertige Mitglieder.“ Sie können in Slack chatten und das Team- und Kanal-Gedächtnis nutzen, aber sie können sich nicht in der Konsole anmelden, haben kein persönliches Gedächtnis und können keine Admins sein, bis sie mit einem passenden verifizierten Konto beitreten.
-- „Waka beantwortet in einem geteilten Kanal Fragen externer Personen mit dem Wissen unseres Teams.“ Nein. In geteilten Kanälen nutzt er nur das Gedächtnis dieses Kanals, und Personen der anderen Organisation können keine Anfrage starten.
+- Wenn Sie externe Anfragen aktivieren, nutzt Waka gemeinsames Team-Wissen in Antworten, die externe Teilnehmer sehen. Prüfen Sie vorher das Publikum des Kanals.

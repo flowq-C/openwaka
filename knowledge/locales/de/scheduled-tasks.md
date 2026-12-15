@@ -2,7 +2,7 @@
 id: scheduled-tasks
 title: Geplante Aufgaben und Nachfassen
 summary: Bitten Sie Waka, etwas später oder nach einem wiederkehrenden Zeitplan zu erledigen. Die Ergebnisse kommen in den Chat zurück, in dem Sie gefragt haben.
-source: e03cd659b924
+source: 9fcdad7d4180
 ---
 
 ## Was es leistet
@@ -30,7 +30,7 @@ Verfügbar im angemeldeten Web-Chat, in verknüpften WhatsApp- und Telegram-Chat
 
 ## Grenzen
 
-- Persönliche Slack-Aufgaben erfordern eine verifizierte Direktnachricht. In einem verifizierten internen Kanal oder einer Gruppen-Direktnachricht ist eine neue Aufgabe standardmäßig eine Team-Aufgabe. Eine persönliche Aufgabe dort zu verlangen, wird abgelehnt. Fragen Sie in dem Fall in einer Direktnachricht. Wird der Raum extern, enthält einen Gast oder lässt sich nicht verifizieren, überspringt Waka die Zustellung.
+- Persönliche Slack-Aufgaben erfordern eine verifizierte Direktnachricht. Mitglieder können Team-Aufgaben in verifizierten internen Kanälen, Gruppen-Direktnachrichten und aktivierten [Slack-Connect-Kanälen](channel-slack.md) planen. Beiträge gehen standardmäßig zur Prüfung an das Mitglied, das die Aufgabe angelegt hat, in die Direktnachricht. Sind externe Anfragen und automatische Beiträge aktiviert, können externe Teilnehmer Team-Aufgaben in der Zeitzone des Workspace planen und in diesem Kanal verwalten. Die Umstellung auf Vorschau blockiert diese Beiträge, bis ein Mitglied eine Aufgabe anlegt oder das automatische Posten wieder aufgenommen wird. Pausierte oder nicht verifizierte externe Ziele blockieren die Zustellung.
 - Beim Erstellen aus dem Chat sind bis zu 30 aktive oder pausierte Aufgaben pro Mitglied in einem Team möglich.
 - Wiederholung alle N Minuten: mindestens 10 Minuten (30 Minuten bei Vercel-Hobby-Bereitstellungen, die alle 15 Minuten abfragen), höchstens 31 Tage.
 - Titel bis zu 60 Zeichen, Anweisungen bis zu 2.000.

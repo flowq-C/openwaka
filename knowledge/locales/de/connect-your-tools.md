@@ -2,7 +2,7 @@
 id: connect-your-tools
 title: Ihre Werkzeuge verbinden
 summary: Verbinden Sie Konten bei externen Diensten auf der Seite Integrationen, damit Waka darin lesen und handeln kann, wenn Sie im Chat darum bitten.
-source: efd6d2dbc6f8
+source: 7cf65f73f72d
 ---
 
 ## Was es leistet
@@ -17,6 +17,8 @@ Jedes Mitglied kann ein privates Konto verbinden. Nur Admins können ein Teamkon
 
 ## So verwenden Sie es
 
+Sie können auch im Verzeichnis Integrationen auf der öffentlichen Website beginnen. Wenn Sie einen Dienst wählen, öffnet sich nach der Anmeldung ein Entwurf einer Anfrage im Web-Chat. Sie können den Entwurf bearbeiten oder verwerfen. Sie müssen den Zugriff weiterhin autorisieren, bevor Waka Ihr Konto nutzen kann.
+
 1. Öffnen Sie Integrationen in der Web-Konsole. Suchen Sie den Dienst oder grenzen Sie die Liste nach Kategorie ein (etwa E-Commerce, Marketing oder Finanzen) und sortieren Sie nach Beliebt oder nach Name. Dienste, die Sie bereits nutzen, erscheinen unter Verbunden.
 2. Öffnen Sie den Dienst und wählen Sie Konto hinzufügen. Legen Sie fest, wer es nutzen darf (nur Sie oder das ganze Team, wenn Sie Admin sind), und geben Sie dem Konto einen Namen.
 3. Verbinden Sie es auf eine der Arten, die der Dienst anbietet:
@@ -25,7 +27,7 @@ Jedes Mitglied kann ein privates Konto verbinden. Nur Admins können ein Teamkon
    - Zugangsdaten eingeben: Füllen Sie die Felder aus, die der Dienst verlangt.
 4. Bitten Sie Waka in einem beliebigen Chat in einfachen Worten, zum Beispiel „Prüfe die gestrigen Bestellungen in unserem Shop“.
 
-Sie können auch aus einem Chat verbinden: Web-Chat, Slack, Telegram oder WhatsApp. In Slack unterstützen verifizierte interne Räume nur Teamkonten. Externe Räume und Räume mit Gästen oder nicht verifizierten Zuhörenden können keine verbundenen Konten nutzen. Bittet ein Team-Admin in einem Direktchat darum, einen neuen Dienst zu verbinden, ohne persönlich oder Team anzugeben, fragt Waka zuerst mit einer Auswahlkarte, ob es als persönliches Konto oder als Teamkonto verbunden werden soll. Braucht Waka ein Konto, das Sie noch nicht verbunden haben, oder bitten Sie ihn, eines zu verbinden („verbinde mein Gmail“), sendet er Ihnen einen privaten Anmeldelink. In einem gemeinsamen Slack-Kanal sehen nur Sie ihn. Der Link funktioniert eine Stunde lang und nur für Sie. Öffnen Sie ihn und geben Sie den Zugriff beim Dienst frei. Sind Sie in Ihrem Browser als Sie in der Waka-Web-Konsole angemeldet, führt der Link direkt zum Dienst. Andernfalls zeigt er zuerst, für wessen Konto er gilt, und Sie wählen Weiter zu (Name des Dienstes). Sobald die Anmeldung abgeschlossen oder abgebrochen ist, aktualisiert sich die Verbindungskarte an Ort und Stelle und zeigt den endgültigen Status. Ein auf diese Weise verbundenes privates Konto funktioniert sofort, und Waka setzt die Anfrage dort fort, wo sie stehen geblieben war. Für ein Teamkonto, das aus einem Chat verbunden wird, müssen Sie als Admin in der Web-Konsole angemeldet sein. Es funktioniert dann sofort.
+Sie können auch aus einem Chat verbinden: Web-Chat, Slack, Telegram oder WhatsApp. In Slack unterstützen verifizierte interne Räume nur Teamkonten. Aktivierte Slack-Connect-Kanäle können Teamkonten nutzen. Andere externe Räume sowie Räume mit Gästen oder nicht verifizierten Zuhörenden können keine verbundenen Konten nutzen. Bittet ein Team-Admin in einem Direktchat darum, einen neuen Dienst zu verbinden, ohne persönlich oder Team anzugeben, fragt Waka zuerst mit einer Auswahlkarte, ob es als persönliches Konto oder als Teamkonto verbunden werden soll. Braucht Waka ein Konto, das Sie noch nicht verbunden haben, oder bitten Sie ihn, eines zu verbinden („verbinde mein Gmail“), sendet er Ihnen einen privaten Anmeldelink. In einem gemeinsamen Slack-Kanal sehen nur Sie ihn. Der Link funktioniert eine Stunde lang und nur für Sie. Öffnen Sie ihn und geben Sie den Zugriff beim Dienst frei. Sind Sie in Ihrem Browser als Sie in der Waka-Web-Konsole angemeldet, führt der Link direkt zum Dienst. Andernfalls zeigt er zuerst, für wessen Konto er gilt, und Sie wählen Weiter zu (Name des Dienstes). Sobald die Anmeldung abgeschlossen oder abgebrochen ist, aktualisiert sich die Verbindungskarte an Ort und Stelle und zeigt den endgültigen Status. Ein auf diese Weise verbundenes privates Konto funktioniert sofort, und Waka setzt die Anfrage dort fort, wo sie stehen geblieben war. Für ein Teamkonto, das aus einem Chat verbunden wird, müssen Sie als Admin in der Web-Konsole angemeldet sein. Es funktioniert dann sofort.
 
 Sie können eine verbundene Drittanbieter-Integration auch aus dem Chat trennen (zum Beispiel „trenne mein Linear-Konto“). Waka bittet Sie immer zuerst um Bestätigung und zeigt dabei den Dienst, den Kontonamen und ob es persönlich oder ein Teamkonto ist. Nur die Person, die gefragt hat, kann bestätigen. Mitglieder können nur ihre eigenen persönlichen Konten trennen, und nur Team-Admins können Teamkonten trennen. Das Trennen widerruft den Zugriff von Waka beim Dienst. Chat-Kanäle (Telegram, Slack, WhatsApp) werden weiterhin auf der Seite Chat-Apps getrennt.
 

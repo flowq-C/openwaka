@@ -7,6 +7,16 @@
     "signIn": "Anmelden",
     "openConsole": "Konsole öffnen",
     "start": "Kostenlos starten",
+    "source": {
+      "title": "Waka selbst hosten",
+      "body": "Sehen Sie sich den Quellcode an, passen Sie einen Skill an oder betreiben Sie Waka in Ihrem eigenen Vercel-Konto. Modell, Datenbank und Dateispeicher wählen Sie selbst.",
+      "deploy": "Auf Vercel bereitstellen",
+      "releases": "Versionshinweise"
+    },
+    "help": {
+      "search": "Hilfeartikel durchsuchen",
+      "empty": "Keine passenden Artikel. Versuchen Sie eine andere Suche oder wenden Sie sich unten an den Support."
+    },
     "seeMore": "So funktioniert es",
     "tagline": "Der KI-Kollege Ihres Teams, im Web und in Ihren Chat-Apps",
     "byAisa": "Entwickelt von AIsa",
@@ -19,7 +29,7 @@
       "integrations": "Integrationen",
       "pricing": "Preise",
       "faq": "FAQ",
-      "menu": "Menu"
+      "menu": "Menü"
     },
     "hero": {
       "repository": "Die Open-Source-Alternative zu Viktor",
@@ -115,8 +125,8 @@
                 "time": "09:34",
                 "text": "Den Bericht mit der Tabelle im Anhang vom Team-Postfach an Ana senden?",
                 "buttons": [
-                  "Approve",
-                  "Deny"
+                  "Freigeben",
+                  "Ablehnen"
                 ]
               },
               {
@@ -148,8 +158,8 @@
                 "time": "16:05",
                 "text": "Neue geplante Aufgabe: jeden Montag um 09:00 der Shop-Bericht der letzten Woche, gepostet in diesem Thread.",
                 "buttons": [
-                  "Approve",
-                  "Deny"
+                  "Freigeben",
+                  "Ablehnen"
                 ]
               },
               {
@@ -245,8 +255,8 @@
                 "time": "08:15",
                 "text": "Den Bericht mit der Tabelle im Anhang von Ihrem verbundenen Postfach an Ana senden?",
                 "options": [
-                  "Approve",
-                  "Deny"
+                  "Freigeben",
+                  "Ablehnen"
                 ]
               },
               {
@@ -317,8 +327,8 @@
                 "time": "17:02",
                 "text": "Neue geplante Aufgabe: jeden Montag um 08:00 der Shop-Bericht der letzten Woche, gesendet an diesen Chat.",
                 "buttons": [
-                  "Approve",
-                  "Deny"
+                  "Freigeben",
+                  "Ablehnen"
                 ]
               },
               {
@@ -346,11 +356,15 @@
       }
     },
     "integrations": {
+      "search": "Integrationen suchen",
+      "empty": "Keine Treffer. Versuchen Sie einen anderen Dienst oder stöbern Sie im gesamten Katalog.",
+      "ask": "Waka um Hilfe bitten",
+      "prompt": "Hilf mir, {service} mit diesem Workspace zu verbinden. Was können wir damit tun, sobald es verbunden ist?",
       "title": "Funktioniert mit den Diensten, die Sie nutzen",
       "body": "Verbinden Sie Shop, Werbung, Postfach, CRM und Analytics mit einem Klick und binden Sie jedes interne oder spezielle Tool über einen eigenen MCP-Server an.",
       "all": "Alle Integrationen ansehen",
       "categories": [
-        "E-commerce",
+        "E-Commerce",
         "Marketing & Werbung",
         "E-Mail & Dokumente",
         "CRM & Support",
@@ -552,7 +566,7 @@
         },
         {
           "q": "Welche Dateien kann Waka verarbeiten?",
-          "a": "Senden Sie Fotos, PDFs und andere Dateien in WhatsApp, Telegram oder Slack. In WhatsApp transkribiert Waka außerdem Sprachnachrichten und sendet fertige Tabellen, PDFs und Bilder zurück in den Chat. Der Web-Chat ist vorerst reiner Text."
+          "a": "Senden Sie Bilder, PDFs und andere Dateien im Web oder in Slack, Telegram oder WhatsApp. Der Web-Chat nimmt bis zu 10 Dateien pro Nachricht an, jede bis zu 25 MB. Für die Transkription senden Sie eine Sprachnachricht über eine der Chat-Apps."
         },
         {
           "q": "Mit welchen Diensten kann Waka sich verbinden?",
@@ -607,7 +621,7 @@
         "sections": {
           "ask": {
             "menu": "So fragen Sie",
-            "blurb": "Schreiben Sie ihr direkt oder erwähnen Sie sie mit @ in einem Slack-Kanal"
+            "blurb": "Schreiben Sie ihm direkt oder erwähnen Sie ihn mit @ in einem Slack-Kanal"
           },
           "tools": {
             "menu": "Genutzte Tools",
@@ -786,7 +800,7 @@
         },
         {
           "q": "Was kann Waka noch nicht?",
-          "a": "Sie tritt keinen Telegram-Gruppenchats bei. Für eine Gruppe erwähnen Sie sie mit @ in einem Slack-Kanal. Sie startet keine Arbeit durch äußere Ereignisse und meldet sich nicht von selbst: Sie arbeitet, wenn jemand fragt oder eine geplante Aufgabe läuft. Der Web-Chat nimmt nur Text an. Senden Sie Dateien daher über Slack oder Telegram."
+          "a": "Telegram unterstützt nur private Chats. Für die Arbeit in einer Gruppe erwähnen Sie @Waka in Slack. Der Web-Chat nimmt Dateien an, kann aber keine Audio-Anhänge transkribieren. Waka startet, wenn Sie fragen oder wenn eine Aufgabe fällig ist. Äußere Ereignisse können keine Aufgabe auslösen."
         },
         {
           "q": "Was kostet es?",
@@ -1206,6 +1220,27 @@
           "Unbegrenzt viele Teams, Mitglieder und eigene Skills"
         ]
       }
+    },
+    "usage": {
+      "title": "Wie viel Guthaben verbraucht eine Aufgabe?",
+      "body": "Das hängt davon ab, wie viele Informationen das Modell verarbeitet, welche kostenpflichtigen Datenquellen es nutzt und wie oft die Aufgabe läuft.",
+      "examples": [
+        {
+          "title": "Ein Briefing lesen",
+          "prompt": "Lies dieses Briefing und liste die Fristen auf.",
+          "detail": "Daten aus einer Seite zu ziehen kostet meist weniger Guthaben als die Prüfung eines langen PDFs."
+        },
+        {
+          "title": "Ein Recherche-Projekt",
+          "prompt": "Finde zehn Händler in Lissabon und prüfe ihre Kontaktdaten.",
+          "detail": "Kostenpflichtige Datenabfragen verbrauchen zusätzlich zur Arbeit des Modells Guthaben. Wenn eine Freigabe nötig ist, zeigt Waka vorab eine Schätzung."
+        },
+        {
+          "title": "Einen Wochenbericht senden",
+          "prompt": "Sende unserem Team jeden Montag den Umsatz der letzten Woche nach Ländern.",
+          "detail": "Jeder Bericht verbraucht Guthaben. Ein Montagsbericht läuft vier- oder fünfmal im Monat."
+        }
+      ]
     },
     "topUps": {
       "title": "Aufladepakete und automatisches Aufladen",

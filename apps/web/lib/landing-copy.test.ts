@@ -133,7 +133,7 @@ describe("homepage demo copy", () => {
   it("quotes the web chat attachment limits in each localized FAQ", () => {
     const maxMB = CHAT_UPLOAD_MAX_BYTES / (1024 * 1024);
     for (const locale of LOCALES) {
-      const answer = LANDING_COPY[locale].faq.items.find(({ q }) => /files|文件|arquivos/i.test(q))?.a ?? "";
+      const answer = LANDING_COPY[locale].faq.items.find(({ q }) => /files|文件|arquivos|dateien/i.test(q))?.a ?? "";
       assert.ok(answer.includes(`${CHAT_UPLOAD_MAX_FILES} `), `${locale} files per message`);
       assert.ok(answer.includes(`${maxMB} MB`), `${locale} size per file`);
     }
