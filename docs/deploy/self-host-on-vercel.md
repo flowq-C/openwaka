@@ -109,4 +109,6 @@ pnpm dev
 
 In `.env`, set `BETTER_AUTH_SECRET` (the example `waka:waka` password is too short to derive one) and `WAKA_LOCAL_BLOB_DIR` to an absolute directory. To use a separate development bucket instead, set `S3_BUCKET_NAME`, `AWS_REGION` and AWS credentials.
 
+To start Postgres, S3-compatible storage and the app together with Docker Compose instead, see [Run with Docker Compose](docker-compose.md).
+
 Open <http://localhost:3000/login>. For testing with a development Meta app, set `BETTER_AUTH_URL` to a public HTTPS origin that forwards to the local app. Use development instances of every external service and never copy a production value into `.env` ([details](env.md#development-and-production-instances)). Use local mock services for automated verification.

@@ -1,0 +1,10 @@
+# Keep secrets, host build output and VCS data out of the image.
+.git
+.env*
+.data
+_runs
+**/node_modules
+**/.next
+**/.eve
+**/.output
+**/.vercel

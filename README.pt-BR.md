@@ -204,7 +204,7 @@ Na primeira execução, `pnpm dev:all` gera o `.env` na raiz a partir do `.env.e
 
 **3. Abra o [console local](http://localhost:3000/login)** e crie uma conta com senha. Dá para explorar o console sem uma chave de API. Para a Waka responder, adicione `AI_GATEWAY_API_KEY=...` ao `.env` na raiz do repositório e reinicie o servidor com `pnpm dev:all`.
 
-[Obter uma chave do AI Gateway](https://vercel.com/docs/ai-gateway) · [Configuração manual](docs/deploy/self-host-on-vercel.md#run-locally) · [Credenciais de desenvolvimento](docs/deploy/env.md#development-and-production-instances) · [Comandos de teste e build](CONTRIBUTING.md#development-commands)
+[Obter uma chave do AI Gateway](https://vercel.com/docs/ai-gateway) · [Configuração manual](docs/deploy/self-host-on-vercel.md#run-locally) · [Docker Compose](docs/deploy/docker-compose.md) · [Credenciais de desenvolvimento](docs/deploy/env.md#development-and-production-instances) · [Comandos de teste e build](CONTRIBUTING.md#development-commands)
 
 ## Documentação
 
@@ -214,7 +214,7 @@ Comece pelo [guia em português](knowledge/locales/pt-BR/getting-started.md). A 
 | --- | --- |
 | Começar com a equipe | [Documentação do produto](https://openwaka.com/pt-br/docs) · [Canais de conversa](docs/channels.md) · [Contas e permissões](docs/auth-and-teams.md) |
 | Automatizar tarefas | [Integrações e MCP](docs/integrations.md) · [Habilidades](docs/skills.md) · [Tarefas agendadas](docs/scheduled-tasks.md) |
-| Gerenciar a instalação | [Vercel](docs/deploy/self-host-on-vercel.md) · [Variáveis de ambiente](docs/deploy/env.md) · [Cobrança](docs/billing.md) |
+| Gerenciar a instalação | [Vercel](docs/deploy/self-host-on-vercel.md) · [Docker Compose](docs/deploy/docker-compose.md) · [Variáveis de ambiente](docs/deploy/env.md) · [Cobrança](docs/billing.md) |
 | Conferir o acesso aos dados | [Segurança e aprovações](docs/security.md) · [Privacidade e telemetria](docs/privacy.md) · [Observabilidade](docs/observability.md) |
 | Trabalhar no código | [CONTRIBUTING.md](CONTRIBUTING.md) · [Arquitetura](docs/architecture.md) · [Agente e sandbox](docs/agent.md) · [Testes](docs/testing.md) · [AGENTS.md](AGENTS.md) |
 

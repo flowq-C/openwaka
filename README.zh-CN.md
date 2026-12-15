@@ -204,7 +204,7 @@ pnpm dev:all                  # http://localhost:3000
 
 **3. 打开[本地控制台](http://localhost:3000/login)**，用密码注册账号。只看界面无需模型密钥。要让 Waka 回复，在仓库根目录的 `.env` 中添加 `AI_GATEWAY_API_KEY=...`，然后重新运行 `pnpm dev:all`。
 
-[获取 AI Gateway 密钥](https://vercel.com/docs/ai-gateway) · [手动配置](docs/deploy/self-host-on-vercel.md#run-locally) · [开发环境凭证](docs/deploy/env.md#development-and-production-instances) · [测试与构建命令](CONTRIBUTING.md#development-commands)
+[获取 AI Gateway 密钥](https://vercel.com/docs/ai-gateway) · [手动配置](docs/deploy/self-host-on-vercel.md#run-locally) · [Docker Compose 一键启动](docs/deploy/docker-compose.md) · [开发环境凭证](docs/deploy/env.md#development-and-production-instances) · [测试与构建命令](CONTRIBUTING.md#development-commands)
 
 ## 文档导航
 
@@ -214,7 +214,7 @@ pnpm dev:all                  # http://localhost:3000
 | --- | --- |
 | 邀请团队使用 | [产品文档](https://openwaka.com/zh/docs) · [聊天渠道](docs/channels.md) · [账号与团队权限](docs/auth-and-teams.md) |
 | 设置自动化任务 | [应用集成与 MCP](docs/integrations.md) · [技能](docs/skills.md) · [定时任务](docs/scheduled-tasks.md) |
-| 管理部署 | [Vercel 部署](docs/deploy/self-host-on-vercel.md) · [环境变量](docs/deploy/env.md) · [计费](docs/billing.md) |
+| 管理部署 | [Vercel 部署](docs/deploy/self-host-on-vercel.md) · [Docker Compose](docs/deploy/docker-compose.md) · [环境变量](docs/deploy/env.md) · [计费](docs/billing.md) |
 | 了解数据访问范围 | [安全与审批](docs/security.md) · [隐私与遥测](docs/privacy.md) · [可观测性](docs/observability.md) |
 | 参与开发 | [CONTRIBUTING.md](CONTRIBUTING.md) · [架构](docs/architecture.md) · [智能体与沙盒](docs/agent.md) · [测试](docs/testing.md) · [AGENTS.md](AGENTS.md) |
 

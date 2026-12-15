@@ -1,0 +1,144 @@
+# Local evaluation stack: Postgres, S3-compatible storage and OpenWaka. Not a production deployment.
+# Guide: docs/deploy/docker-compose.md
+name: openwaka
+
+x-app: &app
+  image: openwaka-web
+  # The image is built here by `web`, never pulled.
+  pull_policy: never
+  # Optional root .env (AI_GATEWAY_API_KEY, ...). The values below always win over it.
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    BETTER_AUTH_URL: http://localhost:${OPENWAKA_PORT:-3000}
+    S3_BUCKET_NAME: openwaka
+    AWS_REGION: us-east-1
+    AWS_ACCESS_KEY_ID: openwaka
+    WAKA_S3_ENDPOINT: http://minio:9000
+    WAKA_S3_FORCE_PATH_STYLE: "1"
+    # These select a different store when set. Empty them, even if the .env sets them.
+    WAKA_S3_BUCKET_NAME: ""
+    WAKA_AWS_REGION: ""
+    WAKA_AWS_ROLE_ARN: ""
+    AWS_ROLE_ARN: ""
+    WAKA_LOCAL_BLOB_DIR: ""
+  volumes:
+    - secrets:/secrets:ro
+  # The database URL and the storage secret come from the generated files, never from the repo or the .env.
+  entrypoint:
+    - sh
+    - -c
+    - >-
+      export DATABASE_URL="postgres://openwaka:$$(cat /secrets/postgres)@postgres:5432/openwaka"
+      AWS_SECRET_ACCESS_KEY="$$(cat /secrets/minio)";
+      export DATABASE_URL_UNPOOLED="$$DATABASE_URL"; exec "$$@"
+    - sh
+
+services:
+  # Creates the passwords once, on the first start. They stay in the `secrets` volume.
+  secrets:
+    image: postgres:16
+    user: root
+    volumes:
+      - secrets:/secrets
+      - minio:/data
+    command:
+      - sh
+      - -c
+      - >-
+        umask 0222; for f in postgres minio; do [ -s /secrets/$$f ] || tr -dc A-Za-z0-9 < /dev/urandom | head -c 32 > /secrets/$$f; done;
+        mkdir -p /data/openwaka
+
+  postgres:
+    image: postgres:16
+    depends_on:
+      secrets: { condition: service_completed_successfully }
+    environment:
+      POSTGRES_USER: openwaka
+      POSTGRES_DB: openwaka
+      POSTGRES_PASSWORD_FILE: /secrets/postgres
+    volumes:
+      - secrets:/secrets:ro
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U openwaka -d openwaka]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # MinIO's official image is archived; pgsty/minio is the maintained fork.
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    depends_on:
+      secrets: { condition: service_completed_successfully }
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: openwaka
+      MINIO_ROOT_PASSWORD_FILE: /secrets/minio
+    volumes:
+      - secrets:/secrets:ro
+      - minio:/data
+    healthcheck:
+      test: [CMD, curl, -f, "http://localhost:9000/minio/health/ready"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    depends_on:
+      secrets: { condition: service_completed_successfully }
+      postgres: { condition: service_healthy }
+    command: [pnpm, --filter, "@waka/db", "migrate:deploy"]
+
+  web:
+    <<: *app
+    build: .
+    depends_on:
+      secrets: { condition: service_completed_successfully }
+      minio: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    command: [pnpm, --filter, "@waka/web", start]
+    ports:
+      - 127.0.0.1:${OPENWAKA_PORT:-3000}:3000
+    volumes:
+      - secrets:/secrets:ro
+      - eve:/app/apps/web/.eve/.workflow-data
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Optional: docker compose --profile otel up -d, with OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318 in the .env.
+  otel-collector:
+    profiles: [otel]
+    image: otel/opentelemetry-collector:0.167.0
+    command: [--config=/etc/otelcol/config.yaml]
+    configs:
+      - source: otel
+        target: /etc/otelcol/config.yaml
+
+configs:
+  otel:
+    content: |
+      receivers:
+        otlp:
+          protocols:
+            http:
+              endpoint: 0.0.0.0:4318
+      exporters:
+        debug:
+          verbosity: detailed
+      service:
+        pipelines:
+          traces: { receivers: [otlp], exporters: [debug] }
+          logs: { receivers: [otlp], exporters: [debug] }
+          metrics: { receivers: [otlp], exporters: [debug] }
+
+volumes:
+  secrets:
+  postgres:
+  minio:
+  eve:

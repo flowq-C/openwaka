@@ -204,7 +204,7 @@ On first run, `pnpm dev:all` creates `.env` from `.env.example` with a random `B
 
 **3. Open [the local console](http://localhost:3000/login)** and create an account with a password. You can explore the console without a model key. For AI replies, add `AI_GATEWAY_API_KEY=...` to the repository-root `.env` and restart `pnpm dev:all`.
 
-[Get an AI Gateway key](https://vercel.com/docs/ai-gateway) · [Manual setup](docs/deploy/self-host-on-vercel.md#run-locally) · [Development credentials](docs/deploy/env.md#development-and-production-instances) · [Test and build commands](CONTRIBUTING.md#development-commands)
+[Get an AI Gateway key](https://vercel.com/docs/ai-gateway) · [Manual setup](docs/deploy/self-host-on-vercel.md#run-locally) · [Docker Compose](docs/deploy/docker-compose.md) · [Development credentials](docs/deploy/env.md#development-and-production-instances) · [Test and build commands](CONTRIBUTING.md#development-commands)
 
 ## Documentation
 
@@ -212,7 +212,7 @@ On first run, `pnpm dev:all` creates `.env` from `.env.example` with a random `B
 | --- | --- |
 | Get my team started | [Product docs](https://openwaka.com/docs) · [First steps](knowledge/manual/getting-started.md) · [Chat channels](docs/channels.md) · [Accounts and roles](docs/auth-and-teams.md) |
 | Automate work | [Integrations and MCP](docs/integrations.md) · [Skills](docs/skills.md) · [Scheduled tasks](docs/scheduled-tasks.md) |
-| Manage a deployment | [Vercel](docs/deploy/self-host-on-vercel.md) · [Environment variables](docs/deploy/env.md) · [Billing](docs/billing.md) |
+| Manage a deployment | [Vercel](docs/deploy/self-host-on-vercel.md) · [Docker Compose](docs/deploy/docker-compose.md) · [Environment variables](docs/deploy/env.md) · [Billing](docs/billing.md) |
 | Review data access | [Security and approvals](docs/security.md) · [Privacy and telemetry](docs/privacy.md) · [Observability](docs/observability.md) |
 | Work on the code | [CONTRIBUTING.md](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Agent and sandbox](docs/agent.md) · [Testing](docs/testing.md) · [AGENTS.md](AGENTS.md) |
 

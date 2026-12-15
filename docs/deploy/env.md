@@ -192,6 +192,7 @@ None of these belong on a deployment.
 | `WHATSAPP_API_URL` | Overrides the WhatsApp Graph API origin. Read by the `@chat-adapter/whatsapp` package, not by repository code; the e2e stack points it at a local fake. |
 | `CHROME_PATH` | Chrome executable for Docs PDF export (and for e2e browsers). Default: a system Chrome or Chromium. Vercel uses a bundled Chromium. |
 | `PORT` | Dev server port; also the `BETTER_AUTH_URL` fallback. |
+| `OPENWAKA_PORT` | Read by [`docker-compose.yml`](../../docker-compose.yml), not by the app: the host port of the [Docker Compose](docker-compose.md) stack, default `3000`. Also sets `BETTER_AUTH_URL` there. |
 | `NODE_ENV` | Set by Next.js. `production` disables the dev-only helpers. |
 | `WAKA_NEXT_DIST_DIR`, `WAKA_LOW_MEMORY_DEV` | Alternate Next.js output directory (used by e2e) and a lower-memory dev mode (`1`). |
 | `STRIPE_API_URL` | Points the Stripe client at a local fake. Must be a local HTTP origin; anything else throws. |
