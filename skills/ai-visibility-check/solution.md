@@ -196,9 +196,9 @@ Veja uma execução real de 7 de dezembro de 2026: Asana em software de gestão 
 - coverAlt: Plastische Illustration von vier Sprechblasen-Antwortkarten auf einem weißen Tonsockel neben einem kleinen Podest mit einem blauen Token auf der obersten Stufe
 
 ### Prompts
-- Wie antworten ChatGPT, Gemini, Perplexity und Google AI Mode auf „beste Projektmanagement-Software für ein kleines Marketingteam“? Prüfe, wo Asana auftaucht, unter $0.50.
+- Wie antworten ChatGPT, Gemini, Perplexity und Google AI Mode auf „beste Projektmanagement-Software für ein kleines Marketingteam“? Prüfe, wo Asana auftaucht, unter 0,50 $.
 - Werden wir empfohlen, wenn Leute die KI nach den besten Laufschuhen für Einsteiger fragen? Marke: Hoka. 3 Fragen, USA, alle vier Engines.
-- Prüfe, wie Perplexity und Google AI Mode unser CRM im Vergleich zu HubSpot und Pipedrive bei 5 Fragen von Kleinunternehmen beschreiben, unter $0.10.
+- Prüfe, wie Perplexity und Google AI Mode unser CRM im Vergleich zu HubSpot und Pipedrive bei 5 Fragen von Kleinunternehmen beschreiben, unter 0,10 $.
 
 ### Problem
 #### Immer mehr Käufer fragen einen KI-Assistenten, bevor sie überhaupt suchen
@@ -217,18 +217,18 @@ Wer ChatGPT oder Gemini nach „dem besten Tool für mein Team“ fragt, bekommt
 
 ### What you get
 #### Was der Asana-Check ergab
-Hier ein echter Lauf vom 7. Dezember 2026: Asana bei Projektmanagement-Software, 3 Käuferfragen an ChatGPT, Gemini, Perplexity und Google AI Mode in den USA. Waka lieferte ein kurzes Urteil mit drei Verbesserungen und eine Tabelle mit allen 12 Antworten, für $0.4314 an Datenkosten (Modellnutzung nicht eingerechnet).
+Hier ein echter Lauf vom 7. Dezember 2026: Asana bei Projektmanagement-Software, 3 Käuferfragen an ChatGPT, Gemini, Perplexity und Google AI Mode in den USA. Waka lieferte ein kurzes Urteil mit drei Verbesserungen und eine Tabelle mit allen 12 Antworten, für 0,4314 $ an Datenkosten (Modellnutzung nicht eingerechnet).
 
 | Was wir geprüft haben | Asana, Projektmanagement-Software (USA) | Wo |
 | --- | --- | --- |
 | Gesammelte Antworten | 12 Antworten: 3 Käuferfragen × ChatGPT, Gemini, Perplexity und Google AI Mode (7. Dezember 2026) | Reiter Summary |
 | Überhaupt genannt | Asana in 12 von 12 Antworten genannt; monday.com in 11, ClickUp in 8 | Reiter Brands |
 | Zuerst genannt | Asana in 3 von 12 an erster Stelle, alle bei „bestes Tool für ein kleines Marketingteam“ (ChatGPT, Perplexity, Google AI Mode); ClickUp ebenfalls in 3 an erster Stelle | Reiter Answers |
-| Schwächste Frage | „Easiest tool for non-technical teams“: Trello, monday.com oder Basecamp bei jeder Engine zuerst genannt; Asana auf Platz 2 bis 4, und ChatGPT sagt, es „can feel more complex for very simple use cases“ | Reiter Mentions |
+| Schwächste Frage | „Einfachstes Tool für nicht-technische Teams“: Trello, monday.com oder Basecamp bei jeder Engine zuerst genannt; Asana auf Platz 2 bis 4, und ChatGPT sagt, es „kann bei sehr einfachen Anwendungsfällen etwas komplexer wirken“ | Reiter Mentions |
 | Schwächste Engine | Gemini nannte Asana in allen 3 Antworten an 4. Stelle und zitierte 15 Links von Dritten, keinen von asana.com | Reiter Answers |
 | Quellen hinter den Antworten | 60 zitierte Links auf 38 Websites: 6 auf asana.com (4 in ChatGPT, 2 in Perplexity), 44 auf Websites Dritter wie zapier.com und Reddit | Reiter Sources |
 | Drei Verbesserungen | Eine einfache Seite „in einem Tag startklar“ für nicht-technische Teams; ein Platz in den Vergleichsartikeln Dritter, die die Engines zitieren und in denen Asana nicht zuerst steht; für Gemini zuerst diese Vergleichsartikel, dann Seiten auf der eigenen Website | Urteil im Chat |
-| Datenkosten | $0.4314 für 12 Antworten (Modellnutzung nicht eingerechnet) | Laufzusammenfassung |
+| Datenkosten | 0,4314 $ für 12 Antworten (Modellnutzung nicht eingerechnet) | Laufzusammenfassung |
 | Vollständige Arbeitsmappe | asana_ai_visibility_2026-12-07.xlsx: Summary (Rangraster und Formelsummen), Answers, Brands, Mentions, Sources | Excel-Arbeitsmappe |
 
 ### FAQ
@@ -239,9 +239,9 @@ Hier ein echter Lauf vom 7. Dezember 2026: Asana bei Projektmanagement-Software,
 - **Bewertet Waka meine „KI-Sichtbarkeit“ oder schätzt er Traffic?**
   Nein. Waka berichtet nur, was die Antworten tatsächlich sagen: ob Sie genannt werden, Ihre Position unter den genannten Marken, den Satz, der Sie beschreibt, und die zitierten Websites. Die Verbesserungen sind Empfehlungen, die an diese Befunde gebunden sind.
 - **Was kostet ein Check?**
-  ChatGPT und Gemini kosten etwa sechs Cent pro Antwort, Perplexity etwa einen Cent und Google AI Mode einen halben Cent. Drei Fragen an alle vier ergeben $0.4314; bis zu fünf Fragen nur an Perplexity und Google AI Mode bleiben unter $0.09.
+  ChatGPT und Gemini kosten etwa sechs Cent pro Antwort, Perplexity etwa einen Cent und Google AI Mode einen halben Cent. Drei Fragen an alle vier ergeben 0,4314 $; bis zu fünf Fragen nur an Perplexity und Google AI Mode bleiben unter 0,09 $.
 
 ### CTA
 - label: In OpenWaka ausprobieren
 - heading: Finden Sie heraus, ob KI-Assistenten Sie empfehlen
-- body: Öffnen Sie den Waka-Chat mit /ai-visibility-check und dem vorausgefüllten Asana-Beispiel, oder tauschen Sie Ihre eigene Marke, Kategorie und Käuferfragen ein.
+- body: Öffnen Sie den Waka-Chat mit /ai-visibility-check und dem vorausgefüllten Asana-Beispiel, oder setzen Sie stattdessen Ihre eigene Marke, Kategorie und Ihre Käuferfragen ein.

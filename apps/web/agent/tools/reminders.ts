@@ -76,8 +76,8 @@ const quotePromptLine = {
       : `Cotação AIsa atual: ${formatAisaUsd(quote.totalMicros)}`,
   de: (quote: LatestAisaQuote) =>
     quote.mayExceedEstimate
-      ? `Aktuelles AIsa-Angebot: ca. ${formatAisaUsd(quote.totalMicros)} (die tatsächlichen Kosten können höher sein)`
-      : `Aktuelles AIsa-Angebot: ${formatAisaUsd(quote.totalMicros)}`,
+      ? `Aktuelle AIsa-Kostenschätzung: ca. ${formatAisaUsd(quote.totalMicros)} (die tatsächlichen Kosten können höher sein)`
+      : `Aktuelle AIsa-Kostenschätzung: ${formatAisaUsd(quote.totalMicros)}`,
 };
 
 const budgetPromptLine = {
@@ -157,8 +157,12 @@ export function formatScheduleSummary(schedule: Schedule, locale: "en" | "zh" | 
   }
   if (schedule.kind === "interval") {
     const every = schedule.everyMinutes;
+    if (locale === "de") {
+      if (every === 60) return "Stündlich";
+      return every % 60 === 0 ? `Alle ${every / 60} Std.` : `Alle ${every} Min.`;
+    }
     const span = every % 60 === 0 ? (zh ? `${every / 60} 小时` : `${every / 60}h`) : zh ? `${every} 分钟` : `${every} min`;
-    return zh ? `每 ${span}` : locale === "pt-BR" ? `A cada ${span}` : locale === "de" ? `Alle ${span}` : `Every ${span}`;
+    return zh ? `每 ${span}` : locale === "pt-BR" ? `A cada ${span}` : `Every ${span}`;
   }
   const hhmm = `${String(Math.floor(schedule.minuteOfDay / 60)).padStart(2, "0")}:${String(schedule.minuteOfDay % 60).padStart(2, "0")}`;
   if (schedule.kind === "monthly") {
@@ -167,19 +171,19 @@ export function formatScheduleSummary(schedule: Schedule, locale: "en" | "zh" | 
       : locale === "pt-BR"
         ? `Todo mês no dia ${schedule.dayOfMonth} às ${hhmm}`
         : locale === "de"
-          ? `Monatlich am ${schedule.dayOfMonth}. um ${hhmm}`
+          ? `Monatlich am ${schedule.dayOfMonth}. um ${hhmm} Uhr`
           : `Monthly on day ${schedule.dayOfMonth} ${hhmm}`;
   }
   const sorted = [...schedule.weekdays].sort((a, b) => a - b);
   const key = sorted.join(",");
   if (key === "1,2,3,4,5,6,7") {
-    return zh ? `每天 ${hhmm}` : locale === "pt-BR" ? `Todos os dias às ${hhmm}` : locale === "de" ? `Täglich um ${hhmm}` : `Every day ${hhmm}`;
+    return zh ? `每天 ${hhmm}` : locale === "pt-BR" ? `Todos os dias às ${hhmm}` : locale === "de" ? `Täglich um ${hhmm} Uhr` : `Every day ${hhmm}`;
   }
   if (key === "1,2,3,4,5") {
-    return zh ? `每个工作日 ${hhmm}` : locale === "pt-BR" ? `De segunda a sexta às ${hhmm}` : locale === "de" ? `Montag bis Freitag um ${hhmm}` : `Every weekday ${hhmm}`;
+    return zh ? `每个工作日 ${hhmm}` : locale === "pt-BR" ? `De segunda a sexta às ${hhmm}` : locale === "de" ? `Montag bis Freitag um ${hhmm} Uhr` : `Every weekday ${hhmm}`;
   }
   const days = sorted.map((day) => weekdayLabels[locale][day] ?? "").filter(Boolean).join(zh ? "、" : ", ");
-  return zh ? `每${days} ${hhmm}` : locale === "pt-BR" ? `Toda semana: ${days} às ${hhmm}` : locale === "de" ? `Wöchentlich: ${days} um ${hhmm}` : `Every ${days} ${hhmm}`;
+  return zh ? `每${days} ${hhmm}` : locale === "pt-BR" ? `Toda semana: ${days} às ${hhmm}` : locale === "de" ? `Wöchentlich: ${days} um ${hhmm} Uhr` : `Every ${days} ${hhmm}`;
 }
 
 function formatScheduleTiming(

@@ -67,7 +67,7 @@ const messages = {
   },
   de: {
     subjects: { 70: "Waka-Guthaben: 70 % verbraucht", 90: "Waka-Guthaben: 90 % verbraucht", 100: "Ihrem Waka-Team ist das Guthaben ausgegangen" },
-    remaining: (team: string, amount: string) => `${team} hat noch ${amount} Waka-Guthaben.`,
+    remaining: (team: string, amount: string) => `${team} hat noch ${amount} Waka-Credits.`,
     billing: "Abrechnung ansehen",
     limitSubjects: { 80: "80 % des Budgets für automatisches Aufladen verbraucht", 100: "Automatisches Aufladen hat das Limit des Abrechnungszeitraums erreicht" },
     limitBodies: {
@@ -77,7 +77,7 @@ const messages = {
     reminderSubject: "Waka-Erinnerung zum Aufladen",
     reminderBody: (team: string) => `${team} hat nur noch wenig Waka-Guthaben. Bezahlen Sie die Pix-Rechnung, um Guthaben aufzuladen.`,
     renewalSubject: "Zahlung für den Waka-Tarif fehlgeschlagen",
-    renewalBody: (team: string) => `Die Verlängerungszahlung für ${team} ist fehlgeschlagen. Bezahlen Sie die Rechnung innerhalb von 7 Tagen, um das Guthaben des neuen Tarifs zu behalten.`,
+    renewalBody: (team: string) => `Die Verlängerungszahlung für ${team} ist fehlgeschlagen. Bezahlen Sie die Rechnung innerhalb von 7 Tagen, um Ihre neuen Tarif-Credits für diesen Abrechnungszeitraum zu behalten.`,
     autoSubject: "Automatisches Aufladen bei Waka pausiert",
     autoBody: (team: string) => `Die Abbuchung für das automatische Aufladen von ${team} ist fehlgeschlagen. Das automatische Aufladen wurde ausgeschaltet.`,
     invoice: "Stripe-Rechnung bezahlen",

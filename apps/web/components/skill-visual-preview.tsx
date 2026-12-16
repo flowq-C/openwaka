@@ -139,7 +139,7 @@ function InfluencerPreview({ locale }: { locale: Locale }) {
 function AdLibraryPreview({ locale }: { locale: Locale }) {
   const active1 = locale === "zh" ? "Meta · 投放 24 天" : locale === "de" ? "Meta · 24 Tage aktiv" : locale === "pt-BR" ? "Meta · 24d ativo" : "Meta · 24d active";
   const active2 = locale === "zh" ? "Meta · 投放 38 天" : locale === "de" ? "Meta · 38 Tage aktiv" : locale === "pt-BR" ? "Meta · 38d ativo" : "Meta · 38d active";
-  const hook1 = locale === "zh" ? "Cruiser：记忆棉全天舒适" : locale === "de" ? "Cruiser: Memory-Schaum für den ganzen Tag" : locale === "pt-BR" ? "Cruiser: Conforto o dia todo" : "Cruiser: All-day memory foam";
+  const hook1 = locale === "zh" ? "Cruiser：记忆棉全天舒适" : locale === "de" ? "Cruiser: Ganztägiger Memory-Foam-Komfort" : locale === "pt-BR" ? "Cruiser: Conforto o dia todo" : "Cruiser: All-day memory foam";
   const hook2 = locale === "zh" ? "Dasher NZ：轻量透气通勤" : locale === "de" ? "Dasher NZ: Leicht und atmungsaktiv" : locale === "pt-BR" ? "Dasher NZ: Leve e respirável" : "Dasher NZ: Breathable comfort";
   const footer = locale === "zh" ? "Allbirds 实测 · 5 条在投广告 + 落地页" : locale === "de" ? "Allbirds · 5 aktive Anzeigen + Landingpages" : locale === "pt-BR" ? "Allbirds · 5 anúncios ativos + links" : "Allbirds · 5 active ads + landing audit";
   return (

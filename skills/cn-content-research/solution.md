@@ -212,8 +212,8 @@ Veja uma execução real de 8 de dezembro de 2026: como o pessoal falou de campi
 
 ### Prompts
 - Wie wird diese Woche auf Xiaohongshu, WeChat, Zhihu, Weibo und Bilibili über Camping gesprochen? Zeig mir die Top-Posts, Kommentare und Konten.
-- Was sagen Leute auf Xiaohongshu und Bilibili diesen Monat über Specialty Coffee? Halte es unter $0.10.
-- Schick mir jeden Montag einen schnellen Überblick, wie WeChat-Offizialkonten und Zhihu über Elektro-SUVs berichten.
+- Was sagen Leute auf Xiaohongshu und Bilibili diesen Monat über Specialty Coffee? Halte es unter 0,10 $.
+- Schick mir jeden Montag einen schnellen Überblick, wie offizielle WeChat-Konten und Zhihu über Elektro-SUVs berichten.
 
 ### Problem
 #### Schluss damit, fünf chinesische Apps einzeln zu prüfen
@@ -226,36 +226,36 @@ Marken, Agenturen und Gründer, die nach China verkaufen, öffnen Xiaohongshu, W
 ### How it works
 #### Von einem Thema zu einem klaren Überblick in einer Nachricht
 1. **Thema nennen**: Sagen Sie Waka das Stichwort, welche Apps, wie weit zurück und optional ein Budget.
-2. **Die Kosten im Griff behalten**: Waka nennt vor dem Lauf den Preis der Abfragen und bittet im Chat um Ihre Freigabe, wenn eine Abfrage mehr als $0.10 kostet oder die Summe des Durchgangs $0.30 überschreiten würde.
+2. **Die Kosten im Griff behalten**: Waka nennt vor dem Lauf den Preis der Abfragen und bittet im Chat um Ihre Freigabe, wenn eine Abfrage mehr als 0,10 $ kostet oder die Summe des Durchgangs 0,30 $ überschreiten würde.
 3. **Suchen, ordnen und Kommentare lesen**: Waka durchsucht jede App, behält Posts innerhalb Ihres Zeitraums, ordnet sie innerhalb jeder App und liest die Kommentare unter den besten.
 4. **Überblick erhalten, dann wöchentlich machen**: Themen, die Konten dahinter und die nächsten Schritte kommen im Chat an, dazu eine Tabelle mit jedem Post, und Sie können daraus einen Montags-Überblick machen.
 
 ### What you get
 #### Wie eine Woche Camping-Gespräche auf chinesischen Apps aussah
-Hier ein echter Lauf vom 8. Dezember 2026: wie vom 1. bis 8. Dezember auf Xiaohongshu, WeChat, Zhihu, Weibo und Bilibili über Camping (露营) gesprochen wurde. Waka sichtete 98 Posts und 60 Kommentare für $0.045 an Datenabfragen (Modellnutzung nicht eingerechnet).
+Hier ein echter Lauf vom 8. Dezember 2026: wie vom 1. bis 8. Dezember auf Xiaohongshu, WeChat, Zhihu, Weibo und Bilibili über Camping (露营) gesprochen wurde. Waka sichtete 98 Posts und 60 Kommentare für 0,045 $ an Datenabfragen (Modellnutzung nicht eingerechnet).
 
 | Thema | Was die Posts zeigten | Wo |
 | --- | --- | --- |
 | Umfang | 98 Posts im Zeitraum: 36 WeChat-Artikel, 20 Xiaohongshu-Notizen, 20 Bilibili-Videos, 11 Zhihu-Antworten und -Artikel, 11 Weibo-Posts; dazu 60 Kommentare unter den beiden besten Xiaohongshu-Notizen und den beiden besten Bilibili-Videos | Reiter Summary |
 | Kostenlose Campingplätze in Stadtnähe | Das häufigste Thema mit 20 Posts, 10 auf WeChat und 8 auf Xiaohongshu: lokale Tipps zu kostenlosen Wiesen und Seeufern innerhalb einer Autostunde | Reiter Themes |
 | Positivlisten und Gebühren für Campingplätze | 11 Posts, 10 davon WeChat-Artikel. Am meisten gelesen wurde das Regierungskonto von Shanghai zur dritten Runde zugelassener Zeltplätze (angezeigt mit 16.000 Aufrufen), und ein Campingplatz in Ningbo, der begann, Eintritt zu verlangen, spaltete die Leser | Reiter Themes |
-| Winter- und Schneecamping | 15 Posts in vier Apps und das Thema mit der höchsten Interaktion auf Bilibili und Weibo, angeführt von einem Van-Life-Video über das Heizen mit Kohle bei −20°C (29.279 Interaktionen) | Reiter Themes |
+| Winter- und Schneecamping | 15 Posts in vier Apps und das Thema mit der höchsten Interaktion auf Bilibili und Weibo, angeführt von einem Van-Life-Video über das Heizen mit Kohle bei −20 °C (29.279 Interaktionen) | Reiter Themes |
 | Ausrüstung auswählen | 10 Posts, 4 davon auf Zhihu, unter anderem dazu, wie man ein erstes Zelt auswählt, was man einpackt und welchen Lautsprecher man mitnimmt | Reiter Themes |
-| Lohnt sich Camping? | 6 Posts und das Thema mit der höchsten Interaktion auf Zhihu: Die interaktionsstärkste Antwort der Woche dort fragte, ob Camping nur „fake refinement“ sei | Reiter Themes |
+| Lohnt sich Camping? | 6 Posts und das Thema mit der höchsten Interaktion auf Zhihu: Die interaktionsstärkste Antwort der Woche dort fragte, ob Camping nur „Pseudo-Luxus“ („fake refinement“) sei | Reiter Themes |
 | Was Kommentierende fragten | Unter einer Notiz über dauerhaftes Leben im Zelt: Wasser, Strom und Internet, Diebstahl bei Abwesenheit und ob es sich gegenüber einem Hauskauf lohnt. Auf Bilibili scherzten Kommentierende über das Kochen und die Kohle | Reiter Comments |
-| Wer veröffentlicht | Die 36 WeChat-Artikel stammten von 35 Offizialkonten; die drei meistgelesenen waren das Regierungskonto von Shanghai und zwei lokale Nachrichtenmedien | Reiter Creators |
+| Wer veröffentlicht | Die 36 WeChat-Artikel stammten von 35 offiziellen WeChat-Konten; die drei meistgelesenen waren das Regierungskonto von Shanghai und zwei lokale Nachrichtenmedien | Reiter Creators |
 | Ausgelassen | 16 Posts, die zu keinem Thema passten, 12 davon von Weibo und Bilibili, darunter einige, die nicht von Camping handelten | Reiter Posts |
-| Nächste Schritte | Schreiben Sie Ratgeber „Kostenlose Campingplätze in Ihrer Stadt“ für Xiaohongshu und WeChat; erstellen Sie für Bilibili eine Winteranleitung zum Warmbleiben; beantworten Sie die Fragen zu Wasser, Strom und Sicherheit, die Kommentierende immer wieder stellen | Antwort im Chat |
-| Kosten | $0.045 für 9 Abfragen: 5 Suchen ($0.023) und 4 Kommentarabrufe ($0.022) | Reiter Summary |
+| Nächste Schritte | Schreiben Sie Ratgeber „Kostenlose Campingplätze rund um Ihre Stadt“ für Xiaohongshu und WeChat; erstellen Sie für Bilibili eine Winteranleitung zum Warmbleiben; beantworten Sie die Fragen zu Wasser, Strom und Sicherheit, die Kommentierende immer wieder stellen | Antwort im Chat |
+| Kosten | 0,045 $ für 9 Abfragen: 5 Suchen (0,023 $) und 4 Kommentarabrufe (0,022 $) | Reiter Summary |
 | Vollständige Tabelle | camping-cn-content_2026-12-08.xlsx: Reiter Themes, Posts, Creators, Comments und Summary | Excel-Arbeitsmappe |
 
 ### FAQ
 - **Brauche ich Konten bei diesen Apps?**
   Nein. Waka liest öffentliche Posts über seine integrierten AIsa-Datentools, Sie müssen sich also nirgends anmelden. Abfragen werden vor dem Lauf bepreist, größere Mengen warten auf Ihre Freigabe.
 - **Welche Apps deckt er ab?**
-  Xiaohongshu, Artikel von WeChat-Offizialkonten, Zhihu, Weibo und Bilibili. WeChat zeigt Aufrufe, aber keine Likes, deshalb werden WeChat-Artikel nach Aufrufen geordnet. Die Douyin-Suche ist noch nicht verfügbar.
-- **Wie unterscheidet sich das vom Social Trend Radar?**
-  Der Social Trend Radar liest Trendlisten sowie X, Reddit und TikTok, um zu sehen, was insgesamt groß ist. Dieser Skill sucht Ihr genaues Thema in chinesischen Apps, liest die Kommentare unter den Top-Posts und zeigt die Konten dahinter.
+  Xiaohongshu, Artikel offizieller WeChat-Konten, Zhihu, Weibo und Bilibili. WeChat zeigt Aufrufe, aber keine Likes, deshalb werden WeChat-Artikel nach Aufrufen geordnet. Die Douyin-Suche ist noch nicht verfügbar.
+- **Wie unterscheidet sich das vom Social-Trend-Radar?**
+  Der Social-Trend-Radar liest Trendlisten sowie X, Reddit und TikTok, um zu sehen, was insgesamt groß ist. Dieser Skill sucht Ihr genaues Thema in chinesischen Apps, liest die Kommentare unter den Top-Posts und zeigt die Konten dahinter.
 - **Kann er jede Woche laufen?**
   Ja. Waka speichert ihn nach Ihrer Freigabe als geplante Aufgabe, und jeder Lauf deckt die sieben Tage davor ab. Auf WhatsApp kann ein Ergebnis, das mehr als 24 Stunden nach Ihrer letzten Nachricht gesendet wird, warten, bis Sie wieder schreiben.
 - **Misst er Stimmung oder Reichweite?**
@@ -263,5 +263,5 @@ Hier ein echter Lauf vom 8. Dezember 2026: wie vom 1. bis 8. Dezember auf Xiaoho
 
 ### CTA
 - label: In OpenWaka ausprobieren
-- heading: Wissen Sie, wie China über Ihr Thema spricht, bevor Sie die nächste Kampagne planen
-- body: Öffnen Sie den Waka-Chat mit /cn-content-research und dem vorausgefüllten Camping-Beispiel, oder tauschen Sie Ihr eigenes Thema, Ihre Apps und Ihren Zeitraum ein.
+- heading: Erfahren Sie, wie China über Ihr Thema spricht, bevor Sie die nächste Kampagne planen
+- body: Öffnen Sie den Waka-Chat mit /cn-content-research und dem vorausgefüllten Camping-Beispiel, oder setzen Sie stattdessen Ihr eigenes Thema, Ihre Apps und Ihren Zeitraum ein.

@@ -158,7 +158,7 @@ describe("homepage demo copy", () => {
   it("says on the Slack card who can use Waka there, without the old verified-email requirement", () => {
     for (const locale of LOCALES) {
       const copy = LANDING_COPY[locale];
-      assert.match(copy.channels.cards.slack.body, /Full members|正式成员|Membros do workspace|Vollständige Mitglieder/, `${locale} Slack card names full members`);
+      assert.match(copy.channels.cards.slack.body, /Full members|正式成员|Membros do workspace|Vollmitglieder/, `${locale} Slack card names full members`);
       for (const [path, text] of strings([copy.demo.slack, copy.channels.cards.slack, copy.faq])) {
         assert.doesNotMatch(text, /must match a verified|按已验证的邮箱对上|precisa ser o de uma conta|pelo e-mail verificado/i, `${locale}.${path}: "${text}"`);
       }

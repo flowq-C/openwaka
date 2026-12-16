@@ -1,11 +1,11 @@
 ---
 id: credits-and-billing
 title: Guthaben und Abrechnung
-summary: So funktionieren das vorausbezahlte Team-Guthaben von Waka: was es verbraucht, wo Sie das Guthaben sehen, die Tarife Free und Team, wer die Abrechnung nutzen kann und was bei null passiert.
+summary: So funktioniert das vorausbezahlte Team-Guthaben von Waka: was es verbraucht, wo Sie das Guthaben sehen, die Tarife Kostenlos und Team, wer die Abrechnung nutzen kann und was bei null passiert.
 source: ca3f55d2147e
 ---
 
-## Was es leistet
+## Überblick
 
 Ist die Abrechnung aktiviert, zahlt jedes Team aus einem gemeinsamen, vorausbezahlten Guthaben. Die Arbeit, die Waka für jede Person im Team erledigt, wird aus diesem Guthaben bezahlt, egal welche Chat-App sie nutzt.
 
@@ -28,10 +28,10 @@ So sehen Sie Ihr Guthaben:
 
 Alle im Team können die Seite Abrechnung öffnen. Mitglieder sehen das Guthaben, den aktuellen Tarif mit seinem monatlichen Guthaben und dem Verlängerungs- oder Enddatum sowie die Schaltfläche Bei einem Admin anfragen. Admins wählen und ändern außerdem den Tarif, laden Guthaben auf, richten automatisches Aufladen ein und sehen Rechnungen.
 
-## So verwenden Sie es
+## Verwendung
 
-- Tarife: Ein Team startet mit Free. Ein Admin kann auf Team wechseln, das jeden Monat Guthaben hinzufügt. Die Seite Abrechnung listet die Tarifgrößen mit Preisen und monatlichem Guthaben auf. Die Preise gelten in US-Dollar, für Teams in Brasilien in brasilianischen Real.
-- In einem Free-Team wird das Monatsguthaben, das Sie auf der Startseite oder der Seite Preise wählen, in der Abrechnung vorausgewählt, sofern es verfügbar ist. Ein Admin kann den lokalen Preis prüfen, die Auswahl ändern und das Upgrade bestätigen. Die Auswahl eines Monatsguthabens allein startet nie ein Abo.
+- Tarife: Ein Team startet im Tarif Kostenlos. Ein Admin kann auf Team wechseln, das jeden Monat Guthaben hinzufügt. Die Seite Abrechnung listet die Tarifgrößen mit Preisen und monatlichem Guthaben auf. Die Preise gelten in US-Dollar, für Teams in Brasilien in brasilianischen Real.
+- In einem Team im Tarif Kostenlos wird das Monatsguthaben, das Sie auf der Startseite oder der Seite Preise wählen, in der Abrechnung vorausgewählt, sofern es verfügbar ist. Ein Admin kann den lokalen Preis prüfen, die Auswahl ändern und das Upgrade bestätigen. Die Auswahl eines Monatsguthabens allein startet nie ein Abo.
 - Übertragung: Nicht genutztes Guthaben des Team-Tarifs wird einen Monat lang übertragen und verfällt dann.
 - Reihenfolge der Verwendung: Waka verbraucht zuerst das übertragene Guthaben, dann das Guthaben des Tarifs für diesen Monat, dann aufgeladenes Guthaben und zuletzt kostenloses Guthaben.
 - Größe ändern: Ein größerer Tarif beginnt sofort, anteilig für die verbleibenden Tage des Zyklus. Eine kleinere Größe beginnt mit der nächsten Verlängerung.
@@ -41,13 +41,13 @@ Alle im Team können die Seite Abrechnung öffnen. Mitglieder sehen das Guthaben
 
 ## Grenzen
 
-- Bei null Guthaben pausiert Waka für das ganze Team. Neue Anfragen erhalten einen kurzen Hinweis statt einer Antwort: Admins erhalten einen Link zur Abrechnung, Mitglieder werden gebeten, einen Admin zu fragen. Eine Anfrage, die bereits läuft, stoppt bei ihrem nächsten Schritt.
+- Bei null Credits pausiert Waka für das ganze Team. Neue Anfragen erhalten einen kurzen Hinweis statt einer Antwort: Admins erhalten einen Link zur Abrechnung, Mitglieder werden gebeten, einen Admin zu fragen. Eine Anfrage, die bereits läuft, stoppt bei ihrem nächsten Schritt.
 - Liegt das Guthaben eines Teams bei 0,50 US-Dollar oder darunter und ist das automatische Aufladen per Karte aus, läuft für dieses Team nur eine Anfrage gleichzeitig. Eine zweite Anfrage, die gleichzeitig gestartet wird, bittet Sie, es erneut zu versuchen, sobald die laufende Anfrage beendet ist, oder Guthaben aufzuladen.
 - Geplante Aufgaben, die fällig werden, während das Team kein Guthaben hat, werden übersprungen und nicht später ausgeführt. Die Person, die die Aufgabe erstellt hat, erhält eine Nachricht, dass sie nicht laufen konnte.
 - Waka arbeitet wieder, sobald Guthaben aufgeladen wird.
-- Solange eine Verlängerungsrechnung des Team-Tarifs unbezahlt ist, gewährt Waka nur eine begrenzte vorübergehende Kulanz (10 % des monatlichen Guthabens des Tarifs, höchstens 25 US-Dollar) für bis zu 7 Tage und zeigt auf der Abrechnung ein Banner mit der Frist. Mit der Zahlung der Rechnung wird das übrige Tarif-Guthaben hinzugefügt und der volle Gültigkeitszeitraum wiederhergestellt. Bleibt sie unbezahlt, verfällt die nicht genutzte Kulanz. Bei einer teilweisen Erstattung oder einem Zahlungsstreit ist das verbleibende Guthaben aus dieser Rechnung auf seinen nicht erstatteten, nicht strittigen Anteil begrenzt. Bei einer vollständigen Erstattung, einem vollständigen Streit oder einer stornierten oder uneinbringlichen Rechnung entfällt das verbleibende Guthaben.
+- Solange eine Verlängerungsrechnung des Team-Tarifs unbezahlt ist, gewährt Waka nur eine begrenzte vorübergehende Kulanz (10 % des monatlichen Guthabens des Tarifs, höchstens 25 US-Dollar) für bis zu 7 Tage und zeigt auf der Seite Abrechnung ein Banner mit der Frist. Mit der Zahlung der Rechnung wird das übrige Tarif-Guthaben hinzugefügt und der volle Gültigkeitszeitraum wiederhergestellt. Bleibt sie unbezahlt, verfällt die nicht genutzte Kulanz. Bei einer teilweisen Erstattung oder einer Zahlungsanfechtung ist das verbleibende Guthaben aus dieser Rechnung auf seinen nicht erstatteten, nicht strittigen Anteil begrenzt. Bei einer vollständigen Erstattung, einer vollständigen Zahlungsanfechtung oder einer stornierten oder uneinbringlichen Rechnung entfällt das verbleibende Guthaben.
 - Für die Bitte an einen Admin um Guthaben muss auf der Installation E-Mail eingerichtet sein und mindestens ein Admin eine bestätigte E-Mail-Adresse haben.
-- Ein Team mit einem ausstehenden oder aktiven Stripe-Abonnement oder einer unbezahlten Pix-Upgrade-Rechnung kann nicht gelöscht werden (auch nicht über die Kontolöschung als einziger Admin), bis das Abonnement auf der Abrechnung gekündigt ist. Siehe [Daten und Datenschutz](data-and-privacy.md).
+- Ein Team mit einem ausstehenden oder aktiven Stripe-Abonnement oder einer unbezahlten Pix-Upgrade-Rechnung kann nicht gelöscht werden (auch nicht über die Kontolöschung als einziger Admin), bis das Abonnement auf der Seite Abrechnung gekündigt ist. Siehe [Daten und Datenschutz](data-and-privacy.md).
 - Unabhängig vom Guthaben pausiert eine einzelne Unterhaltung, die sehr viel verbraucht hat, mit einer Frage zum Nutzungslimit. Geben Sie frei, um fortzufahren.
 
 ## Häufige Irrtümer

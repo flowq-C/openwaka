@@ -151,14 +151,14 @@ function formatPublicDocUpdatePrompt(target: {
           : locale === "pt-BR"
             ? ", removendo todos os anexos"
             : locale === "de"
-              ? ", alle Anhänge entfernen"
+              ? ", alle Anhänge werden entfernt"
               : ", removing all attachments"
         : locale === "zh"
           ? `，并附带 ${target.attachments.length} 个附件`
           : locale === "pt-BR"
             ? `, com ${target.attachments.length} anexo(s)`
             : locale === "de"
-              ? `, mit ${target.attachments.length} Anhang/Anhängen`
+              ? `, mit ${target.attachments.length === 1 ? "1 Anhang" : `${target.attachments.length} Anhängen`}`
               : `, with ${target.attachments.length} attachment(s)`;
 
   if (locale === "zh") {

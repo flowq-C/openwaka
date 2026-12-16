@@ -203,17 +203,21 @@ export function describeSchedule(schedule: ReminderSchedule | null, locale: Loca
   const time = schedule.time ?? "";
   if (schedule.kind === "weekly") {
     const cadence = cadenceOf(schedule);
-    if (cadence === "daily") return zh ? `每天 ${time}` : locale === "pt-BR" ? `Todos os dias às ${time}` : locale === "de" ? `Täglich um ${time}` : `Every day ${time}`;
-    if (cadence === "workdays") return zh ? `每个工作日 ${time}` : locale === "pt-BR" ? `De segunda a sexta às ${time}` : locale === "de" ? `Montag bis Freitag um ${time}` : `Every weekday ${time}`;
+    if (cadence === "daily") return zh ? `每天 ${time}` : locale === "pt-BR" ? `Todos os dias às ${time}` : locale === "de" ? `Täglich um ${time} Uhr` : `Every day ${time}`;
+    if (cadence === "workdays") return zh ? `每个工作日 ${time}` : locale === "pt-BR" ? `De segunda a sexta às ${time}` : locale === "de" ? `Montag bis Freitag um ${time} Uhr` : `Every weekday ${time}`;
     const days = (schedule.weekdays ?? []).map((day) => weekdayLabel(day, locale)).join(zh ? "、" : ", ");
-    return zh ? `每${days} ${time}` : locale === "pt-BR" ? `Toda semana: ${days} às ${time}` : locale === "de" ? `Wöchentlich: ${days} um ${time}` : `Every ${days} ${time}`;
+    return zh ? `每${days} ${time}` : locale === "pt-BR" ? `Toda semana: ${days} às ${time}` : locale === "de" ? `Wöchentlich: ${days} um ${time} Uhr` : `Every ${days} ${time}`;
   }
   if (schedule.kind === "monthly") {
-    return zh ? `每月 ${schedule.dayOfMonth} 日 ${time}` : locale === "pt-BR" ? `Todo mês no dia ${schedule.dayOfMonth} às ${time}` : locale === "de" ? `Monatlich am ${schedule.dayOfMonth}. um ${time}` : `Monthly on day ${schedule.dayOfMonth} ${time}`;
+    return zh ? `每月 ${schedule.dayOfMonth} 日 ${time}` : locale === "pt-BR" ? `Todo mês no dia ${schedule.dayOfMonth} às ${time}` : locale === "de" ? `Monatlich am ${schedule.dayOfMonth}. um ${time} Uhr` : `Monthly on day ${schedule.dayOfMonth} ${time}`;
   }
   const every = schedule.everyMinutes ?? 0;
+  if (locale === "de") {
+    if (every === 60) return "Stündlich";
+    return every % 60 === 0 ? `Alle ${every / 60} Std.` : `Alle ${every} Min.`;
+  }
   const span = every % 60 === 0 ? (zh ? `${every / 60} 小时` : `${every / 60}h`) : zh ? `${every} 分钟` : `${every} min`;
-  return zh ? `每 ${span}` : locale === "pt-BR" ? `A cada ${span}` : locale === "de" ? `Alle ${span}` : `Every ${span}`;
+  return zh ? `每 ${span}` : locale === "pt-BR" ? `A cada ${span}` : `Every ${span}`;
 }
 
 /** Wall time in a given zone as YYYY-MM-DDTHH:MM for a datetime-local input. */
@@ -260,6 +264,10 @@ export function formatClockIn(date: Date, timeZone: string, locale: Locale, now 
     return clock.year === current.year ? day : `${clock.year}年${day}`;
   }
   const month = new Intl.DateTimeFormat(locale === "pt-BR" ? "pt-BR" : locale === "de" ? "de-DE" : "en-GB", { timeZone, month: "short" }).format(date);
+  if (locale === "de") {
+    const day = `${clock.day}. ${month} ${time}`;
+    return clock.year === current.year ? day : `${clock.day}. ${month} ${clock.year} ${time}`;
+  }
   const day = `${clock.day} ${month} ${time}`;
   return clock.year === current.year ? day : `${clock.day} ${month} ${clock.year} ${time}`;
 }

@@ -74,7 +74,7 @@ function deletionCodeEmail(input: DeletionCodeEmailInput): EmailMessage {
     : pt
       ? `Você solicitou ${actionText}. Digite o código abaixo em até ${input.minutes} minutos para confirmar:`
       : de
-        ? `Sie haben angefordert, ${actionText}. Geben Sie den folgenden Code innerhalb von ${input.minutes} Minuten ein, um zu bestätigen:`
+        ? `Sie haben beantragt, ${actionText}. Geben Sie den folgenden Code innerhalb von ${input.minutes} Minuten zur Bestätigung ein:`
         : `You requested to ${actionText}. Enter the code below within ${input.minutes} minutes to confirm:`;
 
   const ignore = zh
@@ -82,7 +82,7 @@ function deletionCodeEmail(input: DeletionCodeEmailInput): EmailMessage {
     : pt
       ? "Se você não solicitou isso, ignore este e-mail — seus dados não serão excluídos."
       : de
-        ? "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail. Ihre Daten werden nicht gelöscht."
+        ? "Wenn Sie dies nicht beantragt haben, ignorieren Sie diese E-Mail. Ihre Daten werden nicht gelöscht."
         : "If you did not request this, ignore this email — your data will not be deleted.";
 
   const text = [
@@ -91,7 +91,7 @@ function deletionCodeEmail(input: DeletionCodeEmailInput): EmailMessage {
       : pt
         ? `Você solicitou ${actionText}. Seu código é ${input.code} e expira em ${input.minutes} minutos.`
         : de
-          ? `Sie haben angefordert, ${actionText}. Ihr Code lautet ${input.code} und läuft in ${input.minutes} Minuten ab.`
+          ? `Sie haben beantragt, ${actionText}. Ihr Code lautet ${input.code} und läuft in ${input.minutes} Minuten ab.`
           : `You requested to ${actionText}. Your code is ${input.code} and expires in ${input.minutes} minutes.`,
     ignore,
   ].join("\n");

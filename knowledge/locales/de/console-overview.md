@@ -5,7 +5,7 @@ summary: Ein Rundgang durch die Waka-Web-Konsole: jede Seite der Seitenleiste un
 source: d8ef063f9ac6
 ---
 
-## Was es leistet
+## Überblick
 
 In der Web-Konsole chatten Sie im Browser mit Waka und richten alles drumherum ein. Die Seitenleiste enthält die Seiten für die tägliche Arbeit. Das Zahnrad neben Ihrem Namen unten öffnet die Einstellungen mit den Seiten für das Team, seine Mitglieder, die Abrechnung und Ihr Profil. Zurück zu Waka führt zu den Hauptseiten zurück.
 
@@ -13,7 +13,7 @@ Hauptseiten:
 
 - Chat: Ihre private Web-Unterhaltung mit Waka für das aktuelle Team.
 - Chat-Apps (`/channels`): Verknüpfen Sie Ihr eigenes WhatsApp- oder Telegram-Konto und sehen Sie die Slack-Verbindung des Teams.
-- Geplante Aufgaben: Ihre Aufgaben und die Aufgaben des Teams, als Liste oder Kalender. Erstellen Sie eine Aufgabe mit Neue Aufgabe oder bearbeiten, duplizieren, pausieren, fortsetzen oder abbrechen Sie eine.
+- Geplante Aufgaben: Ihre Aufgaben und die Aufgaben des Teams, als Liste oder Kalender. Erstellen Sie eine Aufgabe mit Neue Aufgabe, oder Sie können eine bestehende Aufgabe bearbeiten, duplizieren, pausieren, fortsetzen oder abbrechen.
 - Integrationen: Verbinden Sie externe Dienste als private oder Teamkonten und sehen Sie die eigenen MCP-Server des Teams.
 - Docs: die Online-Docs, die Ihr Team mit Waka veröffentlicht hat. Suchen, filtern, öffnen, herunterladen oder teilen Sie sie.
 - Skills: Durchsuchen Sie die integrierten Skills und die Team-Skills und laden Sie sie herunter.
@@ -31,7 +31,7 @@ Alle in einem Team können jede Seite öffnen. Der Unterschied liegt darin, was 
 
 Das Team-Menü oben in der Seitenleiste zeigt das aktuelle Team. Damit wechseln Sie das Team, erstellen ein neues Team, wo Ihre Installation mehrere Teams erlaubt, oder verwalten Ihr Konto und Ihre Teams. Ihr Konto-Menü unten zeigt das Guthaben Ihres Teams (wenn die Abrechnung aktiv ist), Profil, die Konsolensprache und Abmelden.
 
-## So verwenden Sie es
+## Verwendung
 
 Was Mitglieder tun können und was Admins vorbehalten ist:
 
@@ -39,7 +39,7 @@ Was Mitglieder tun können und was Admins vorbehalten ist:
 - Geplante Aufgaben: Alle verwalten ihre eigenen persönlichen Aufgaben und können eine Team-Aufgabe pausieren. Andere Änderungen an einer Team-Aufgabe brauchen die Person, die sie erstellt hat, oder einen Admin.
 - Integrationen: Alle können private Konten hinzufügen, die nur sie selbst nutzen können. Nur Admins fügen Teamkonten und eigene MCP-Server hinzu oder verwalten sie.
 - Docs: Die Person, die ein Doc erstellt hat, oder ein Admin kann es umbenennen, löschen oder ändern, wer es sehen kann.
-- Skills: Nur Admins fügen Team-Skills hinzu, importieren, bearbeiten, ein- oder ausschalten oder löschen sie und schalten integrierte Skills ein oder aus.
+- Skills: Nur Admins können Team-Skills hinzufügen, importieren, bearbeiten, ein- oder ausschalten oder löschen sowie integrierte Skills ein- oder ausschalten.
 - Team: Mitglieder können die Einstellungen ansehen. Nur Admins ändern sie, übertragen die Admin-Rolle oder löschen das Team.
 - Mitglieder: Alle sehen die Liste. Nur Admins laden Personen ein, verwalten Einladungen und den Einladungslink, ändern Rollen und entfernen Personen.
 - Abrechnung: Alle sehen das Guthaben und den aktuellen Tarif, und Mitglieder können einen Admin um mehr Guthaben bitten. Nur Admins ändern den Tarif, laden Guthaben auf, richten automatisches Aufladen ein und sehen Rechnungen.

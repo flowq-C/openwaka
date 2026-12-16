@@ -76,7 +76,7 @@ function disconnectPrompt(preview: DisconnectPreview): string {
   }
   if (preview.locale === "de") {
     const scopeLabel = preview.scope === "team" ? "Team" : "persönlich";
-    return `${preview.displayName}-Konto „${preview.account}“ (${scopeLabel}) trennen?\nDamit entzieht Waka sich den Zugriff auf dieses Konto.`;
+    return `${preview.displayName}-Konto „${preview.account}“ (${scopeLabel}) trennen?\nDadurch wird Wakas Zugriff auf dieses Konto widerrufen.`;
   }
   return `Disconnect ${preview.displayName} account "${preview.account}" (${preview.scope})?\nThis revokes Waka's access to this account.`;
 }

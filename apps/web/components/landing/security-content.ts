@@ -272,8 +272,8 @@ export const SECURITY: Record<Locale, InfoDocument> = {
           "Vor bestimmten Aktionen hält Waka an und fragt nach. Die Aktion beginnt erst nach Ihrer Antwort und läuft nie, wenn Sie ablehnen. Feste Regeln legen fest, wann gefragt wird. Waka lässt sich also nicht überreden, die Frage zu überspringen.",
         ],
         bullets: [
-          "Aktionen, die der verbundene Dienst als zerstörerisch kennzeichnet, und eigene MCP-Tools, die nicht als nur lesend markiert sind.",
-          "Eine geplante Aufgabe anlegen (außer einer kurzen persönlichen Erinnerung) und eine einmalig abbrechen.",
+          "Das Senden von E-Mails, Aktionen, die der verbundene Dienst als zerstörerisch kennzeichnet, sowie eigene MCP-Tools, die nicht als schreibgeschützt (nur lesend) markiert sind.",
+          "Das Anlegen einer geplanten Aufgabe (außer einer kurzen persönlichen Erinnerung) sowie das endgültige Abbrechen einer geplanten Aufgabe.",
           "Kostenpflichtige Abfragen über 0,10 US$ pro Aufruf oder 0,30 US$ pro Anfrage (Standard) oder über dem freigegebenen Budget.",
           "Nur wer die Anfrage gestellt hat, kann freigeben, und die Freigabe einer Aktion gilt nicht für die nächsten.",
           "Geplante Aufgaben laufen ohne Person, die freigeben könnte. Eine Aktion mit Freigabepflicht wird deshalb in einem geplanten Lauf abgelehnt.",
@@ -286,7 +286,7 @@ export const SECURITY: Record<Locale, InfoDocument> = {
           "Waka arbeitet für die Mitglieder Ihres Teams und für niemanden sonst. Bevor Waka etwas mit einer Nachricht tut, prüft Waka, wer sie gesendet hat und zu welchem Team die Person gehört. Erkennt Waka kein Mitglied, läuft keine Anfrage.",
         ],
         bullets: [
-          "WhatsApp und Telegram: nur Mitglieder, die ihr Konto auf der Seite Messaging-Apps verknüpft haben, und nur in privaten Unterhaltungen.",
+          "WhatsApp und Telegram: nur Mitglieder, die ihr Konto auf der Seite Chat-Apps verknüpft haben, und nur in privaten Unterhaltungen.",
           "Slack: Personen aus dem Workspace, den ein Team-Admin verbunden hat. Slack-Gäste können Waka nicht nutzen, es sei denn, die in Slack bestätigte E-Mail-Adresse passt zu einem Konto, das bereits im Team ist.",
           "Personen aus einem anderen Slack-Workspace, auch in Slack-Connect-Kanälen, können keine Anfragen starten. In einem Kanal, den Sie mit einer anderen Organisation teilen, nutzt Waka nur das Gedächtnis dieses Kanals.",
         ],
@@ -296,7 +296,7 @@ export const SECURITY: Record<Locale, InfoDocument> = {
         heading: "Ihre Daten",
         paragraphs: [
           "Für den gehosteten Dienst auf openwaka.com gilt die Datenschutzerklärung. Sie erklärt, was gespeichert wird, wie lange und wie Sie die Löschung Ihres Kontos oder Teams beantragen. Betreibt Ihre Organisation eine eigene Installation, ist deren Administrator für Ihre Daten verantwortlich.",
-          "Sie können Waka bitten, ein Gedächtnis zu vergessen, von Ihnen erstellte Dokumente zu löschen, private Konten zu trennen, WhatsApp oder Telegram zu entkoppeln und das Team zu verlassen. Admins können das ganze Team löschen. Das Entkoppeln von WhatsApp löscht den gespeicherten Gesprächsverlauf, und das Trennen von Slack löscht den gespeicherten Slack-Zugriff.",
+          "Sie können Waka bitten, einen Gedächtniseintrag zu löschen, von Ihnen erstellte Dokumente zu löschen, private Konten zu trennen, WhatsApp oder Telegram zu entkoppeln und das Team zu verlassen. Admins können das ganze Team löschen. Das Entkoppeln von WhatsApp löscht den gespeicherten Gesprächsverlauf, und das Trennen von Slack löscht den gespeicherten Slack-Zugriff.",
         ],
       },
     ],

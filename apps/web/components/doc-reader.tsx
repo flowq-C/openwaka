@@ -464,7 +464,7 @@ export function DocReader({ docId, publicOrigin, publicDocs }: { docId: string; 
           <div className={`${BAND} bg-muted/50`}>
             <History className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             <span className="min-w-0 flex-1 text-foreground">
-              {tr(`Viewing v${selected}. The latest is v${doc.currentVersion}.`, `正在查看 v${selected}，最新是 v${doc.currentVersion}。`, `Visualizando v${selected}. A mais recente é v${doc.currentVersion}.`, `Sie sehen v${selected}. Die neueste ist v${doc.currentVersion}.`)}
+              {tr(`Viewing v${selected}. The latest is v${doc.currentVersion}.`, `正在查看 v${selected}，最新是 v${doc.currentVersion}。`, `Visualizando v${selected}. A mais recente é v${doc.currentVersion}.`, `Sie sehen v${selected}. Die neueste Version ist v${doc.currentVersion}.`)}
             </span>
             {doc.canManage && doc.version.number !== doc.currentVersion ? (
               <Button size="sm" variant="outline" onClick={() => open("restore")}>
@@ -472,7 +472,7 @@ export function DocReader({ docId, publicOrigin, publicDocs }: { docId: string; 
               </Button>
             ) : null}
             <Button size="sm" variant="ghost" className="text-primary hover:text-primary" onClick={() => selectVersion()}>
-              {tr("Back to latest", "回到最新版", "Voltar à mais recente", "Zurück zur neuesten")}
+              {tr("Back to latest", "回到最新版", "Voltar à mais recente", "Zurück zur neuesten Version")}
             </Button>
           </div>
         ) : null}

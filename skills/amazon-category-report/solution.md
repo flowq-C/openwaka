@@ -193,7 +193,7 @@ Veja uma execução real: uma primeira análise de "camping hammock" na Amazon E
 - coverAlt: Plastische Illustration einer blauen Camping-Hängematte neben Kiefern, steigenden Marktbalken und einer Lupe auf einem weißen Sockel
 
 ### Prompts
-- Kurzer Erstcheck der Kategorie „camping hammock“ auf Amazon US. Halte es klein: AIsa-Ausgaben unter $0.50, nur Umfang des Erstlaufs.
+- Kurzer Erstcheck der Kategorie „camping hammock“ auf Amazon US. Halte es klein: AIsa-Ausgaben unter 0,50 $, nur Umfang des Erstlaufs.
 - Erstelle einen Amazon-US-Kategoriebericht für „travel vacuum bags“ mit Bestsellern, Preisstufen, Schwachstellen laut Rezensionen und Einstiegsmargen.
 - Analysiere die Amazon-US-Nische „magnetic phone tripod“: Marktkonzentration, durchschnittliche Bewertungen und die 3 wichtigsten Chancen zur Differenzierung.
 
@@ -201,7 +201,7 @@ Veja uma execução real: uma primeira análise de "camping hammock" na Amazon E
 #### Schluss damit, Amazon-Nischen nach Vermutungen von Seite eins auszuwählen
 Produktrechercheure, Private-Label-Händler und grenzüberschreitende Sourcing-Teams kopieren tagelang Suchergebnisse, entwirren Eltern- und Kind-ASINs und bauen Tabellen zusammen, bevor sie sagen können, ob sich eine Kategorie lohnt.
 
-- **Gebaut für Sourcing- und Kategorieteams**: Prüfen Sie neue Amazon-Nischen mit einem kleinen Budget für den Erstlauf, bevor Sie sich auf Muster oder Werkzeuge festlegen.
+- **Gebaut für Sourcing- und Kategorieteams**: Prüfen Sie neue Amazon-Nischen mit einem kleinen Budget für den Erstlauf, bevor Sie sich auf Muster oder Formenbau festlegen.
 - **Keine doppelt gezählten Varianten**: Filtert Angebote außerhalb der Kategorie heraus und gleicht gemeinsame Keepa-Elternfamilien ab, statt die Marktsummen aufzublähen.
 - **Ehrlich bei Umfang und Lücken**: Gibt vorab klare Go/No-go-Signale und kennzeichnet alles Ungeprüfte, statt fehlende Zahlen zu raten.
 
@@ -214,16 +214,16 @@ Produktrechercheure, Private-Label-Händler und grenzüberschreitende Sourcing-T
 
 ### What you get
 #### Was der Erstbericht liefert
-Hier ein echter Lauf: ein erster Blick auf „camping hammock“ auf Amazon US. Waka lieferte einen einseitigen Kategoriebericht und eine Tabelle der Top 100 Produkte, für $0.373 an AIsa-Daten (Budget $0.50).
+Hier ein echter Lauf: ein erster Blick auf „camping hammock“ auf Amazon US. Waka lieferte einen einseitigen Kategoriebericht und eine Tabelle der Top 100 Produkte, für 0,373 $ an AIsa-Daten (Budget 0,50 $).
 
 | Abschnitt | Erstbericht („camping hammock“, Amazon US) | Datei |
 | --- | --- | --- |
 | Analysierte Produkte | 100 Produkte der Kategorie | first-batch-report.md |
-| Monatliche Marktgröße | ca. $2.19M/Monat (64.283 Einheiten) | first-batch-report.md |
-| Marken- und Verkäufermix | Die Top 5 Marken halten 41,5 % des Umsatzes; Verkäufer aus CN/HK machen 69% aus | first-batch-report.md |
-| Priorisiertes Preisband | Band $35–50 (weniger Rezensionen; überfüllten Bereich unter $15 meiden) | first-batch-report.md |
-| Zuerst zu bestellende Muster | WEKAPO (B073PVYF7C, $39.98), AlphaBeing (B07FYW3BM1, $37.98); optional TIMBER RIDGE (B0BN7XLLY2, $89.99) | first-batch-report.md |
-| Tatsächliche AIsa-Ausgaben | $0.373 bei $0.50 Limit (vorab genannt: US$0.3008) | Laufzusammenfassung |
+| Monatliche Marktgröße | ca. 2,19 Mio. $/Monat (64.283 Einheiten) | first-batch-report.md |
+| Marken- und Verkäufermix | Die Top 5 Marken halten 41,5 % des Umsatzes; Verkäufer aus CN/HK machen 69 % aus | first-batch-report.md |
+| Priorisiertes Preisband | Band 35–50 $ (weniger Rezensionen; überfüllten Bereich unter 15 $ meiden) | first-batch-report.md |
+| Zuerst zu bestellende Muster | WEKAPO (B073PVYF7C, 39,98 $), AlphaBeing (B07FYW3BM1, 37,98 $); optional TIMBER RIDGE (B0BN7XLLY2, 89,99 $) | first-batch-report.md |
+| Tatsächliche AIsa-Ausgaben | 0,373 $ bei 0,50 $ Limit (vorab genannt: 0,3008 $) | Laufzusammenfassung |
 | Ausdrücklich nicht geprüft | Gewinn, Rezensionen, Keywords, Compliance; 4 Prüfungen von Eltern-ASINs lieferten nichts | first-batch-report.md |
 | Vollständiger Kandidatendatensatz | CSV mit 47 Spalten, bereit für Excel oder Sheets | top100-candidates-47col.csv |
 
@@ -240,4 +240,4 @@ Hier ein echter Lauf: ein erster Blick auf „camping hammock“ auf Amazon US. 
 ### CTA
 - label: In OpenWaka ausprobieren
 - heading: Prüfen Sie Ihre nächste Amazon-Kategorie in einem Chat
-- body: Öffnen Sie den Waka-Chat mit /amazon-category-report und dem vorausgefüllten Prompt zum Camping-Hängematten-Erstlauf, oder tauschen Sie Ihr eigenes Stichwort, Ihren Marktplatz und Ihr Budgetlimit ein.
+- body: Öffnen Sie den Waka-Chat mit /amazon-category-report und dem vorausgefüllten Prompt zum Camping-Hängematten-Erstlauf, oder setzen Sie stattdessen Ihr eigenes Stichwort, Ihren Marktplatz und Ihr Budgetlimit ein.

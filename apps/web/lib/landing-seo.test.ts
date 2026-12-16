@@ -74,6 +74,7 @@ describe("share cards", () => {
         assert.ok(Array.isArray(openGraph?.images));
         const [image] = openGraph.images;
         assert.ok(typeof image === "object" && "alt" in image && image.alt && !image.alt.includes("\n"));
+        assert.ok(!image.alt.includes("- "), `${locale}${path} alt has broken hyphen: ${image.alt}`);
         assert.deepEqual(image, { url, width: 1200, height: 630, type: "image/jpeg", alt: image.alt });
         assert.ok(twitter && "card" in twitter && twitter.card === "summary_large_image");
         assert.deepEqual(twitter.images, openGraph.images);

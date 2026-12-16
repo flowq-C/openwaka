@@ -5,9 +5,9 @@ summary: Waka kann formatierte Online-Docs mit Diagrammen, Codeblöcken, Bildern
 source: 4502e47fd57c
 ---
 
-## Was es leistet
+## Überblick
 
-Wenn Sie um ein Dokument bitten, kann Waka es als Online-Doc veröffentlichen: eine formatierte Seite mit eigenem Link, Inhaltsverzeichnis, Tabellen, Codeblöcken mit Syntaxhervorhebung, Mermaid-Diagrammen und Diagrammen, Bildern und optionalen Dateianhängen zum Download. Es antwortet mit dem Link im Chat. Jedes Mitglied Ihres Teams kann das Doc öffnen, und die erstellende Person oder ein Team-Admin kann es direkt aktualisieren oder öffentlich teilen.
+Wenn Sie um ein Dokument bitten, kann Waka es als Online-Doc veröffentlichen: eine formatierte Seite mit eigenem Link, Inhaltsverzeichnis, Tabellen, Codeblöcken mit Syntaxhervorhebung, Mermaid-Diagrammen und Charts, Bildern und optionalen Dateianhängen zum Download. Waka antwortet mit dem Link im Chat. Jedes Mitglied Ihres Teams kann das Doc öffnen, und die erstellende Person oder ein Team-Admin kann es direkt aktualisieren oder öffentlich teilen.
 
 Waka kann auch bestehende Team-Docs nach Titel finden, eine veröffentlichte Version in einen Entwurf im Workspace laden, um gezielte Änderungen vorzunehmen, und unter demselben Link eine neue Version veröffentlichen. Jedes Doc behält seine Versionen, kann als HTML heruntergeladen oder als PDF exportiert werden und steht auf der Seite Docs der Web-Konsole.
 
@@ -19,7 +19,7 @@ Ein neues Doc ist nur für Teammitglieder sichtbar. Alle anderen werden gebeten,
 
 Beim gehosteten OpenWaka öffnen sich Team-Links und Slack-Vorschauen auf openwaka.com. Öffentliche Links öffnen sich ohne Sitzung auf openwaka.ai, auch wenn Sie auf der Hauptseite angemeldet sind. Um ein Doc zu verwalten oder ältere Versionen zu durchsuchen, öffnen Sie es auf der Seite Docs auf openwaka.com.
 
-## So verwenden Sie es
+## Verwendung
 
 - „Schreib das als Doc auf.“ Waka veröffentlicht es und antwortet mit dem Link.
 - „Finde das Onboarding-Doc und ergänze einen Abschnitt zur Sicherheit.“ Waka findet das Doc, liest sein aktuelles Markdown in einen Entwurf im Workspace, bearbeitet es und veröffentlicht unter demselben Link eine neue Version. Ist das Doc öffentlich geteilt, bittet Waka Sie vor dem Veröffentlichen der Aktualisierung um Freigabe.
@@ -33,12 +33,12 @@ Beim gehosteten OpenWaka öffnen sich Team-Links und Slack-Vorschauen auf openwa
 
 - Bei von Mitgliedern erstellten Docs kann nur die erstellende Person oder ein Team-Admin eine neue Version eines bestehenden Docs veröffentlichen. Die Aktualisierung eines Docs, das gerade öffentlich geteilt ist, wartet auf die Freigabe des anfragenden Mitglieds, weil jede Person mit dem Link die neue Version sofort sieht.
 - Der Markdown-Quelltext darf bis zu 2 MB groß sein. Bilder können HTTPS-Links oder bis zu 32 lokale statische PNG-, JPEG- oder WebP-Dateien sein (zusammen 10 MB, jeweils bis 20 Millionen Pixel, keine Animation). Eine Version kann bis zu 16 Dateianhänge zum Download bündeln (zusammen 10 MB. Unveränderte Aktualisierungen verwenden die Anhänge der vorherigen Version weiter, sofern sie nicht ersetzt oder entfernt werden).
-- Das Veröffentlichen unveränderter Quelle, Bilder und Anhänge erzeugt keine doppelte Version.
-- Ein PDF-Export kommt in WhatsApp, Telegram und Slack als Datei an und im Web-Chat als Download-Link. In Slack setzen Auflisten, Lesen, Aktualisieren oder Exportieren eines bestehenden Docs eine verifizierte DM, einen internen Raum oder einen aktivierten Slack-Connect-Kanal voraus. Der PDF-Export in Slack Connect setzt automatische Antworten voraus. Passt ein Titel auf mehr als ein Doc, fragt Waka, welches gemeint ist.
-- Chat-Exporte nutzen das aktuelle Team. Um ein öffentliches Doc aus einem anderen Team herunterzuladen, öffnen Sie dessen Leser-Link.
+- Wenn Quelltext, Bilder und Anhänge unverändert bleiben, erzeugt das erneute Veröffentlichen keine doppelte Version.
+- Ein PDF-Export kommt in WhatsApp, Telegram und Slack als Datei an und im Web-Chat als Download-Link. In Slack setzen Auflisten, Lesen, Aktualisieren oder Exportieren eines bestehenden Docs eine verifizierte Direktnachricht, einen internen Raum oder einen aktivierten Slack-Connect-Kanal voraus. Der PDF-Export in Slack Connect setzt automatische Antworten voraus. Passt ein Titel auf mehr als ein Doc, fragt Waka, welches gemeint ist.
+- Chat-Exporte nutzen das aktuelle Team. Um ein öffentliches Doc aus einem anderen Team herunterzuladen, öffnen Sie dessen Lese-Link.
 
 ## Häufige Irrtümer
 
-- Aktivierte Slack-Connect-Kanäle können Team-Docs lesen. Berechtigte externe Teilnehmer können Team-Docs veröffentlichen und Docs ohne Mitglied als Ersteller überarbeiten. Sie erhalten keinen Konsolenzugriff. Im Vorschaumodus und in Slack-Räumen mit Gästen oder nicht verifiziertem Publikum sendet Waka neue Doc-Links per DM. Melden Sie sich mit Ihrem Teamkonto an, um sie in der Vorschau zu sehen. Die Freigabe der Slack-Prüfung macht die Docs für alle mit dem Link öffentlich und teilt sie im ursprünglichen Thread. **Ablehnen** löscht sie. Läuft die Prüfung nach 24 Stunden ab, verwirft Waka die Docs bei der nächsten Prüfung oder dem nächsten Tastendruck auf der Schaltfläche. Anderswo machen Sie Docs in der Web-App öffentlich.
+- Aktivierte Slack-Connect-Kanäle können Team-Docs lesen. Berechtigte externe Teilnehmer können Team-Docs veröffentlichen und Docs ohne Mitglied als Ersteller überarbeiten. Sie erhalten keinen Konsolenzugriff. Im Vorschaumodus und in Slack-Räumen mit Gästen oder nicht verifizierten Teilnehmenden sendet Waka neue Doc-Links per Direktnachricht. Melden Sie sich mit Ihrem Teamkonto an, um sie in der Vorschau zu sehen. Die Freigabe der Slack-Prüfung macht die Docs für alle mit dem Link öffentlich und teilt sie im ursprünglichen Thread. **Ablehnen** löscht sie. Läuft die Prüfung nach 24 Stunden ab, verwirft Waka die Docs bei der nächsten Prüfung oder beim nächsten Klick auf eine Schaltfläche. Anderswo machen Sie Docs in der Web-App öffentlich.
 - Das Umbenennen eines Docs ändert seinen Link nicht.
 - Ein Doc ist keine Datei in Ihren Team- oder privaten Dateien. Es liegt auf der Seite Docs.

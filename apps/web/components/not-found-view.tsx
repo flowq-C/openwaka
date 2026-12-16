@@ -52,7 +52,7 @@ export function NotFoundView({ buttonClassName, secondaryButtonClassName }: { bu
     : locale === "pt-BR"
       ? { title: "Página não encontrada", description: "O link pode estar errado ou a página mudou de lugar.", primary: "Voltar ao painel", secondary: "Ir para a página inicial", help: "Ainda com problemas?", support: "Fale com o suporte" }
       : locale === "de"
-        ? { title: "Seite nicht gefunden", description: "Der Link ist möglicherweise falsch, oder die Seite wurde verschoben.", primary: "Zurück zur Arbeitsfläche", secondary: "Zur Startseite", help: "Weiterhin Probleme?", support: "Support kontaktieren" }
+        ? { title: "Seite nicht gefunden", description: "Der Link ist möglicherweise falsch, oder die Seite wurde verschoben.", primary: "Zurück zur Konsole", secondary: "Zur Startseite", help: "Weiterhin Probleme?", support: "Support kontaktieren" }
       : { title: "Page not found", description: "The link may be wrong, or the page has moved.", primary: "Back to workbench", secondary: "Go to homepage", help: "Still stuck?", support: "Contact support" };
 
   return (

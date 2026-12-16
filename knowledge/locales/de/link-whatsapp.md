@@ -5,9 +5,9 @@ summary: Verknüpfen Sie Ihr WhatsApp-Konto unter Chat-Apps, um privat mit Waka 
 source: 4e0deaf7ebb9
 ---
 
-## Was es leistet
+## Überblick
 
-Mit der WhatsApp-Verknüpfung haben Sie über die WhatsApp-Business-Nummer von Waka einen privaten Eins-zu-eins-Chat mit der Waka Ihres Teams. Er nutzt dieselben Skills, Dateien und Verbindungen wie der Web-Chat. Sie können Fotos, Dokumente und Sprachnachrichten senden, und Waka kann Dateien zurücksenden.
+Mit der WhatsApp-Verknüpfung haben Sie über die WhatsApp-Business-Nummer von Waka einen privaten Eins-zu-eins-Chat mit dem Waka Ihres Teams. Er nutzt dieselben Skills, Dateien und Verbindungen wie der Web-Chat. Sie können Fotos, Dokumente und Sprachnachrichten senden, und Waka kann Dateien zurücksenden.
 
 ## Verfügbarkeit und Voraussetzungen
 
@@ -16,7 +16,7 @@ Mit der WhatsApp-Verknüpfung haben Sie über die WhatsApp-Business-Nummer von W
 - WhatsApp ist verfügbar, sobald es für Ihre Installation eingerichtet ist. Andernfalls führt Chat-Apps es als nicht eingerichtet auf.
 - KI-Antworten in WhatsApp sind nach Region begrenzt. Standardmäßig erhalten nur Nummern aus der EU, Island, Liechtenstein, Norwegen, Brasilien und der Türkei Antworten. Andere Nummern können sich verknüpfen, erhalten aber den Hinweis „Für diese Nummer nicht verfügbar“. Der Admin der Installation kann diese Prüfung abschalten oder ein Team ausnehmen, damit seine verknüpften Mitglieder aus jeder Region chatten können. Chat-Apps listet die Regionen auf, solange die Prüfung aktiv ist.
 
-## So verwenden Sie es
+## Verwendung
 
 - Melden Sie sich mit E-Mail oder einem eingerichteten Anmeldeanbieter in der Web-Konsole an. Öffnen Sie Chat-Apps, wählen Sie WhatsApp verknüpfen und senden Sie dann den vorausgefüllten Code an die Business-Nummer (oder scannen Sie den QR-Code). Der Code funktioniert einmal und läuft nach 10 Minuten ab. Sie erhalten eine Bestätigung in WhatsApp.
 - Nach der Verknüpfung zeigt Chat-Apps Chat öffnen, was die Unterhaltung mit der Business-Nummer öffnet.
@@ -29,7 +29,7 @@ Mit der WhatsApp-Verknüpfung haben Sie über die WhatsApp-Business-Nummer von W
 ## Grenzen
 
 - Nur private Chats. Waka nimmt nicht an WhatsApp-Gruppen teil.
-- Ein WhatsApp-Konto gehört immer nur einem Mitglied. Um es einem anderen Mitglied zu übergeben, prüfen Sie in WhatsApp beide Teamnamen und die anfragende E-Mail-Adresse. Antworten Sie innerhalb von fünf Minuten mit `CONFIRM MOVE` oder mit `CANCEL MOVE`, um abzubrechen. Der bisherige Unterhaltungsverlauf bleibt zurück. Das Aufheben der Verknüpfung löscht diesen Verlauf ebenfalls.
+- Ein WhatsApp-Konto gehört immer nur einem Mitglied. Um es einem anderen Mitglied zu übergeben, prüfen Sie in WhatsApp beide Teamnamen und die anfragende E-Mail-Adresse. Antworten Sie innerhalb von fünf Minuten mit `CONFIRM MOVE` oder mit `CANCEL MOVE`, um abzubrechen. Der bisherige Unterhaltungsverlauf wird nicht mitgenommen. Das Aufheben der Verknüpfung löscht diesen Verlauf ebenfalls.
 - Dateien, die Waka sendet, sind auf jeweils 25 MB begrenzt, und eingehende Dateien über 25 MB werden nicht abgerufen. Zusätzlich gelten die eigenen Grenzen von WhatsApp.
 - WhatsApp erlaubt freie Nachrichten nur innerhalb von 24 Stunden nach Ihrer letzten Nachricht. Ein geplantes Ergebnis, das dieses Zeitfenster verpasst, wird zurückgehalten. Ist eine genehmigte Hinweisvorlage eingerichtet, erhalten Sie einen Hinweis, und das Ergebnis kommt an, nachdem Sie geantwortet haben.
 - Jede Antwort wird gepostet, wenn sie vollständig ist, nicht gestreamt.

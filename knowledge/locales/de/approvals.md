@@ -5,7 +5,7 @@ summary: Einige Aktionen warten auf Ihre Freigabe, bevor Waka sie ausführt. Sie
 source: b8c6d5214093
 ---
 
-## Was es leistet
+## Überblick
 
 Vor bestimmten Aktionen hält Waka an und bittet Sie um Freigabe. Die Aktion beginnt erst, wenn Sie antworten, und sie läuft nie, wenn Sie ablehnen. Waka entscheidet nach festen Regeln, wann er fragt, und lässt sich daher nicht davon abbringen.
 
@@ -13,8 +13,8 @@ Diese Aktionen warten auf Freigabe:
 
 - Verbundene Apps fragen vor dem Senden, Weiterleiten, Posten, Rundsenden, Einladen von Personen, Teilen von Zugriff, Anfordern von Zahlungen oder vor zerstörerischen Aktionen. Auch Kalenderänderungen mit Teilnehmenden oder aktivierten Benachrichtigungen fragen nach.
 - Das Trennen eines verbundenen Drittanbieter-Kontos im Chat. Die Freigabe nennt den Dienst, den Kontonamen und ob es ein persönliches oder ein Teamkonto ist.
-- Auf einem eigenen MCP-Server jedes Werkzeug, das der Server nicht als schreibgeschützt kennzeichnet.
-- Das Erstellen einer geplanten Aufgabe. Die Ausnahme ist eine kurze Erinnerung für diesen Chat: eine persönliche einmalige Aufgabe, die innerhalb von 7 Tagen fällig ist und kein eigenes AIsa-Datenbudget hat, solange Sie weniger als 5 aktive einmalige Aufgaben haben.
+- Auf einem eigenen MCP-Server jedes Tool, das der Server nicht als schreibgeschützt kennzeichnet.
+- Das Erstellen einer geplanten Aufgabe. Die Ausnahme ist ein kurzes Nachfassen für diesen Chat: eine persönliche einmalige Aufgabe, die innerhalb von 7 Tagen fällig ist und kein eigenes AIsa-Datenbudget hat, solange Sie weniger als 5 aktive einmalige Aufgaben haben.
 - Das Ändern einer geplanten Aufgabe im Chat, um ihre Anweisung, ihren Zeitplan oder ihre Sichtbarkeit zu ändern, sie fortzusetzen oder ihr AIsa-Budget zu erhöhen oder zu aktivieren (Pausieren, Umbenennen oder Senken des Budgets braucht keine Freigabe).
 - Das endgültige Abbrechen einer geplanten Aufgabe. Die Freigabe nennt die Aufgabe und ihren nächsten Lauf.
 - Das Ändern eines öffentlich geteilten Online-Docs (zeigt das Doc und die Version; der öffentliche Link wird sofort aktualisiert).
@@ -28,14 +28,14 @@ Wenn Waka im Chat möchte, dass Sie zwischen konkreten Optionen wählen (zum Bei
 
 Freigaben funktionieren in jeder Chat-App. Nur die Person, die die Anfrage gestellt hat, kann sie freigeben oder ablehnen. Schaltflächen und Statusbezeichnungen folgen Ihrer Chat-Sprache. Haben Sie nur eine offene Freigabe, können Sie auch mit einem einzelnen Bestätigungs- oder Abbruchwort in Ihrer Sprache antworten (etwa ja, ok, abbrechen, 同意, 取消, sim oder não). Sind mehrere Freigaben gleichzeitig offen, tippen Sie auf die Schaltfläche der Karte, die Sie beantworten möchten.
 
-- Web-Chat: Die Anfrage erscheint am Ende der Antwort von Waka mit lokalisierten Schaltflächen, zum Beispiel Freigeben und Ablehnen. Sie können auch die Nummer oder Beschriftung der Option oder ein kurzes Bestätigungs- oder Abbruchwort tippen. Die Schaltflächen werden gesperrt, sobald Sie gewählt haben oder die Unterhaltung weitergegangen ist. Brechen Sie die Verbindung ab, kehren die Schaltflächen zurück, sobald der Chat das nächste Mal nach der ausstehenden Anfrage sucht.
+- Web-Chat: Die Anfrage erscheint am Ende der Antwort von Waka mit lokalisierten Schaltflächen, zum Beispiel Freigeben und Ablehnen. Sie können auch die Nummer oder Beschriftung der Option oder ein kurzes Bestätigungs- oder Abbruchwort tippen. Die Schaltflächen werden gesperrt, sobald Sie gewählt haben oder die Unterhaltung weitergegangen ist. Wenn die Verbindung abbricht, erscheinen die Schaltflächen wieder, sobald der Chat das nächste Mal nach der ausstehenden Anfrage sucht.
 - WhatsApp: Die Anfrage kommt mit lokalisierten Antwortschaltflächen oder einer nummerierten Liste an. Tippen Sie auf eine Schaltfläche, antworten Sie mit der Nummer oder mit einem kurzen Bestätigungs- oder Abbruchwort.
 - Telegram: Die Anfrage hat lokalisierte Schaltflächen unter der Nachricht. Nur Ihr verknüpftes Konto in Ihrem privaten Chat mit Waka kann sie drücken oder mit einem kurzen Bestätigungs- oder Abbruchwort antworten, und eine Schaltfläche an einer alten Anfrage kann keine neue beantworten.
 - In Slack kann nur die anfragende Person ihre Aktionen freigeben, bei aktivierter Funktion auch externe Teilnehmer. Nur das Workspace-Mitglied, das eine Vorschau per Direktnachricht erhält, kann sie veröffentlichen oder ablehnen. In [Slack Connect](channel-slack.md) gehen Antworten und geplante Beiträge standardmäßig zur Prüfung in die Direktnachricht, sofern sie nicht auf automatisch gestellt sind. Wird eine Vorschau freigegeben, gehen Entwurf und Dateien an den ursprünglichen Thread, und neue Docs werden für alle mit dem Link öffentlich. **Ablehnen** verwirft den Entwurf und die neuen Docs. Die Schaltflächen laufen nach 24 Stunden ab.
 
-## So verwenden Sie es
+## Verwendung
 
-Lesen Sie, was die Anfrage zu tun verspricht, und geben Sie dann frei oder lehnen Sie ab. Lehnen Sie ab, erfährt Waka, dass die Aktion verweigert wurde, und macht ohne sie weiter.
+Prüfen Sie, welche Aktion die Anfrage ausführen will, und geben Sie dann frei oder lehnen Sie ab. Lehnen Sie ab, erfährt Waka, dass die Aktion verweigert wurde, und macht ohne sie weiter.
 
 Senden Sie Waka eine neue Nachricht, statt zu antworten, wird die offene Anfrage zurückgezogen und die Aktion läuft nicht. Waka liest stattdessen Ihre neue Nachricht. In einem Slack-Thread zählt nur eine Antwort, die Waka mit @ erwähnt, als neue Nachricht. Eine Antwort ohne @-Erwähnung in einem Thread, dem Waka folgt, lässt die Anfrage offen. Die Karte bleibt bestehen, und ihre Schaltflächen funktionieren weiterhin.
 

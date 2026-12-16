@@ -63,7 +63,7 @@ export const APPROVAL_COPY: Record<Locale, {
     stopped: "Gestoppt",
     cancelled: "Abgebrochen",
     expired: "Nicht mehr nötig",
-    waitingStatus: "Pausiert, bis Sie freigeben oder ablehnen.",
+    waitingStatus: "Pausiert, bis eine Freigabe oder Ablehnung vorliegt.",
     replyWithNumberHint: "Antworten Sie mit einer Nummer oder einer Bestätigung, um auszuwählen.",
     multiplePendingHint: "Es warten mehrere Freigaben. Tippen Sie auf die Schaltfläche der Karte, die Sie bestätigen möchten.",
   },
@@ -87,7 +87,7 @@ export function inferApprovalLocale(prompt: string | undefined, fallback: Locale
     // Connector headings start with a localized verb. Quoted text and recipient names can be in any language.
     if (/^(?:Send|Forward|Publish|Post|Share|Request|Delete|Cancel|Make|Proceed)\b/.test(prompt)) return "en";
     if (/^(?:Enviar|Encaminhar|Publicar|Compartilhar|Solicitar|Excluir|Cancelar|Fazer|Realizar)\b/.test(prompt)) return "pt-BR";
-    if (/^(?:E-Mail senden|Diese Nachricht weiterleiten|Antwort senden|Nachricht senden|Diesen Beitrag veröffentlichen|Kommentar veröffentlichen|Einladung senden|Zugriff teilen|Zahlung anfordern|Dieses Element (?:löschen|stornieren)|Diese Änderung vornehmen|Diese \d+ Aktionen ausführen|\d+ E-Mails senden)\b/.test(prompt)) return "de";
+    if (/^(?:(?:E-Mail|Antwort|Nachricht|Einladung|\d+ E-Mails)\b[^\n]*\bsenden|Diese Nachricht\b[^\n]*\bweiterleiten|(?:Diesen Beitrag|Kommentar)\b[^\n]*\bveröffentlichen|Zugriff\b[^\n]*\bteilen|Zahlung\b[^\n]*\banfordern|Dieses Element\b[^\n]*\b(?:löschen|abbrechen)|Diese Änderung\b[^\n]*\bvornehmen|Diese \d+ Aktionen\b[^\n]*\bausführen)\?/.test(prompt)) return "de";
     if (CJK_PATTERN.test(prompt)) return "zh";
     if (PT_BR_PATTERN.test(prompt)) return "pt-BR";
     if (DE_PATTERN.test(prompt)) return "de";
@@ -170,13 +170,21 @@ const APPROVE_WORDS = new Set([
   // German
   "genehmigen",
   "genehmigt",
+  "genehmige",
   "freigeben",
   "freigegeben",
+  "gebe frei",
   "ja",
+  "jawohl",
   "bestätigen",
   "bestätigt",
+  "bestätige",
+  "bestaetigen",
+  "bestaetigt",
+  "bestaetige",
   "einverstanden",
   "in ordnung",
+  "alles klar",
   "passt",
 ]);
 
@@ -216,9 +224,13 @@ const DENY_WORDS = new Set([
   // German
   "ablehnen",
   "abgelehnt",
+  "lehne ab",
   "abbrechen",
   "abgebrochen",
   "nein",
+  "nee",
+  "nö",
+  "noe",
   "stopp",
   "stoppen",
   "verweigern",

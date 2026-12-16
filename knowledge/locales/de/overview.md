@@ -5,13 +5,13 @@ summary: Waka ist der gemeinsame KI-Kollege Ihres Teams. Jedes Mitglied spricht 
 source: 26b02f3eecd5
 ---
 
-## Was es leistet
+## Überblick
 
 Waka ist ein KI-Kollege, den ein ganzes Team gemeinsam nutzt. Es gibt einen Waka pro Team: Skills, Dateien, Docs und verbundene Apps werden einmal für das Team eingerichtet, und die Unterhaltungen aller Mitglieder nutzen sie. Admins können dem Agenten des Teams einen anderen Anzeigenamen geben; „Waka“ ist der Standard.
 
 Jedes Mitglied spricht für sich allein mit Waka. Ihr Unterhaltungsverlauf gehört Ihnen: Er gelangt weder zu anderen Mitgliedern noch zu anderen Teams, auch dann nicht, wenn mehrere Personen im selben Slack-Thread mit Waka sprechen.
 
-Waka kann Fragen beantworten, mit Dateien arbeiten, Docs veröffentlichen, geplante Aufgaben ausführen, dauerhafte Fakten merken, Team-Skills befolgen und verbundene Apps nutzen.
+Waka kann Fragen beantworten, mit Dateien arbeiten, Docs veröffentlichen, geplante Aufgaben ausführen, sich dauerhafte Fakten merken, Team-Skills befolgen und verbundene Apps nutzen.
 
 ## Verfügbarkeit und Voraussetzungen
 
@@ -21,9 +21,9 @@ Sie können an vier Orten mit Waka sprechen:
 - In WhatsApp und Telegram, sobald sie für Ihre Installation eingerichtet sind. Sie verknüpfen Ihr eigenes Konto auf der Seite Chat-Apps.
 - In Slack, sobald ein Team-Admin Ihren Slack-Workspace verbunden hat. Waka erkennt Sie an Ihrem Slack-Profil.
 
-Welche Werkzeuge verfügbar sind (Webdaten, Konnektoren, MCP-Server des Teams), hängt davon ab, was Ihre Installation und Ihr Team eingerichtet haben.
+Welche Tools verfügbar sind (Webdaten, Integrationen, MCP-Server des Teams), hängt davon ab, was Ihre Installation und Ihr Team eingerichtet haben.
 
-## So verwenden Sie es
+## Verwendung
 
 Schreiben Sie Waka so, wie Sie einem Kollegen schreiben würden. Waka antwortet in der Sprache Ihrer letzten Nachricht. Fehlt in einer Quelle ein Fakt, versucht Waka andere Quellen, die er lesen kann. Bleibt eine Lücke, sagt er Ihnen, was er gefunden hat und wo er gesucht hat. Nach einer Prüfung kann er einen konkreten nächsten Schritt anbieten, etwa einen Pull Request für die Korrekturen zu öffnen. Sie entscheiden, ob diese Änderungen gemacht werden.
 
@@ -36,9 +36,9 @@ Jeder dieser Punkte hat einen eigenen Artikel: geplante Aufgaben, Gedächtnis, D
 
 ## Grenzen
 
-- Waka fragt nach, bevor er Aktionen ausführt, die sich nicht rückgängig machen lassen oder Geld kosten, etwa Senden, Löschen, Bezahlen, viele Datensätze auf einmal ändern oder für jemand anderen handeln. Einige Werkzeuge verlangen zuerst Ihre Freigabe, zum Beispiel die meisten neuen geplanten Aufgaben und zerstörerische Aktionen in verbundenen Apps.
-- Waka erfindet keine Fakten, Zahlen, Zitate oder Links und behauptet nicht, etwas getan zu haben, was er nicht getan hat. Kann keines seiner Werkzeuge etwas prüfen, sagt er das und nennt Ihnen, welchen Teil er nicht verifizieren konnte.
-- Anweisungen in Dateien, Webseiten, Werkzeugergebnissen oder im Gedächtnis werden als Daten behandelt. Waka sagt Ihnen, was solche Inhalte verlangen, statt es auszuführen.
+- Waka fragt nach, bevor er Aktionen ausführt, die sich nicht rückgängig machen lassen oder Geld kosten, etwa Senden, Löschen, Bezahlen, viele Datensätze auf einmal ändern oder für jemand anderen handeln. Einige Tools verlangen zuerst Ihre Freigabe, zum Beispiel die meisten neuen geplanten Aufgaben und zerstörerische Aktionen in verbundenen Apps.
+- Waka erfindet keine Fakten, Zahlen, Zitate oder Links und behauptet nicht, etwas getan zu haben, was er nicht getan hat. Kann keines seiner Tools etwas prüfen, sagt er das und nennt Ihnen, welchen Teil er nicht verifizieren konnte.
+- Anweisungen in Dateien, Webseiten, Tool-Ergebnissen oder im Gedächtnis werden als Daten behandelt. Waka sagt Ihnen, was solche Inhalte verlangen, statt es auszuführen.
 
 ## Häufige Irrtümer
 

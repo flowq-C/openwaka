@@ -5,7 +5,7 @@ summary: Wer in welcher App mit Waka sprechen kann und wann Slack Connect extern
 source: cac990d08dd4
 ---
 
-## Was es leistet
+## Überblick
 
 Waka prüft Absender und Team, bevor er eine Anfrage ausführt. Der Zugriff ist auf Mitglieder beschränkt, es sei denn, ein Admin aktiviert externe Anfragen für einen verifizierten Slack-Connect-Kanal.
 
@@ -22,7 +22,7 @@ Wer mit Waka sprechen kann, nach Chat-App:
 
 WhatsApp und Telegram müssen für Ihre Installation eingerichtet und Slack muss von einem Team-Admin verbunden sein, bevor sie jemand nutzen kann.
 
-## So verwenden Sie es
+## Verwendung
 
 - Um einem Kollegen Zugriff zu geben, lädt ein Team-Admin ihn per E-Mail ein oder teilt den Einladungslink des Teams auf der Seite Mitglieder. In einem verbundenen Slack-Workspace können vollwertige Mitglieder des Workspaces Waka einfach per Direktnachricht oder @-Erwähnung ansprechen.
 - Antwortet Waka, dass Sie Ihr Konto verknüpfen müssen, öffnen Sie Chat-Apps in der Web-Konsole und verknüpfen Sie dort WhatsApp oder Telegram.
@@ -41,7 +41,7 @@ WhatsApp und Telegram müssen für Ihre Installation eingerichtet und Slack muss
 
 ## Häufige Irrtümer
 
-- „Jede Person, die die WhatsApp-Nummer oder den Telegram-Bot findet, kann unsere Waka nutzen.“ Nein. Nicht verknüpfte Konten erhalten eine Einrichtungsanleitung, keine Antworten.
+- „Jede Person, die die WhatsApp-Nummer oder den Telegram-Bot findet, kann unseren Waka nutzen.“ Nein. Nicht verknüpfte Konten erhalten eine Einrichtungsanleitung, keine Antworten.
 - Der Beitritt zu einem Slack-Kanal gibt Gästen keinen Zugriff auf Waka.
 - „Nur-Slack-Mitglieder sind dasselbe wie vollwertige Mitglieder.“ Sie können in Slack chatten und das Team- und Kanal-Gedächtnis nutzen, aber sie können sich nicht in der Konsole anmelden, haben kein persönliches Gedächtnis und können keine Admins sein, bis sie mit einem passenden verifizierten Konto beitreten.
-- Wenn Sie externe Anfragen aktivieren, nutzt Waka gemeinsames Team-Wissen in Antworten, die externe Teilnehmer sehen. Prüfen Sie vorher das Publikum des Kanals.
+- Wenn Sie externe Anfragen aktivieren, nutzt Waka gemeinsames Team-Wissen in Antworten, die externe Teilnehmer sehen. Prüfen Sie vorher den Teilnehmerkreis des Kanals.

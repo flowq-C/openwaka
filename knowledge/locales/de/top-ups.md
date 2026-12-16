@@ -5,7 +5,7 @@ summary: So kaufen Team-Admins zusätzliches Guthaben per Karte oder Pix, richte
 source: 432c44dd786a
 ---
 
-## Was es leistet
+## Überblick
 
 Mit dem Aufladen fügen Sie dem Guthaben des Teams zwischen den Tarifverlängerungen weiteres Guthaben hinzu. Aufgeladenes Guthaben verfällt nie, und Waka verbraucht es nach dem übertragenen Guthaben und dem Tarif-Guthaben.
 
@@ -18,15 +18,15 @@ Es gibt drei Wege, Guthaben aufzuladen, alle auf der Seite Abrechnung:
 ## Verfügbarkeit und Voraussetzungen
 
 - Nur Team-Admins können Guthaben aufladen oder diese Einstellungen ändern. Mitglieder können auf der Seite Abrechnung Bei einem Admin anfragen nutzen, was den Admins eine E-Mail sendet.
-- Aufladen und automatisches Aufladen gehören zum Team-Tarif und setzen voraus, dass er aktiv und bezahlt ist. Bei Free bietet die Seite Abrechnung stattdessen Auf Team wechseln an, und Waka pausiert, wenn das kostenlose Guthaben aufgebraucht ist.
+- Aufladen und automatisches Aufladen gehören zum Team-Tarif und setzen voraus, dass er aktiv und bezahlt ist. Im Tarif Kostenlos bietet die Seite Abrechnung stattdessen Auf Team wechseln an, und Waka pausiert, wenn das kostenlose Guthaben aufgebraucht ist.
 - Die Schaltfläche Aufladen erscheint nur dort, wo die Installation einmaliges Aufladen anbietet.
-- Pakete und ihre Preise zeigt die Seite Abrechnung, in US-Dollar oder, für Teams in Brasilien, in brasilianischen Real. Das Fenster Guthaben aufladen zeigt außerdem ungefähr, was 1.000 Guthaben beim Aufladen und als Teil eines Tarifs kosten.
+- Pakete und ihre Preise zeigt die Seite Abrechnung, in US-Dollar oder, für Teams in Brasilien, in brasilianischen Real. Das Fenster Guthaben aufladen zeigt außerdem ungefähr, was 1.000 Credits beim Aufladen und als Teil eines Tarifs kosten.
 
-## So verwenden Sie es
+## Verwendung
 
 - Aufladen: Wählen Sie Aufladen auf der Karte Guthaben (sie erscheint auch im Banner für aufgebrauchtes Guthaben), wählen Sie ein Paket, prüfen Sie das Guthaben, das Sie danach haben, und zahlen Sie. Eine gespeicherte Karte wird sofort belastet, und das Guthaben wird hinzugefügt. Verlangt Ihre Bank eine zusätzliche Bestätigung oder zahlt das Team mit Pix, gelangen Sie auf eine Stripe-Zahlungsseite. Mit Pix zahlen Sie mit einem QR-Code oder einem Pix-Code in Ihrer Bank-App. Wiederholen Sie denselben Kauf im geöffneten Dialog, wird dessen Rechnung wiederverwendet. Ändert sich der Preis des Pakets, prüfen Sie den neuen Preis und bestätigen Sie erneut.
-- Automatisches Aufladen: Schalten Sie es unter Automatisches Aufladen ein und wählen Sie, bei welcher Schwelle das Guthaben fallen soll, welches Paket gekauft wird und wie viel Sie pro Abrechnungszeitraum höchstens für automatisches Aufladen ausgeben. Die Seite zeigt, wie viel von diesem Limit der aktuelle Zeitraum verbraucht hat und wann es zurückgesetzt wird.
-- Erinnerung zum Aufladen: Pix-Teams legen dieselbe Schwelle und dasselbe Paket fest. Admins erhalten den Pix-Code per E-Mail, und das Guthaben kommt wenige Sekunden an, nachdem einer von ihnen ihn bezahlt hat. Pix erlaubt eine automatische Abbuchung pro Monat, und der Tarif nutzt sie. Um aufzuladen, ohne dass jemand von Hand zahlt, fügen Sie für das automatische Aufladen eine Karte hinzu. Das Hinzufügen einer Karte pausiert die Pix-Erinnerung. Prüfen Sie das Limit für den Zeitraum auf der Abrechnung und aktivieren Sie das automatische Aufladen per Karte, um Abbuchungen zu autorisieren.
+- Automatisches Aufladen: Schalten Sie es unter Automatisches Aufladen ein und legen Sie fest, bei welchem Schwellenwert ausgelöst wird, welches Paket gekauft wird und wie viel Sie pro Abrechnungszeitraum höchstens für automatisches Aufladen ausgeben. Die Seite zeigt, wie viel von diesem Limit der aktuelle Zeitraum verbraucht hat und wann es zurückgesetzt wird.
+- Erinnerung zum Aufladen: Pix-Teams legen dieselbe Schwelle und dasselbe Paket fest. Admins erhalten den Pix-Code per E-Mail, und das Guthaben wird wenige Sekunden nach der Zahlung gutgeschrieben. Pix erlaubt eine automatische Abbuchung pro Monat, und der Tarif nutzt sie. Um aufzuladen, ohne dass jemand von Hand zahlt, fügen Sie für das automatische Aufladen eine Karte hinzu. Das Hinzufügen einer Karte pausiert die Pix-Erinnerung. Prüfen Sie das Limit für den Zeitraum auf der Seite Abrechnung und aktivieren Sie das automatische Aufladen per Karte, um Abbuchungen zu autorisieren.
 - Rechnungen: Admins sehen eine Liste Rechnungen mit jedem Team-Tarif, jeder Tarifänderung, jedem Aufladen und automatischen Aufladen, dem dadurch hinzugefügten Guthaben und dem Status bezahlt, unbezahlt oder storniert. Bezahlen Sie eine unbezahlte Rechnung aus der Liste oder laden Sie jede Rechnung als PDF herunter.
 
 ## Grenzen
@@ -42,6 +42,6 @@ Es gibt drei Wege, Guthaben aufzuladen, alle auf der Seite Abrechnung:
 ## Häufige Irrtümer
 
 - „Aufgeladenes Guthaben verfällt wie das Tarif-Guthaben.“ Nein. Aufgeladenes Guthaben verfällt nie.
-- „Das automatische Aufladen hat keine Obergrenze.“ Sie gibt nie mehr aus als das Limit für den Abrechnungszeitraum, das ein Admin festgelegt hat.
+- „Das automatische Aufladen hat keine Obergrenze.“ Es gibt nie mehr aus als das Limit für den Abrechnungszeitraum, das ein Admin festgelegt hat.
 - „Mitglieder können aufladen.“ Nur Admins können das. Mitglieder können auf der Seite Abrechnung einen Admin fragen.
 - „Waka kann Guthaben aufladen, wenn ich im Chat darum bitte.“ Nein. Guthaben wird auf der Seite Abrechnung aufgeladen.

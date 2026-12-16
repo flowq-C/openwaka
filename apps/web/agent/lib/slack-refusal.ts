@@ -18,7 +18,7 @@ export const SLACK_REFUSAL: Record<"guest" | "unknown" | "legacy", Record<Locale
     en: "Hi! Waka is currently set to respond to team members only in this channel. A team admin can manage external access at https://openwaka.com/channels — or try Waka for your own team at https://openwaka.com.",
     zh: "你好！Waka 当前在此频道仅响应本团队成员。团队管理员可在 https://openwaka.com/channels 管理外部成员访问，也欢迎前往 https://openwaka.com 为你的团队体验 Waka。",
     "pt-BR": "Olá! A Waka está configurada para responder apenas a membros da equipe neste canal. Um admin da equipe pode gerenciar o acesso externo em https://openwaka.com/channels — ou experimente a Waka para sua equipe em https://openwaka.com.",
-    de: "Hallo! Waka antwortet in diesem Kanal derzeit nur Teammitgliedern. Ein Team-Admin kann den externen Zugriff unter https://openwaka.com/channels verwalten - oder probieren Sie Waka für Ihr eigenes Team unter https://openwaka.com aus.",
+    de: "Hallo! Waka antwortet in diesem Kanal derzeit nur Teammitgliedern. Ein Team-Admin kann den externen Zugriff unter https://openwaka.com/channels verwalten – oder probieren Sie Waka für Ihr eigenes Team unter https://openwaka.com aus.",
   },
 };
 
@@ -27,7 +27,7 @@ export const SLACK_EXTERNAL_NOTICE = {
     en: "Waka is paused in external Slack Connect channels for this workspace.",
     zh: "此工作区已暂停在外部 Slack Connect 频道中使用 Waka。",
     "pt-BR": "A Waka está pausada nos canais externos do Slack Connect deste espaço de trabalho.",
-    de: "Waka ist in externen Slack-Connect-Kanälen dieses Workspace pausiert.",
+    de: "Waka ist in externen Slack-Connect-Kanälen dieses Workspaces pausiert.",
   },
 };
 

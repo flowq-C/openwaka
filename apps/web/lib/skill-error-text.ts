@@ -8,7 +8,7 @@ const REASONS: Array<[RegExp, LocalizedReason]> = [
   [/^SKILL.md must start with YAML frontmatter between --- lines$/, {
     zh: "SKILL.md 必须以两行 --- 之间的 YAML 元信息开头。",
     "pt-BR": "SKILL.md deve começar com metadados YAML entre linhas ---.",
-    de: "SKILL.md muss mit YAML-Metadaten zwischen zwei --- Zeilen beginnen.",
+    de: "SKILL.md muss mit YAML-Metadaten zwischen zwei „---“-Zeilen beginnen.",
   }],
   [/^frontmatter is not valid YAML:.*$/, {
     zh: "开头的 YAML 格式有误，请检查缩进和标点。",
@@ -83,7 +83,7 @@ const REASONS: Array<[RegExp, LocalizedReason]> = [
   [/^"(.*)" is not a path inside the skill \(no absolute paths, drive letters or \.\.\)$/, {
     zh: "路径「$1」不在技能目录内：不允许绝对路径、盘符或 ..。",
     "pt-BR": "O caminho “$1” está fora da pasta da habilidade. Não use caminhos absolutos, letras de unidade ou ...",
-    de: "Der Pfad „$1“ liegt außerhalb des Skill-Ordners. Verwenden Sie keine absoluten Pfade, Laufwerksbuchstaben oder .. .",
+    de: "Der Pfad „$1“ liegt außerhalb des Skill-Ordners. Verwenden Sie keine absoluten Pfade, Laufwerksbuchstaben oder „..“.",
   }],
   [/^"(.*)" appears twice$/, {
     zh: "路径「$1」重复。",
