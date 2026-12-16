@@ -19,14 +19,14 @@ OpenWaka is one Next.js application that hosts both the team console and the age
 | Durable files and isolated commands | [Amazon S3](https://aws.amazon.com/s3/) · [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox) | [Object storage](../packages/db/src/object-store.ts) holds files, skills and Doc versions. A [session policy](../packages/db/src/sandbox-credentials.ts) restricts which paths the shell can mount. |
 | Connected accounts and tools | [OOMOL connectors](integrations.md#connectors) ([OpenConnector](https://github.com/oomol-lab/open-connector)) · [Model Context Protocol](https://modelcontextprotocol.io/) | The [connector client](../packages/connector-client) calls connected apps and team-configured MCP servers. The agent checks [approval rules](security.md#actions-that-need-a-members-approval) before dispatch. |
 
-Production deployments require Vercel. Local development uses Docker and a [local file store](../apps/web/lib/api/blob-runtime.ts) but still needs AI Gateway for model replies. The [Docker Compose stack](../docker/README.md) runs the app, PostgreSQL, S3-compatible storage and the sandbox on one machine for a trial, with the same need for AI Gateway. See [hosting requirements](../README.md#deploy-on-vercel) and the [full dependency catalog](dependencies.md) for package versions, local patches and security advisories.
+Production deployments require Vercel. Local development uses Docker and a [local file store](../apps/web/lib/api/blob-runtime.ts) but still needs AI Gateway for model replies, unless `WAKA_MODEL_BASE_URL` points at your own OpenAI-compatible endpoint. The [Docker Compose stack](../docker/README.md) runs the app, PostgreSQL, S3-compatible storage and the sandbox on one machine for a trial, with the same need for AI Gateway. See [hosting requirements](../README.md#deploy-on-vercel) and the [full dependency catalog](dependencies.md) for package versions, local patches and security advisories.
 
 ## Dependency security
 
 <!-- npm-audit:start -->
-**npm registry** · 2026-12-16 08:36 UTC · Stale after 2026-12-17 08:36 UTC · [Daily reports](https://github.com/openwaka/openwaka/actions/workflows/dependency-audit.yml?query=branch%3Amain)
+**npm registry** · 2026-12-16 16:14 UTC · Stale after 2026-12-17 16:14 UTC · [Daily reports](https://github.com/openwaka/openwaka/actions/workflows/dependency-audit.yml?query=branch%3Amain)
 
-| Severity | Production (877) | All (1,284) |
+| Severity | Production (880) | All (1,287) |
 | --- | ---: | ---: |
 | 🔴 Critical | 0 | 0 |
 | 🟠 High | 0 | 0 |

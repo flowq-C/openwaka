@@ -28,7 +28,7 @@ Deduction spends the grants in this order: grants that expire, earliest expiry f
 
 **Display.** Credits are a display unit: `credits = USD / WAKA_CREDIT_USD`, with `WAKA_CREDIT_USD` defaulting to `0.0025`. Balances round down, spend rounds to nearest, and anything positive under one credit shows as `<1`. Billing views and emails show credits; the database and APIs keep micro-USD.
 
-**Session cap.** `WAKA_SESSION_USD_LIMIT` (default 5) is separate from credits. It is Eve's per-session spend limit on the raw model cost, in USD, enforced whether or not billing is on: the session pauses for a continuation prompt there, and each approval doubles the next threshold ([agent.ts](../apps/web/agent/agent.ts)).
+**Session cap.** `WAKA_SESSION_USD_LIMIT` (default 5) is separate from credits. It is Eve's per-session spend limit on the raw model cost, in USD, enforced whether or not billing is on: the session pauses for a continuation prompt there, and each approval doubles the next threshold ([agent.ts](../apps/web/agent/agent.ts)). With `WAKA_MODEL_BASE_URL` no cost is reported, so the cap never pauses a session ([env.md](deploy/env.md)).
 
 ## Balance and zero balance
 

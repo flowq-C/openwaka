@@ -3,7 +3,7 @@
 
 [Architecture](architecture.md) · [npm advisories](#npm-advisories) · [Data sharing](privacy.md) · [Permissions](security.md) · [Report a vulnerability](../SECURITY.md)
 
-**101 direct third-party packages** and **2 local packages** across 4 manifests. The [lockfile](../pnpm-lock.yaml) also records 1,166 transitive package versions and 17 package manager entries. A single installation uses a subset of these platform variants.
+**102 direct third-party packages** and **2 local packages** across 4 manifests. The [lockfile](../pnpm-lock.yaml) also records 1,168 transitive package versions and 17 package manager entries. A single installation uses a subset of these platform variants.
 
 [Web and interface](#web-and-interface) · [Agent and chat](#agent-and-chat) · [Identity and billing](#identity-and-billing) · [Database and storage](#database-and-storage) · [APIs and integrations](#apis-and-integrations)
 
@@ -13,9 +13,9 @@
 
 ## npm advisories
 
-**npm registry** · 2026-12-16 08:36 UTC · Stale after 2026-12-17 08:36 UTC · [Daily reports](https://github.com/openwaka/openwaka/actions/workflows/dependency-audit.yml?query=branch%3Amain)
+**npm registry** · 2026-12-16 16:14 UTC · Stale after 2026-12-17 16:14 UTC · [Daily reports](https://github.com/openwaka/openwaka/actions/workflows/dependency-audit.yml?query=branch%3Amain)
 
-| Severity | Production (877) | All (1,284) |
+| Severity | Production (880) | All (1,287) |
 | --- | ---: | ---: |
 | 🔴 Critical | 0 | 0 |
 | 🟠 High | 0 | 0 |
@@ -72,6 +72,7 @@ Manifests · [Root](../package.json) · [apps/web](../apps/web/package.json) · 
 | --- | --- | --- | --- | --- |
 | [eve](https://www.npmjs.com/package/eve/v/1.16.0) | 1.16.0 + [patch](../patches/eve@1.16.0.patch) | Runs agent turns, tools, approvals and scheduled work | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:eve+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=eve@1.16.0) | — |
 | [ai](https://www.npmjs.com/package/ai/v/7.1.7) | 7.1.7 | Handles model calls, chat streams and voice transcription | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:ai+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=ai@7.1.7) | — |
+| [@ai-sdk/openai-compatible](https://www.npmjs.com/package/@ai-sdk/openai-compatible/v/3.0.101) | 3.0.101 | Calls an optional OpenAI-compatible model endpoint | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/openai-compatible+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=@ai-sdk/openai-compatible@3.0.101) | — |
 | [@ai-sdk/react](https://www.npmjs.com/package/@ai-sdk/react/v/4.0.203) | 4.0.203 | Provides React hooks for AI SDK chat clients | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/react+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=@ai-sdk/react@4.0.203) | — |
 | [chat](https://www.npmjs.com/package/chat/v/4.45.0) | 4.45.0 | Coordinates chat conversations, subscriptions and thread state | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:chat+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=chat@4.45.0) | — |
 | [@chat-adapter/web](https://www.npmjs.com/package/@chat-adapter/web/v/4.45.0) | 4.45.0 | Connects browser chat to the Chat SDK | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@chat-adapter/web+sort:updated-desc) · [Version](https://api.github.com/advisories?ecosystem=npm&affects=@chat-adapter/web@4.45.0) | — |
@@ -321,7 +322,9 @@ Each package and version appears once, even when different peer combinations use
 | --- | --- | --- | --- | --- |
 | [@ai-sdk/gateway](https://www.npmjs.com/package/@ai-sdk/gateway/v/4.0.169) | 4.0.169 | AI Gateway client for the Vercel AI SDK | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/gateway+sort:updated-desc) | — |
 | [@ai-sdk/mcp](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.116) | 2.0.116 | Connects AI SDK clients to MCP tools | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/mcp+sort:updated-desc) | — |
+| [@ai-sdk/provider-utils](https://www.npmjs.com/package/@ai-sdk/provider-utils/v/5.0.89) | 5.0.89 | Shared helpers for AI SDK providers | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/provider-utils+sort:updated-desc) | — |
 | [@ai-sdk/provider-utils](https://www.npmjs.com/package/@ai-sdk/provider-utils/v/5.0.93) | 5.0.93 | Shared helpers for AI SDK providers | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/provider-utils+sort:updated-desc) | — |
+| [@ai-sdk/provider](https://www.npmjs.com/package/@ai-sdk/provider/v/4.0.40) | 4.0.40 | Common model provider interfaces for the AI SDK | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/provider+sort:updated-desc) | — |
 | [@ai-sdk/provider](https://www.npmjs.com/package/@ai-sdk/provider/v/4.0.41) | 4.0.41 | Common model provider interfaces for the AI SDK | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@ai-sdk/provider+sort:updated-desc) | — |
 | [@alloc/quick-lru](https://www.npmjs.com/package/@alloc/quick-lru/v/5.3.0) | 5.3.0 | Simple “Least Recently Used” (LRU) cache | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@alloc/quick-lru+sort:updated-desc) | — |
 | [@antfu/install-pkg](https://www.npmjs.com/package/@antfu/install-pkg/v/2.1.0) | 2.1.0 | Install package programmatically | 🟢 No known advisories<br>[History](https://github.com/advisories?query=type:reviewed+ecosystem:npm+affects:@antfu/install-pkg+sort:updated-desc) | — |

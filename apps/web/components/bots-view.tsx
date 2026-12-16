@@ -53,7 +53,7 @@ export function BotsView({ showWhatsappRegions, aiReadiness, whatsappConfigured,
   whatsappConfigured: boolean;
   telegramConfigured: boolean;
   showWhatsappRegions: boolean;
-  aiReadiness: { model: string; error: "payment_required" | "model_unavailable" | null };
+  aiReadiness: { model: string; endpoint: boolean; error: "payment_required" | "model_unavailable" | null };
 }) {
   const { canManageOrg, channelViews, channelsReady, organizationId, syncError, reloadWorkbench } = useDemo();
   const { locale, t } = useLocale();
@@ -90,7 +90,7 @@ export function BotsView({ showWhatsappRegions, aiReadiness, whatsappConfigured,
       {aiReadiness.error ? (
         <div role="status" className="space-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm">
           <p className="font-medium">{t("aiNotReady")}</p>
-          <p className="text-muted-foreground">{t(aiReadiness.error === "payment_required" ? "aiAddPaymentMethod" : "aiPickModel", { model: aiReadiness.model })}</p>
+          <p className="text-muted-foreground">{t(aiReadiness.error === "payment_required" ? "aiAddPaymentMethod" : aiReadiness.endpoint ? "aiPickModelEndpoint" : "aiPickModel", { model: aiReadiness.model })}</p>
         </div>
       ) : null}
       {slackNotice ? <SlackNotice notice={slackNotice} onDismiss={() => setSlackNotice(null)} /> : null}
