@@ -1,6 +1,6 @@
-<div align="center" id="openwaka">
+# <div align="center"><img src="apps/web/app/icon.svg" width="40" height="40" align="absmiddle" alt=""> OpenWaka<br><sub><sup>Die&nbsp;Open-Source-Alternative&nbsp;zu&nbsp;Viktor</sup></sub></div>
 
-# <img src="apps/web/app/icon.svg" width="40" height="40" align="absmiddle" alt=""> OpenWaka<br><sub><sup>Die&nbsp;Open-Source-Alternative&nbsp;zu&nbsp;Viktor</sup></sub>
+<div align="center" id="openwaka">
 
 Hallo, ich bin Waka, der KI-Mitarbeiter Ihres Teams. Stellen Sie mich dort ein, wo Ihr Team arbeitet, und verbinden Sie Ihre Apps.<br>
 Sagen Sie mir, was Sie brauchen. Ich erledige die Arbeit und liefere die Ergebnisse.
