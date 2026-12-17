@@ -98,7 +98,7 @@ Chat SDK keeps subscriptions, locks and thread history for the channels in `chat
 | `WhatsappBinding` | Links a member to one WhatsApp account: hash of a pending one-time code, the linked WhatsApp user id, and when it was linked. |
 | `TelegramBinding` | The same for a member's private Telegram chat. |
 | `ImessageBinding` | Links a member to one phone number or Apple ID email on the deployment's iMessage line: hash of a pending code, the linked handle, the provider's chat, the line (the Photon project ID on shared lines) and when it was linked. |
-| `CreditGrant` | One block of team credits (starter, manual, subscription, top-up). Turns draw down `remainingMicros`. See [billing.md](billing.md). |
+| `CreditGrant` | One block of team credits (a starter stage, manual, subscription, top-up). Turns draw down `remainingMicros`. See [billing.md](billing.md). |
 | `Subscription` | Stripe subscription state per team, maintained by the Better Auth Stripe plugin. |
 | `Reminder` | A scheduled task: instruction, structured schedule (`once`, `weekly`, `monthly`, `interval`), time zone, visibility (`personal` or `org`), context mode (`conversation` or `task`), status and `nextRunAt`. See [scheduled-tasks.md](scheduled-tasks.md). |
 | `ReminderOccurrence` | One run slot of a task (scheduled or manual) and its outcome. |
@@ -141,7 +141,7 @@ Sign-in uses Better Auth: email and password without a Resend key, email codes w
 
 ## Billing and credits
 
-When `WAKA_BILLING=1`, each team has a credit balance. An account’s first team is eligible for a starter grant, and Stripe covers subscriptions and top-ups. Model and AIsa spend is deducted as the turn runs. A zero balance stops the turn at startup or after a charge. With billing off, the Billing page returns 404 and turns are not gated. See [billing.md](billing.md).
+When `WAKA_BILLING=1`, each team has a credit balance. An account’s first team is eligible for a starter offer unlocked in stages, and Stripe covers subscriptions and top-ups. Model and AIsa spend is deducted as the turn runs. A zero balance stops the turn at startup or after a charge. With billing off, the Billing page returns 404 and turns are not gated. See [billing.md](billing.md).
 
 ## Scheduled tasks
 
@@ -177,7 +177,7 @@ Workbench pages are under [`app/(app)/(workbench)/`](<../apps/web/app/(app)/(wor
 | `/billing` | Credits, plan, top-ups, invoices. Returns 404 unless billing is on. |
 | `/account` | Your profile, language and time zone. |
 
-Other app routes: `/login`, `/onboarding/org` (create a team), `/orgs` (pick a team), `/invite/{id}` (accept an invitation), `/join/{token}` (shared invite link), `/connector/callback` (connector OAuth return). `/overview` redirects to `/chat`. The Doc reader lives at `/p/{docId}`, outside the workbench layout; links from before the move (`/docs/{docId}`) redirect there permanently, because `/docs` is reserved for the product documentation.
+Other app routes: `/login`, `/onboarding/org` (create a team), `/setup` (a new team's first steps; see [Creating a team and the setup page](auth-and-teams.md#creating-a-team-and-the-setup-page)), `/orgs` (pick a team), `/invite/{id}` (accept an invitation), `/join/{token}` (shared invite link), `/connector/callback` (connector OAuth return). `/overview` redirects to `/chat`. The Doc reader lives at `/p/{docId}`, outside the workbench layout; links from before the move (`/docs/{docId}`) redirect there permanently, because `/docs` is reserved for the product documentation.
 
 Public landing pages are under `app/(landing)/[locale]`: the home page, `/product`, `/solutions/{page}`, `/playbooks`, `/integrations`, `/pricing`, `/security`, `/support`, `/terms` and `/privacy`. The [partner page](../apps/web/app/(landing)/[locale]/experts/page.tsx) at `/experts` links to the [OpenWaka partner program](https://partners.dub.co/openwaka/channel) from the hero, application step and closing section. Dub hosts the application form. The two partner examples link to the localized Slack demo and prospecting playbook. The browser estimates commission from the selected Team plan and total monthly top-ups. The referral step offers a blank email template as a text download without collecting client data or sending mail. When hosted intake is [explicitly disabled](deploy/env.md#auth-and-email), the page and its links are hidden. [Dub attribution](deploy/dub.md) is optional. The Better Auth plugin records a referred sign-up as a deferred Dub customer keyed by the user ID. The user's first eligible team counts the lead after commit, and that team's Stripe Checkout carries the same ID to the native Dub integration. Dub manages commissions. The homepage and product overview link to the Vercel deployment flow at `/deploy`, the repository and GitHub releases. The integrations directory filters the featured connector list locally. Its links open a prefilled chat and preserve the request across login. Support search uses the published titles and summaries from the localized manual. The former chat-app pages (`/integrations/{whatsapp,slack,telegram}`, in every language) redirect permanently to that language's homepage, whose demo shows each chat app.
 

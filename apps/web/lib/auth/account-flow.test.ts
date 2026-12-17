@@ -157,7 +157,7 @@ describe("email code sign-in", () => {
     assert.equal(updated.emailVerified, true);
   });
 
-  it("creates separate active Default teams for the first and second self-registered users", async () => {
+  it("asks self-registered users to name a team, and gives each a separate Default team on a deep link", async () => {
     const passwordEmail = newEmail("self-password");
     const codeEmail = newEmail("self-otp");
     const teamIds: string[] = [];
@@ -169,7 +169,12 @@ describe("email code sign-in", () => {
       assert.equal(registered.status, 200, await registered.clone().text());
 
       const cookie = cookieHeader(registered);
-      assert.deepEqual(await finishSignIn(cookie, null), { ok: true, path: "/chat" });
+      // A plain sign-in opens team creation, which asks for the team's name, and creates nothing yet.
+      assert.deepEqual(await finishSignIn(cookie, null), { ok: true, path: "/onboarding/org" });
+      const before = await meContext(new Request(`${BASE}/api/me/context`, { headers: { cookie } }));
+      assert.deepEqual((await before.json()).organizations, []);
+      // A deep link still opens at once, in a Default team.
+      assert.deepEqual(await finishSignIn(cookie, "/channels"), { ok: true, path: "/channels" });
       const context = await meContext(new Request(`${BASE}/api/me/context`, { headers: { cookie } }));
       assert.equal(context.status, 200);
       const { orgId, organizations } = await context.json();
@@ -720,7 +725,7 @@ describe("hosted team creation", () => {
     const second = await created(await create());
     // Read the second team's billing first. Only creation order determines eligibility.
     await checkBilling(cookie, second, "0");
-    await checkBilling(cookie, first, "25000000");
+    await checkBilling(cookie, first, "2500000");
 
     const attempts = await Promise.all([create(), create()]);
     assert.deepEqual(attempts.map(r => r.status).sort(), [200, 403]);
@@ -771,7 +776,7 @@ describe("hosted team creation", () => {
     process.env.WAKA_STARTER_CLAIM_SECRET = "starter-claim-key-v1-for-test-only";
     delete process.env.WAKA_STARTER_CLAIM_PREVIOUS_SECRET;
 
-    // 1. Verified email user claims $25 on first team, deletes account, re-registers with same email -> $0.
+    // 1. Verified email user claims the signup stage on first team, deletes account, re-registers with same email -> $0.
     const verifiedEmail = newEmail("reclaim-email");
     const firstSignIn = await post("/sign-in/email-otp", { email: verifiedEmail, otp: await mintSignInCode(verifiedEmail) });
     assert.equal(firstSignIn.status, 200);
@@ -781,7 +786,7 @@ describe("hosted team creation", () => {
     await db.insert(tables.account).values({ id: randomUUID(), userId: user1.id, providerId: "google", accountId: oauthSub });
 
     const team1 = await created(await post("/organization/create", { name: "First Claim", slug: randomUUID() }, { cookie: cookie1 }));
-    await checkBilling(cookie1, team1, "25000000");
+    await checkBilling(cookie1, team1, "2500000");
     claimHashesToClean.push(...starterClaimHashes({
       email: verifiedEmail,
       emailVerified: true,
