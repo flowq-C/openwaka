@@ -31,9 +31,11 @@ import { isOrgAdminRole } from "../api/org-role";
 import { emailSenderFromEnv, hasResendKey } from "../email";
 import { emailLocale, isLocale, requestLocale } from "../locale";
 import { normalizeTeamPatch } from "../team-settings";
+import { createDubClient, dubPlugin, qualifyDubLead } from "../analytics/dub";
 import { captureConversion } from "../analytics/server";
 import { bestEffortNotice, sendNotice } from "../notification-emails";
-import { isPublicMetaPixelRegistration, META_PIXEL_REGISTRATION_COOKIE, metaPixelId } from "../analytics/meta-pixel";
+import { META_PIXEL_REGISTRATION_COOKIE, metaPixelId } from "../analytics/meta-pixel";
+import { isPublicRegistration } from "../analytics/private-links";
 
 /** Accept only these two organization roles. Reject Better Auth's built-in owner role and comma-separated role lists. */
 const ORG_ROLES = new Set(["admin", "member"]);
@@ -238,6 +240,7 @@ function buildAuth(passwordSignIn: boolean) {
   if (!secret) {
     throw new Error("Set BETTER_AUTH_SECRET, or use a DATABASE_URL password of at least 12 characters to derive one");
   }
+  const dub = createDubClient();
   const aisa = aisaLoginEnabled(process.env) ? [aisaOAuthConfig(process.env)] : [];
   const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
   const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
@@ -288,7 +291,7 @@ function buildAuth(passwordSignIn: boolean) {
             if (
               ctx
               && metaPixelId(process.env.NEXT_PUBLIC_META_PIXEL_ID)
-              && isPublicMetaPixelRegistration(ctx.headers ?? ctx.request?.headers)
+              && isPublicRegistration(ctx.headers ?? ctx.request?.headers)
             ) {
               ctx.setCookie(META_PIXEL_REGISTRATION_COOKIE, "1", {
                 path: "/",
@@ -419,6 +422,7 @@ function buildAuth(passwordSignIn: boolean) {
         },
         organizationHooks: {
           afterCreateOrganization: async ({ organization, user }) => {
+            if (dub) await qualifyDubLead(dub, currentAuthTransaction(), user.id, organization.id);
             captureConversion("waka_team_created", user.id, undefined, { org_id: organization.id });
           },
           beforeCreateInvitation: async ({ invitation }) => assertOrgRole(invitation.role),
@@ -494,7 +498,8 @@ function buildAuth(passwordSignIn: boolean) {
           });
         },
       }),
-      ...stripePlugins(),
+      ...(dub ? [dubPlugin(dub)] : []),
+      ...stripePlugins(dub),
       genericOAuth({ config: [...aisa] }),
       // Email code sign-in registers an unknown address with emailVerified set to true.
       // Store only code hashes. Without Resend, log the code server-side outside production. In production, signInCodesOnly returns 503.
