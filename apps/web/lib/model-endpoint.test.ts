@@ -28,6 +28,8 @@ test("refuses an incomplete or malformed endpoint, naming the variable and not i
     ["WAKA_MODEL", ""], ["WAKA_MODEL_CONTEXT_TOKENS", undefined], ["WAKA_MODEL_CONTEXT_TOKENS", "128k"],
     ["WAKA_MODEL_BASE_URL", "models.example.com/v1"], ["WAKA_MODEL_BASE_URL", "ftp://models.example.com"],
     ["WAKA_MODEL_BASE_URL", "https://user:hunter2@models.example.com/v1"],
+    ["WAKA_MODEL_BASE_URL", "https://models.example.com/v1?api_key=hunter2"],
+    ["WAKA_MODEL_BASE_URL", "https://models.example.com/v1#hunter2"], ["WAKA_MODEL_BASE_URL", "https://models.example.com/v1?"],
   ] as const) {
     assert.throws(() => modelEndpoint({ ...endpoint, [name]: value }), (error: Error) => {
       assert.match(error.message, new RegExp(name + "\\b"));

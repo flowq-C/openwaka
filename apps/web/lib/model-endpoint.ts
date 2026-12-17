@@ -24,8 +24,9 @@ export function modelEndpoint(env: Env): ModelEndpoint | null {
   try {
     url = new URL(rawUrl);
   } catch {}
-  if (!url || (url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password) {
-    throw new Error("WAKA_MODEL_BASE_URL must be an http(s) URL without credentials.");
+  // Test the raw string: url.search and url.hash are empty for a bare "?" or "#".
+  if (!url || (url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password || /[?#]/.test(rawUrl)) {
+    throw new Error("WAKA_MODEL_BASE_URL must be an http(s) URL without credentials, query or fragment.");
   }
   const model = env.WAKA_MODEL?.trim();
   if (!model) throw new Error("WAKA_MODEL is required when WAKA_MODEL_BASE_URL is set.");
